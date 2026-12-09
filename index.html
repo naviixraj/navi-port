@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naveen Raj — Full-Stack Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <!-- =========================================================
+       CINEMATIC LOADER OVERLAY (Inspired by reference video)
+       1. "!" mark + falling sphere in center spotlight
+       2. Letters fall from top -> "NAVEEN RAJ"
+       3. Left-to-right morph -> "PORTFOLIO"
+       4. "Full-Stack Developer" subtitle + smooth reveal
+       ========================================================= -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-ambient"></div>
+
+    <div class="loader-stage">
+      <div id="loader-sparks" class="loader-sparks" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="loader-word-wrap">
+        <div id="loader-word" class="loader-word" role="presentation">
+          <!-- Letters injected/animated by script.js -->
+        </div>
+        <div class="loader-shadow" aria-hidden="true"></div>
+        <div id="loader-role" class="loader-role">Full-Stack Developer</div>
+      </div>
+    </div>
+
+    <button id="skip-loader" class="skip-btn" type="button">Skip Intro →</button>
+  </div>
+
+  <!-- =========================================================
+       MAIN PORTFOLIO CONTENT
+       ========================================================= -->
+  <div id="app" class="app">
+    <!-- Top Navigation -->
+    <header class="navbar">
+      <a href="#hero" class="brand">
+        <span class="brand-mark">N</span>R<span class="brand-dot">.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Work</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button id="replay-intro" class="replay-btn" type="button" title="Replay cinematic intro">
+        <span class="replay-icon">↺</span> Replay Intro
+      </button>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="hero" class="hero">
+        <div class="hero-glow"></div>
+        <div class="container hero-inner">
+          <div class="status-pill reveal-item">
+            <span class="pulse-dot"></span>
+            Available for Full-Stack Roles &amp; Collaborations
+          </div>
+
+          <h1 class="hero-title reveal-item">
+            Hi, I’m <span class="text-gradient">Naveen Raj</span>.<br />
+            I engineer scalable web<br />
+            systems end-to-end.
+          </h1>
+
+          <p class="hero-subtitle reveal-item">
+            Full-Stack Software Developer focused on resilient backend architectures,
+            snappy user interfaces, and clean developer experiences.
+          </p>
+
+          <div class="hero-actions reveal-item">
+            <a href="#projects" class="btn btn-primary">Explore Selected Work</a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Projects Section -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">01 / SELECTED WORK</span>
+            <h2 class="section-title">Featured Full-Stack Projects</h2>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Featured Large Card -->
+            <article class="bento-card bento-featured">
+              <div class="card-top">
+                <span class="card-tag">Distributed Systems • Real-Time</span>
+                <span class="card-year">2026</span>
+              </div>
+              <h3 class="card-title">PulseQueue — Distributed Job Orchestrator</h3>
+              <p class="card-desc">
+                A fault-tolerant task queue &amp; live monitoring dashboard capable of
+                processing 15k+ jobs/min with automatic retries, dead-letter inspection,
+                and WebSocket telemetry.
+              </p>
+              <div class="card-footer">
+                <div class="tech-pills">
+                  <span>TypeScript</span>
+                  <span>Node.js</span>
+                  <span>Redis</span>
+                  <span>React</span>
+                </div>
+                <a href="#" class="card-link" onclick="return false;">Case Study ↗</a>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="bento-card">
+              <div class="card-top">
+                <span class="card-tag">SaaS • Collaboration</span>
+                <span class="card-year">2025</span>
+              </div>
+              <h3 class="card-title">SyncSpace — Live Code &amp; Docs</h3>
+              <p class="card-desc">
+                Multiplayer workspace powered by CRDTs for conflict-free editing,
+                role-based access control, and instant room snapshots.
+              </p>
+              <div class="card-footer">
+                <div class="tech-pills">
+                  <span>Next.js</span>
+                  <span>WebSockets</span>
+                  <span>PostgreSQL</span>
+                </div>
+                <a href="#" class="card-link" onclick="return false;">Live Demo ↗</a>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="bento-card">
+              <div class="card-top">
+                <span class="card-tag">Developer Tooling • AI</span>
+                <span class="card-year">2025</span>
+              </div>
+              <h3 class="card-title">DiffLens — Automated PR Reviewer</h3>
+              <p class="card-desc">
+                GitHub App that analyzes pull request diffs for security smells,
+                N+1 queries, and architectural drift before merge.
+              </p>
+              <div class="card-footer">
+                <div class="tech-pills">
+                  <span>Python</span>
+                  <span>FastAPI</span>
+                  <span>Docker</span>
+                </div>
+                <a href="#" class="card-link" onclick="return false;">GitHub ↗</a>
+              </div>
+            </article>
+
+            <!-- Wide Status / Philosophy Card -->
+            <article class="bento-card bento-wide">
+              <div class="wide-content">
+                <div>
+                  <span class="card-tag">Engineering Approach</span>
+                  <h3 class="card-title">From Database Schema to Micro-Interactions</h3>
+                  <p class="card-desc">
+                    I care deeply about the full request lifecycle—clean API contracts,
+                    indexed queries, predictable state, and interfaces that feel effortless.
+                  </p>
+                </div>
+                <div class="metrics-row">
+                  <div class="metric">
+                    <span class="metric-val">99.9%</span>
+                    <span class="metric-label">API Uptime Focus</span>
+                  </div>
+                  <div class="metric">
+                    <span class="metric-val">&lt;50ms</span>
+                    <span class="metric-label">Query Latency Target</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech Stack Section -->
+      <section id="stack" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">02 / CAPABILITIES</span>
+            <h2 class="section-title">Core Tech Stack</h2>
+          </div>
+
+          <div class="stack-grid">
+            <div class="stack-col">
+              <h3>Frontend</h3>
+              <ul>
+                <li>React / Next.js</li>
+                <li>TypeScript &amp; Modern ES</li>
+                <li>Tailwind CSS / Motion</li>
+                <li>State &amp; Performance Tuning</li>
+              </ul>
+            </div>
+            <div class="stack-col">
+              <h3>Backend &amp; APIs</h3>
+              <ul>
+                <li>Node.js / Express / NestJS</li>
+                <li>Python / FastAPI</li>
+                <li>REST, GraphQL &amp; WebSockets</li>
+                <li>Auth (JWT, OAuth2, RBAC)</li>
+              </ul>
+            </div>
+            <div class="stack-col">
+              <h3>Data &amp; Infrastructure</h3>
+              <ul>
+                <li>PostgreSQL &amp; MongoDB</li>
+                <li>Redis Caching &amp; Queues</li>
+                <li>Docker &amp; CI/CD Pipelines</li>
+                <li>AWS / Vercel / Linux</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="footer">
+      <div class="container footer-inner">
+        <div>
+          <span class="section-eyebrow">03 / LET’S CONNECT</span>
+          <h2 class="footer-title">Have a project or role in mind?</h2>
+          <p class="footer-sub">Always open to discussing full-stack engineering, architecture, and new opportunities.</p>
+        </div>
+
+        <div class="footer-actions">
+          <button id="copy-email" class="btn btn-primary" type="button">
+            naveen.raj@example.com
+          </button>
+          <div class="social-links">
+            <a href="#" onclick="return false;">GitHub</a>
+            <a href="#" onclick="return false;">LinkedIn</a>
+            <a href="#" onclick="return false;">Resume</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© 2026 Naveen Raj. Built as an interactive sample.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

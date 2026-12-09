@@ -105,8 +105,8 @@
           ctx.beginPath();
           ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
           ctx.fillStyle = hover > 0.35
-            ? `rgba(251, 113, 133, ${alpha})`
-            : `rgba(255, 255, 255, ${alpha * 0.85})`;
+            ? `rgba(190, 24, 93, ${alpha})`
+            : `rgba(45, 22, 34, ${alpha * 0.85})`;
           ctx.fill();
         }
       }

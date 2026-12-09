@@ -305,7 +305,7 @@ a {
 }
 
 .loader-multilang .ml-red {
-  color: #b91c1c;
+  color: #c93b3b;
 }
 
 @keyframes cubeRollOut {
@@ -361,20 +361,20 @@ a {
 .letter-char {
   display: inline-block;
   transform-origin: bottom center;
-  background: linear-gradient(160deg, #000000 35%, #111114 100%);
+  background: linear-gradient(160deg, #1f2028 20%, #373945 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.16));
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.1));
   will-change: transform, opacity, filter;
 }
 
 .letter-slot.is-red .letter-char {
-  background: linear-gradient(160deg, #b91c1c 15%, #991b1b 58%, #7f1d1d 100%);
+  background: linear-gradient(160deg, #e05252 15%, #c93b3b 60%, #a82c2c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 16px rgba(153, 27, 27, 0.25));
+  filter: drop-shadow(0 2px 14px rgba(185, 28, 28, 0.18));
 }
 
 /* Stage 1: Leader letter "N" (cartoon squash & stretch) */
@@ -426,10 +426,10 @@ a {
 .loader-word.is-complete .letter-char {
   background: linear-gradient(
     110deg,
-    #000000 15%,
-    #18181b 48%,
-    #000000 60%,
-    #000000 85%
+    #373945 15%,
+    #1f2028 48%,
+    #4b4e5e 60%,
+    #1f2028 85%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -441,10 +441,10 @@ a {
 .loader-word.is-complete .letter-slot.is-red .letter-char {
   background: linear-gradient(
     110deg,
-    #7f1d1d 15%,
-    #b91c1c 48%,
-    #7f1d1d 60%,
-    #991b1b 85%
+    #a82c2c 15%,
+    #e05252 48%,
+    #c93b3b 60%,
+    #b83232 85%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -461,14 +461,14 @@ a {
   font-size: clamp(0.85rem, 1.6vw, 1.08rem);
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: #000000;
+  color: #27272a;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .loader-role .role-accent {
-  color: #b91c1c;
+  color: #c93b3b;
 }
 
 .loader-role.is-visible {

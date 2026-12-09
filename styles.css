@@ -241,11 +241,11 @@ a {
 }
 
 .loader-multilang .cube-face.cube-out {
-  animation: cubeRollOut 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cubeRollOut 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .loader-multilang .cube-face.cube-in {
-  animation: cubeRollIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cubeRollIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .loader-multilang .ml-red {
@@ -255,22 +255,26 @@ a {
 @keyframes cubeRollOut {
   0% {
     opacity: 1;
-    transform: rotateX(0deg) translateZ(0.62em);
+    transform: translateY(0) rotateX(0deg) scale(1);
+    filter: blur(0);
   }
   100% {
     opacity: 0;
-    transform: rotateX(90deg) translateZ(0.62em);
+    transform: translateY(-42%) rotateX(36deg) scale(0.94);
+    filter: blur(6px);
   }
 }
 
 @keyframes cubeRollIn {
   0% {
-    opacity: 0.2;
-    transform: rotateX(-90deg) translateZ(0.62em);
+    opacity: 0;
+    transform: translateY(46%) rotateX(-34deg) scale(0.94);
+    filter: blur(6px);
   }
   100% {
     opacity: 1;
-    transform: rotateX(0deg) translateZ(0.62em);
+    transform: translateY(0) rotateX(0deg) scale(1);
+    filter: blur(0);
   }
 }
 

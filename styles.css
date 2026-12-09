@@ -89,22 +89,22 @@ a {
 }
 
 .loader-col:nth-child(1) {
-  background: linear-gradient(180deg, #cbd5e1 0%, #eef2f6 52%, #fafafa 100%);
+  background: linear-gradient(180deg, #cfd6df 0%, #eef1f5 52%, #fafafa 100%);
 }
 .loader-col:nth-child(2) {
-  background: linear-gradient(180deg, #d8d4e8 0%, #f1eff8 52%, #fafafa 100%);
+  background: linear-gradient(180deg, #dde2e9 0%, #f3f5f8 52%, #fafafa 100%);
 }
 .loader-col:nth-child(3) {
-  background: linear-gradient(180deg, #e9d5d8 0%, #f8f0f1 52%, #fafafa 100%);
+  background: linear-gradient(180deg, #c5cdd8 0%, #eaedf2 52%, #fafafa 100%);
 }
 .loader-col:nth-child(4) {
-  background: linear-gradient(180deg, #e8ded0 0%, #f8f4ee 52%, #fafafa 100%);
+  background: linear-gradient(180deg, #d7dde5 0%, #f0f2f6 52%, #fafafa 100%);
 }
 .loader-col:nth-child(5) {
-  background: linear-gradient(180deg, #d1e2dc 0%, #eff6f3 52%, #fafafa 100%);
+  background: linear-gradient(180deg, #cbd2dc 0%, #eceff4 52%, #fafafa 100%);
 }
 .loader-col:nth-child(6) {
-  background: linear-gradient(180deg, #cdd9e5 0%, #eef3f8 52%, #fafafa 100%);
+  background: linear-gradient(180deg, #dfe4eb 0%, #f4f6f9 52%, #fafafa 100%);
   border-right: none;
 }
 

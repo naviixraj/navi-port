@@ -267,7 +267,7 @@ a {
   font-weight: 700;
   font-size: clamp(2rem, 6.4vw, 4.7rem);
   line-height: 1.05;
-  color: #111115;
+  color: #33333c;
   text-shadow: none;
   opacity: 0;
   pointer-events: none;
@@ -304,8 +304,8 @@ a {
 }
 
 .loader-multilang .ml-red {
-  color: #9d174d;
-  text-shadow: 0 2px 0 rgba(80, 7, 36, 0.25), 0 4px 14px rgba(157, 23, 77, 0.25);
+  color: #d9487f;
+  text-shadow: 0 1px 0 rgba(131, 24, 67, 0.28), 0 3px 10px rgba(217, 72, 127, 0.2);
 }
 
 @keyframes cubeRollOut {
@@ -361,20 +361,20 @@ a {
 .letter-char {
   display: inline-block;
   transform-origin: bottom center;
-  background: linear-gradient(160deg, #09090b 25%, #27272a 100%);
+  background: linear-gradient(160deg, #33333c 20%, #4e4e5c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 12px rgba(9, 9, 11, 0.14));
+  filter: drop-shadow(0 2px 10px rgba(30, 30, 38, 0.14));
   will-change: transform, opacity, filter;
 }
 
 .letter-slot.is-red .letter-char {
-  background: linear-gradient(160deg, #db2777 15%, #9d174d 60%, #701038 100%);
+  background: linear-gradient(160deg, #f472b6 15%, #e14b86 58%, #c7326c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 0 rgba(80, 7, 36, 0.25)) drop-shadow(0 4px 14px rgba(157, 23, 77, 0.28));
+  filter: drop-shadow(0 1px 0 rgba(131, 24, 67, 0.35)) drop-shadow(0 4px 12px rgba(225, 75, 134, 0.24));
 }
 
 /* Stage 1: Leader letter "N" (cartoon squash & stretch) */
@@ -426,10 +426,10 @@ a {
 .loader-word.is-complete .letter-char {
   background: linear-gradient(
     110deg,
-    #27272a 15%,
-    #09090b 48%,
-    #3f3f46 60%,
-    #09090b 85%
+    #4e4e5c 15%,
+    #33333c 48%,
+    #626273 60%,
+    #33333c 85%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -441,10 +441,10 @@ a {
 .loader-word.is-complete .letter-slot.is-red .letter-char {
   background: linear-gradient(
     110deg,
-    #701038 15%,
-    #db2777 48%,
-    #9d174d 60%,
-    #831843 85%
+    #c7326c 15%,
+    #f472b6 48%,
+    #e14b86 60%,
+    #d9487f 85%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -461,7 +461,7 @@ a {
   font-size: clamp(0.88rem, 1.6vw, 1.12rem);
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: #111115;
+  color: #33333c;
   display: inline-flex;
   align-items: baseline;
   white-space: pre;
@@ -475,7 +475,7 @@ a {
 }
 
 .loader-role .role-accent {
-  color: #9d174d;
+  color: #d9487f;
 }
 
 .loader-role.is-visible .role-word {

@@ -167,8 +167,8 @@ a {
   justify-content: center;
   font-family: 'Unbounded', sans-serif;
   font-weight: 800;
-  font-size: clamp(1.7rem, 5.8vw, 4.4rem);
-  letter-spacing: 0.04em;
+  font-size: clamp(1.75rem, 6vw, 4.6rem);
+  letter-spacing: -0.01em;
   line-height: 1;
   perspective: 900px;
   user-select: none;
@@ -180,7 +180,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.24ch;
+  width: 1.02ch;
   height: 1.1em;
   transform-style: preserve-3d;
   transition:
@@ -191,7 +191,7 @@ a {
 
 /* Gap between NAVEEN and RAJ before morphing */
 .letter-slot.word-gap {
-  margin-left: 0.55ch;
+  margin-left: 0.36ch;
 }
 
 .letter-slot.word-gap.gap-closed {

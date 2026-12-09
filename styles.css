@@ -165,10 +165,10 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.1rem, 7vw, 5.4rem);
-  letter-spacing: 0.08em;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 5.8vw, 4.4rem);
+  letter-spacing: 0.04em;
   line-height: 1;
   perspective: 900px;
   user-select: none;
@@ -180,7 +180,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.16ch;
+  width: 1.24ch;
   height: 1.1em;
   transform-style: preserve-3d;
   transition:

@@ -25,15 +25,13 @@
 
   let activeTimers = [];
   let bgRafId = null;
-  let particles = [];
-  let orbs = [];
+  let pointerX = -9999;
+  let pointerY = -9999;
   let bgPhase = 0;
-  let pointerX = 0;
-  let pointerY = 0;
 
   window.addEventListener('mousemove', (e) => {
-    pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
-    pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+    pointerX = e.clientX;
+    pointerY = e.clientY;
   });
 
   function initBgCanvas() {
@@ -45,29 +43,6 @@
     bgCanvas.height = h * dpr;
     const ctx = bgCanvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // Soft aurora mesh clouds
-    orbs = [
-      { x: w * 0.2, y: h * 0.25, r: Math.max(w, h) * 0.28, dx: 0.4, dy: 0.3, color: 'rgba(190, 24, 93, 0.10)' },
-      { x: w * 0.8, y: h * 0.3, r: Math.max(w, h) * 0.26, dx: -0.35, dy: 0.25, color: 'rgba(185, 28, 28, 0.08)' },
-      { x: w * 0.5, y: h * 0.72, r: Math.max(w, h) * 0.3, dx: 0.25, dy: -0.3, color: 'rgba(255, 255, 255, 0.42)' },
-    ];
-
-    // Rotating wireframe polygons + diagonal streaks
-    const kinds = ['tri', 'square', 'streak'];
-    particles = Array.from({ length: 24 }, (_, i) => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      size: 6 + Math.random() * 10,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: -(0.3 + Math.random() * 0.6),
-      rot: Math.random() * Math.PI * 2,
-      vRot: (Math.random() - 0.5) * 0.018,
-      depth: 0.4 + Math.random() * 0.8,
-      kind: kinds[i % kinds.length],
-      isRed: i % 3 === 0,
-      alpha: 0.12 + Math.random() * 0.14,
-    }));
     bgPhase = 0;
   }
 
@@ -81,66 +56,38 @@
       const w = window.innerWidth;
       const h = window.innerHeight;
       ctx.clearRect(0, 0, w, h);
-      bgPhase += 0.016;
+      bgPhase += 0.032;
 
-      // 1. Breathing aurora mesh clouds
-      for (let i = 0; i < orbs.length; i++) {
-        const c = orbs[i];
-        const cx = c.x + Math.sin(bgPhase + i * 1.7) * 45 + pointerX * 16;
-        const cy = c.y + Math.cos(bgPhase * 0.8 + i) * 35 + pointerY * 12;
-        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, c.r);
-        grad.addColorStop(0, c.color);
-        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, c.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      const spacing = 32;
+      const cols = Math.ceil(w / spacing) + 1;
+      const rows = Math.ceil(h / spacing) + 1;
+      const cx = w / 2;
+      const cy = h / 2;
 
-      // 2. Rotating wireframe polygons & sleek diagonal streaks
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vRot;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = c * spacing;
+          const y = r * spacing;
 
-        if (p.y < -30) {
-          p.y = h + 30;
-          p.x = Math.random() * w;
-        }
-        if (p.x < -30) p.x = w + 30;
-        if (p.x > w + 30) p.x = -30;
+          // Gentle diagonal traveling wave across the dot-matrix
+          const wave = Math.sin(x * 0.012 + y * 0.012 - bgPhase);
+          const distCenter = Math.hypot(x - cx, y - cy);
+          // Fade out slightly right behind the center text so letters stay razor-sharp
+          const centerMask = Math.min(1, Math.max(0.25, (distCenter - 90) / 180));
 
-        const px = p.x + pointerX * 14 * p.depth;
-        const py = p.y + pointerY * 10 * p.depth;
-        const col = p.isRed
-          ? `rgba(185, 28, 28, ${p.alpha})`
-          : `rgba(9, 9, 11, ${p.alpha * 0.78})`;
+          const distMouse = Math.hypot(x - pointerX, y - pointerY);
+          const hover = Math.max(0, 1 - distMouse / 150);
 
-        ctx.save();
-        ctx.translate(px, py);
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 1.3;
+          const radius = 1.0 + (wave + 1) * 0.45 + hover * 2.1;
+          const alpha = (0.07 + (wave + 1) * 0.045) * centerMask + hover * 0.35;
 
-        if (p.kind === 'streak') {
           ctx.beginPath();
-          ctx.moveTo(-p.size * 1.4, p.size * 0.8);
-          ctx.lineTo(p.size * 1.4, -p.size * 0.8);
-          ctx.stroke();
-        } else {
-          ctx.rotate(p.rot);
-          const sides = p.kind === 'tri' ? 3 : 4;
-          ctx.beginPath();
-          for (let s = 0; s < sides; s++) {
-            const ang = (s / sides) * Math.PI * 2;
-            const vx = Math.cos(ang) * p.size;
-            const vy = Math.sin(ang) * p.size;
-            if (s === 0) ctx.moveTo(vx, vy);
-            else ctx.lineTo(vx, vy);
-          }
-          ctx.closePath();
-          ctx.stroke();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = hover > 0.15
+            ? `rgba(185, 28, 28, ${alpha})`
+            : `rgba(9, 9, 11, ${alpha})`;
+          ctx.fill();
         }
-        ctx.restore();
       }
 
       bgRafId = window.requestAnimationFrame(frame);

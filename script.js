@@ -171,7 +171,7 @@
       if (idx === WORD_GAP_INDEX) {
         slot.classList.add('word-gap');
       }
-      if (idx >= WORD_GAP_INDEX) {
+      if (idx >= 3 && idx <= 5) {
         slot.classList.add('is-red');
       }
       // Alternate cartoon tilt angle for falling letters
@@ -276,7 +276,7 @@
 
         schedule(() => {
           inner.textContent = TARGET_CHARS[idx];
-          slot.classList.toggle('is-red', idx >= 4);
+          slot.classList.toggle('is-red', idx >= 3 && idx <= 5);
           slot.classList.add('is-morphed');
         }, 330);
       }, morphStart + idx * morphStagger);

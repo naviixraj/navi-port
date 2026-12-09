@@ -171,7 +171,7 @@
     schedule(() => {
       loaderEl.classList.add('is-hidden');
       stopBgAnimation();
-    }, 900);
+    }, 1200);
   }
 
   function runCinematicIntro() {

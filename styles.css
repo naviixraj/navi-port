@@ -305,7 +305,7 @@ a {
 }
 
 .loader-multilang .ml-red {
-  color: #dc2626;
+  color: #b91c1c;
 }
 
 @keyframes cubeRollOut {
@@ -361,20 +361,20 @@ a {
 .letter-char {
   display: inline-block;
   transform-origin: bottom center;
-  background: linear-gradient(160deg, #000000 15%, #18181b 60%, #3f3f46 100%);
+  background: linear-gradient(160deg, #000000 35%, #111114 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.12));
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.16));
   will-change: transform, opacity, filter;
 }
 
 .letter-slot.is-red .letter-char {
-  background: linear-gradient(160deg, #ef4444 10%, #dc2626 55%, #991b1b 100%);
+  background: linear-gradient(160deg, #b91c1c 15%, #991b1b 58%, #7f1d1d 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 16px rgba(220, 38, 38, 0.22));
+  filter: drop-shadow(0 2px 16px rgba(153, 27, 27, 0.25));
 }
 
 /* Stage 1: Leader letter "N" (cartoon squash & stretch) */
@@ -426,9 +426,9 @@ a {
 .loader-word.is-complete .letter-char {
   background: linear-gradient(
     110deg,
-    #27272a 15%,
-    #000000 48%,
-    #52525b 60%,
+    #000000 15%,
+    #18181b 48%,
+    #000000 60%,
     #000000 85%
   );
   background-size: 220% 100%;
@@ -441,10 +441,10 @@ a {
 .loader-word.is-complete .letter-slot.is-red .letter-char {
   background: linear-gradient(
     110deg,
-    #991b1b 15%,
-    #ef4444 48%,
-    #b91c1c 60%,
-    #dc2626 85%
+    #7f1d1d 15%,
+    #b91c1c 48%,
+    #7f1d1d 60%,
+    #991b1b 85%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -461,14 +461,14 @@ a {
   font-size: clamp(0.85rem, 1.6vw, 1.08rem);
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: #09090b;
+  color: #000000;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .loader-role .role-accent {
-  color: #dc2626;
+  color: #b91c1c;
 }
 
 .loader-role.is-visible {

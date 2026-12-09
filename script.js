@@ -78,7 +78,7 @@
     const leader = slots[0].slot;
     leader.style.transform = 'translateX(4.0ch)';
 
-    // BEAT 1 (0.0s): "N" pops in tilted in center spotlight
+    // BEAT 1 (0.0s): "N" pops in and looks around (comedic double-take)
     schedule(() => {
       leader.classList.remove('is-hidden-slot');
       leader.classList.add('leader-enter');
@@ -90,13 +90,13 @@
       leader.classList.add('leader-snap');
       leader.style.transform = 'translateX(0)';
       shadowEl.classList.add('is-wide');
-    }, 680);
+    }, 950);
 
-    // Remaining letters fall from top with alternating wobble & squash
-    const dropStart = 800;
+    // Letters A-V-E-E-N R-A fall from top
+    const dropStart = 1080;
     const dropStagger = 65;
 
-    for (let i = 1; i < slots.length; i++) {
+    for (let i = 1; i < slots.length - 1; i++) {
       schedule(() => {
         const { slot } = slots[i];
         slot.classList.remove('is-hidden-slot');
@@ -104,9 +104,22 @@
       }, dropStart + (i - 1) * dropStagger);
     }
 
-    // BEAT 3: Close gap & leap-and-slam morph left-to-right into "PORTFOLIO"
-    const morphStart = dropStart + (slots.length - 1) * dropStagger + 620;
-    const morphStagger = 95;
+    // BEAT 3: Clumsy "J" drops LATE and lands crooked, then fixes itself!
+    const clumsyAt = dropStart + (slots.length - 2) * dropStagger + 340;
+    const lastSlot = slots[slots.length - 1].slot;
+
+    schedule(() => {
+      lastSlot.classList.remove('is-hidden-slot');
+      lastSlot.classList.add('drop-clumsy');
+    }, clumsyAt);
+
+    schedule(() => {
+      lastSlot.classList.add('clumsy-fix');
+    }, clumsyAt + 640);
+
+    // BEAT 4: Close gap & popcorn leap-and-slam morph into "PORTFOLIO"
+    const morphStart = clumsyAt + 1150;
+    const morphStagger = 90;
 
     schedule(() => {
       slots[WORD_GAP_INDEX].slot.classList.add('gap-closed');
@@ -116,7 +129,6 @@
       schedule(() => {
         slot.classList.add('is-morphing');
 
-        // Swap character at the peak of the cartoon leap
         schedule(() => {
           inner.textContent = TARGET_CHARS[idx];
           slot.classList.add('is-morphed');
@@ -124,17 +136,21 @@
       }, morphStart + idx * morphStagger);
     });
 
-    // BEAT 4: Shimmer across "PORTFOLIO" + "Full-Stack Developer" fades in
-    const completeAt = morphStart + slots.length * morphStagger + 300;
+    // Cheeky extra hop on the last "O" + Shimmer & "Full-Stack Developer"
+    const completeAt = morphStart + slots.length * morphStagger + 260;
+    schedule(() => {
+      lastSlot.classList.add('cheeky-hop');
+    }, completeAt - 120);
+
     schedule(() => {
       wordEl.classList.add('is-complete');
       roleEl.classList.add('is-visible');
-    }, completeAt);
+    }, completeAt + 180);
 
     // Reveal main portfolio
     schedule(() => {
       finishLoader();
-    }, completeAt + 1050);
+    }, completeAt + 1150);
   }
 
   // Event listeners

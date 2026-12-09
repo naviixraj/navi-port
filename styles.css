@@ -83,13 +83,8 @@ a {
   width: 100%;
   height: 100%;
   background: linear-gradient(180deg, #a8b6d4 0%, #e6ecf7 46%, #fafafa 100%);
-  border-right: 1px solid rgba(0, 0, 0, 0.08);
   transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1);
   will-change: transform;
-}
-
-.loader-col:last-child {
-  border-right: none;
 }
 
 .loader.is-exiting .loader-col {

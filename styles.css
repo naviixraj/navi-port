@@ -140,7 +140,7 @@ a {
   width: 1.5px;
   height: 14px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #09090b, transparent);
+  background: linear-gradient(180deg, #dc2626, transparent);
   opacity: 0;
   transform-origin: center bottom;
 }
@@ -223,12 +223,20 @@ a {
 .letter-char {
   display: inline-block;
   transform-origin: bottom center;
-  background: linear-gradient(160deg, #000000 15%, #18181b 60%, #52525b 100%);
+  background: linear-gradient(160deg, #000000 15%, #18181b 60%, #3f3f46 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.12));
   will-change: transform, opacity, filter;
+}
+
+.letter-slot.is-red .letter-char {
+  background: linear-gradient(160deg, #ef4444 10%, #dc2626 55%, #991b1b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 16px rgba(220, 38, 38, 0.22));
 }
 
 /* Stage 1: Leader letter "N" (cartoon squash & stretch) */
@@ -272,14 +280,33 @@ a {
   filter: drop-shadow(0 2px 18px rgba(0, 0, 0, 0.16));
 }
 
+.letter-slot.is-morphed.is-red .letter-char {
+  filter: drop-shadow(0 2px 18px rgba(220, 38, 38, 0.24));
+}
+
 /* Final Shimmer across PORTFOLIO */
 .loader-word.is-complete .letter-char {
   background: linear-gradient(
     110deg,
-    #3f3f46 15%,
+    #27272a 15%,
     #000000 48%,
-    #71717a 60%,
+    #52525b 60%,
     #000000 85%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSweep 0.85s ease forwards;
+}
+
+.loader-word.is-complete .letter-slot.is-red .letter-char {
+  background: linear-gradient(
+    110deg,
+    #991b1b 15%,
+    #ef4444 48%,
+    #b91c1c 60%,
+    #dc2626 85%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -294,12 +321,16 @@ a {
   margin-left: 4px;
   font-family: var(--font-sans);
   font-size: clamp(0.85rem, 1.6vw, 1.08rem);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.03em;
-  color: #52525b;
+  color: #09090b;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.loader-role .role-accent {
+  color: #dc2626;
 }
 
 .loader-role.is-visible {

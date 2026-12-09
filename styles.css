@@ -546,11 +546,11 @@ a {
 }
 
 .brand-mark {
-  color: var(--text);
+  color: #db2777;
 }
 
 .brand-dot {
-  color: var(--text-muted);
+  color: #ec4899;
 }
 
 .nav-links {
@@ -565,16 +565,16 @@ a {
 }
 
 .nav-links a:hover {
-  color: var(--text);
+  color: #db2777;
 }
 
 .replay-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  color: var(--text);
+  background: rgba(219, 39, 119, 0.08);
+  border: 1px solid rgba(219, 39, 119, 0.26);
+  color: #be185d;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   padding: 7px 13px;
@@ -584,7 +584,7 @@ a {
 }
 
 .replay-btn:hover {
-  background: rgba(0, 0, 0, 0.08);
+  background: rgba(219, 39, 119, 0.15);
   transform: translateY(-1px);
 }
 
@@ -604,8 +604,8 @@ a {
   height: 440px;
   background: radial-gradient(
     ellipse at center,
-    rgba(0, 0, 0, 0.045) 0%,
-    rgba(0, 0, 0, 0.015) 45%,
+    rgba(236, 72, 153, 0.12) 0%,
+    rgba(249, 180, 206, 0.08) 45%,
     transparent 72%
   );
   filter: blur(50px);
@@ -649,7 +649,7 @@ a {
 }
 
 .text-gradient {
-  background: linear-gradient(120deg, #000000 15%, #52525b 100%);
+  background: linear-gradient(120deg, #09090b 25%, #db2777 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -687,7 +687,7 @@ a {
 }
 
 .btn-primary:hover {
-  background: #27272a;
+  background: #db2777;
   transform: translateY(-2px);
 }
 
@@ -698,7 +698,8 @@ a {
 }
 
 .btn-ghost:hover {
-  background: var(--surface-hover);
+  background: #fdf2f8;
+  border-color: rgba(219, 39, 119, 0.35);
   transform: translateY(-2px);
 }
 
@@ -717,7 +718,7 @@ a {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.16em;
-  color: var(--text-muted);
+  color: #db2777;
   margin-bottom: 8px;
 }
 
@@ -748,13 +749,13 @@ a {
 
 .bento-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(0, 0, 0, 0.22);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+  border-color: rgba(219, 39, 119, 0.38);
+  box-shadow: 0 12px 30px rgba(219, 39, 119, 0.08);
 }
 
 .bento-featured {
   grid-column: span 12;
-  background: linear-gradient(145deg, #ffffff 0%, #f4f4f5 100%);
+  background: linear-gradient(145deg, #ffffff 0%, #fdf2f8 100%);
 }
 
 .bento-wide {
@@ -779,7 +780,7 @@ a {
 .card-tag {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: var(--text-muted);
+  color: #be185d;
 }
 
 .card-year {
@@ -829,7 +830,7 @@ a {
 .card-link {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--accent-cyan);
+  color: #db2777;
 }
 
 .metrics-row {
@@ -883,7 +884,7 @@ a {
 
 .stack-col li::before {
   content: '▹ ';
-  color: var(--accent-cyan);
+  color: #db2777;
 }
 
 /* Footer */
@@ -928,7 +929,7 @@ a {
 }
 
 .social-links a:hover {
-  color: var(--accent-cyan);
+  color: #db2777;
 }
 
 .footer-bottom {

@@ -81,32 +81,32 @@
           const x = c * spacing;
           const y = r * spacing;
 
-          // Dual-wave ripple across the dot-matrix
-          const waveA = Math.sin(x * 0.012 + y * 0.012 - bgPhase);
-          const waveB = Math.cos(x * 0.008 - y * 0.01 + bgPhase * 0.7);
-          const wave = (waveA + waveB * 0.55) / 1.55;
-
-          const distCenter = Math.hypot(x - cx, y - cy);
-          const centerMask = Math.min(1, Math.max(0.25, (distCenter - 90) / 180));
-
           const dx = x - smoothX;
           const dy = y - smoothY;
           const distMouse = Math.hypot(dx, dy);
-          const hover = Math.max(0, 1 - distMouse / 160);
+          const hover = Math.max(0, 1 - distMouse / 180);
+
+          // Show effect ONLY inside the cursor-focused area
+          if (hover <= 0.01) continue;
+
+          // Dual-wave ripple across the cursor spotlight
+          const waveA = Math.sin(x * 0.012 + y * 0.012 - bgPhase);
+          const waveB = Math.cos(x * 0.008 - y * 0.01 + bgPhase * 0.7);
+          const wave = (waveA + waveB * 0.55) / 1.55;
 
           // Subtle magnetic push away from cursor
           const push = hover * hover * 7;
           const drawX = distMouse > 0.01 ? x + (dx / distMouse) * push : x;
           const drawY = distMouse > 0.01 ? y + (dy / distMouse) * push : y;
 
-          const radius = 1.05 + (wave + 1) * 0.5 + hover * 2.3;
-          const alpha = (0.075 + (wave + 1) * 0.048) * centerMask + hover * 0.38;
+          const radius = 1.0 + (wave + 1) * 0.45 + hover * 2.2;
+          const alpha = hover * (0.42 + (wave + 1) * 0.14);
 
           ctx.beginPath();
           ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
-          ctx.fillStyle = hover > 0.12
-            ? `rgba(251, 113, 133, ${alpha + 0.12})`
-            : `rgba(255, 255, 255, ${alpha})`;
+          ctx.fillStyle = hover > 0.35
+            ? `rgba(251, 113, 133, ${alpha})`
+            : `rgba(255, 255, 255, ${alpha * 0.85})`;
           ctx.fill();
         }
       }

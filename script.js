@@ -241,7 +241,7 @@
 
     // BEAT 4: Smooth upward roll through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
     const langStart = clumsyAt + 1850;
-    const langStep = 250;
+    const langStep = 330;
 
     schedule(() => {
       wordEl.classList.remove('is-name-shine');
@@ -286,10 +286,10 @@
     schedule(() => {
       multilangEl.classList.remove('is-active');
       wordEl.classList.remove('is-entering');
-    }, langEnd + 280);
+    }, langEnd + 340);
 
     // BEAT 5: Close gap & popcorn leap-and-slam morph into "PORTFOLIO"
-    const morphStart = langEnd + 360;
+    const morphStart = langEnd + 420;
     const morphStagger = 95;
 
     schedule(() => {

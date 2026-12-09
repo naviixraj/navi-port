@@ -25,7 +25,6 @@
 
   let activeTimers = [];
   let bgRafId = null;
-  let ripples = [];
   let particles = [];
 
   function initBgCanvas() {
@@ -38,7 +37,7 @@
     const ctx = bgCanvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const shapes = ['dot', 'ring', 'plus'];
+    const shapes = ['dot', 'plus'];
     particles = Array.from({ length: 36 }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h,
@@ -50,18 +49,6 @@
       type: shapes[i % shapes.length],
       alpha: 0.08 + Math.random() * 0.14,
     }));
-    ripples = [];
-  }
-
-  function triggerRipple(maxRadius = 360) {
-    if (!bgCanvas) return;
-    ripples.push({
-      x: window.innerWidth / 2,
-      y: window.innerHeight / 2,
-      r: 18,
-      maxR: maxRadius,
-      alpha: 0.24,
-    });
   }
 
   function startBgAnimation() {
@@ -114,10 +101,6 @@
           ctx.beginPath();
           ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
           ctx.fill();
-        } else if (p.type === 'ring') {
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-          ctx.stroke();
         } else {
           ctx.beginPath();
           ctx.moveTo(-p.size, 0);
@@ -127,23 +110,6 @@
           ctx.stroke();
         }
         ctx.restore();
-      }
-
-      // Draw expanding shockwave ripples
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.r += (rp.maxR - rp.r) * 0.08 + 2.2;
-        rp.alpha *= 0.94;
-
-        ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(9, 9, 11, ${rp.alpha})`;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-
-        if (rp.alpha < 0.01 || rp.r >= rp.maxR) {
-          ripples.splice(i, 1);
-        }
       }
 
       bgRafId = window.requestAnimationFrame(frame);
@@ -236,10 +202,9 @@
       leader.classList.add('leader-enter');
     }, 120);
 
-    // BEAT 2: Sparks burst, ripple wave, "N" boings upright & glides left
+    // BEAT 2: Sparks burst, "N" boings upright & glides left
     schedule(() => {
       sparksEl.classList.add('is-bursting');
-      triggerRipple(340);
       leader.classList.add('leader-snap');
       leader.style.transform = 'translateX(0)';
       shadowEl.classList.add('is-wide');
@@ -265,10 +230,6 @@
       lastSlot.classList.remove('is-hidden-slot');
       lastSlot.classList.add('drop-clumsy');
     }, clumsyAt);
-
-    schedule(() => {
-      triggerRipple(260);
-    }, clumsyAt + 380);
 
     schedule(() => {
       lastSlot.classList.add('clumsy-fix');
@@ -351,7 +312,6 @@
     schedule(() => {
       wordEl.classList.add('is-complete');
       roleEl.classList.add('is-visible');
-      triggerRipple(520);
     }, completeAt + 180);
 
     // Reveal main portfolio

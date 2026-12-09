@@ -220,7 +220,7 @@
     // Reset sparks, shadow, multilang overlay, and role subtitle
     sparksEl.className = 'loader-sparks';
     shadowEl.classList.remove('is-wide');
-    wordEl.classList.remove('is-dimmed');
+    wordEl.classList.remove('is-dimmed', 'is-entering');
     multilangEl.className = 'loader-multilang';
     multilangEl.innerHTML = '';
     roleEl.classList.remove('is-visible');
@@ -274,10 +274,9 @@
       lastSlot.classList.add('clumsy-fix');
     }, clumsyAt + 660);
 
-    // BEAT 4: Fast upward roll through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
+    // BEAT 4: Smooth upward roll through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
     const langStart = clumsyAt + 980;
-    const langStep = 180;
-    const englishHtml = '<span>NAV<span class="ml-red">EEN</span> RAJ</span>';
+    const langStep = 250;
 
     schedule(() => {
       wordEl.classList.add('is-dimmed');
@@ -286,34 +285,45 @@
 
     MULTILANG_NAMES.forEach((item, idx) => {
       schedule(() => {
-        const prevHtml = idx === 0 ? englishHtml : MULTILANG_NAMES[idx - 1].html;
-        multilangEl.innerHTML = `
-          <div class="cube-stage">
-            <div class="cube-face cube-out">${prevHtml}</div>
-            <div class="cube-face cube-in">${item.html}</div>
-          </div>
-        `;
+        if (idx === 0) {
+          // #loader-word itself rolls out, so only roll in Tamil here (zero font/width jump)
+          multilangEl.innerHTML = `
+            <div class="cube-stage">
+              <div class="cube-face cube-in">${item.html}</div>
+            </div>
+          `;
+        } else {
+          const prevHtml = MULTILANG_NAMES[idx - 1].html;
+          multilangEl.innerHTML = `
+            <div class="cube-stage">
+              <div class="cube-face cube-out">${prevHtml}</div>
+              <div class="cube-face cube-in">${item.html}</div>
+            </div>
+          `;
+        }
       }, langStart + idx * langStep);
     });
 
     const langEnd = langStart + MULTILANG_NAMES.length * langStep;
     schedule(() => {
       const lastLangHtml = MULTILANG_NAMES[MULTILANG_NAMES.length - 1].html;
+      // Arabic rolls out while #loader-word itself rolls smoothly back in
       multilangEl.innerHTML = `
         <div class="cube-stage">
           <div class="cube-face cube-out">${lastLangHtml}</div>
-          <div class="cube-face cube-in">${englishHtml}</div>
         </div>
       `;
+      wordEl.classList.remove('is-dimmed');
+      wordEl.classList.add('is-entering');
     }, langEnd);
 
     schedule(() => {
       multilangEl.classList.remove('is-active');
-      wordEl.classList.remove('is-dimmed');
-    }, langEnd + 170);
+      wordEl.classList.remove('is-entering');
+    }, langEnd + 280);
 
     // BEAT 5: Close gap & popcorn leap-and-slam morph into "PORTFOLIO"
-    const morphStart = langEnd + 220;
+    const morphStart = langEnd + 360;
     const morphStagger = 95;
 
     schedule(() => {

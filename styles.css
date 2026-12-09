@@ -194,13 +194,20 @@ a {
   line-height: 1;
   perspective: 900px;
   user-select: none;
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
 }
 
 .loader-word.is-dimmed {
   opacity: 0;
+  transform: translateY(-34%) scale(0.95);
+  filter: blur(5px);
 }
 
-/* Multilingual 3D Cube Rotation (downwards -> upwards) */
+.loader-word.is-entering {
+  animation: cubeRollIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Multilingual Upward Roll Overlay */
 .loader-multilang {
   position: absolute;
   top: 0;
@@ -241,11 +248,11 @@ a {
 }
 
 .loader-multilang .cube-face.cube-out {
-  animation: cubeRollOut 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cubeRollOut 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .loader-multilang .cube-face.cube-in {
-  animation: cubeRollIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cubeRollIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .loader-multilang .ml-red {
@@ -260,16 +267,16 @@ a {
   }
   100% {
     opacity: 0;
-    transform: translateY(-42%) rotateX(36deg) scale(0.94);
-    filter: blur(6px);
+    transform: translateY(-38%) rotateX(28deg) scale(0.95);
+    filter: blur(5px);
   }
 }
 
 @keyframes cubeRollIn {
   0% {
     opacity: 0;
-    transform: translateY(46%) rotateX(-34deg) scale(0.94);
-    filter: blur(6px);
+    transform: translateY(38%) rotateX(-28deg) scale(0.95);
+    filter: blur(5px);
   }
   100% {
     opacity: 1;

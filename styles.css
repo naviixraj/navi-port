@@ -83,7 +83,7 @@ a {
   width: calc(100% + 2px);
   margin-left: -1px;
   height: 100%;
-  background: linear-gradient(180deg, #07070c 0%, #161928 35%, #2e344d 68%, #4b5375 100%);
+  background: linear-gradient(180deg, #0a0408 0%, #1c0b15 35%, #38162a 68%, #592643 100%);
   transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1);
   will-change: transform;
 }

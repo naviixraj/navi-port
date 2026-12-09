@@ -46,28 +46,27 @@
     const ctx = bgCanvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Soft glass bokeh orbs
-    orbs = Array.from({ length: 10 }, (_, i) => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 32 + Math.random() * 68,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: -(0.12 + Math.random() * 0.28),
-      depth: 0.4 + Math.random() * 0.8,
-      isRose: i % 2 === 0,
-      alpha: 0.14 + Math.random() * 0.14,
-    }));
+    // Soft aurora mesh clouds
+    orbs = [
+      { x: w * 0.2, y: h * 0.25, r: Math.max(w, h) * 0.28, dx: 0.4, dy: 0.3, color: 'rgba(190, 24, 93, 0.10)' },
+      { x: w * 0.8, y: h * 0.3, r: Math.max(w, h) * 0.26, dx: -0.35, dy: 0.25, color: 'rgba(185, 28, 28, 0.08)' },
+      { x: w * 0.5, y: h * 0.72, r: Math.max(w, h) * 0.3, dx: 0.25, dy: -0.3, color: 'rgba(255, 255, 255, 0.42)' },
+    ];
 
-    // Crisp rising micro-pills & tilted light flecks
-    particles = Array.from({ length: 34 }, (_, i) => ({
+    // Rotating wireframe polygons + diagonal streaks
+    const kinds = ['tri', 'square', 'streak'];
+    particles = Array.from({ length: 24 }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      len: 8 + Math.random() * 16,
-      vy: -(0.55 + Math.random() * 0.95),
-      depth: 0.5 + Math.random(),
-      isRed: i % 4 === 0,
-      alpha: 0.1 + Math.random() * 0.16,
-      twinkle: Math.random() * Math.PI * 2,
+      size: 6 + Math.random() * 10,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: -(0.3 + Math.random() * 0.6),
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.018,
+      depth: 0.4 + Math.random() * 0.8,
+      kind: kinds[i % kinds.length],
+      isRed: i % 3 === 0,
+      alpha: 0.12 + Math.random() * 0.14,
     }));
     bgPhase = 0;
   }
@@ -82,70 +81,66 @@
       const w = window.innerWidth;
       const h = window.innerHeight;
       ctx.clearRect(0, 0, w, h);
-      bgPhase += 0.015;
+      bgPhase += 0.016;
 
-      // 1. Soft sweeping diagonal light beams
-      for (let b = 0; b < 2; b++) {
-        const offset = Math.sin(bgPhase * 0.5 + b * 2.1) * (w * 0.12);
-        const bx = w * (0.28 + b * 0.42) + offset + pointerX * 14;
-        const grad = ctx.createLinearGradient(bx - 120, 0, bx + 180, h);
-        grad.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
-        grad.addColorStop(0.55, 'rgba(255, 255, 255, 0.07)');
+      // 1. Breathing aurora mesh clouds
+      for (let i = 0; i < orbs.length; i++) {
+        const c = orbs[i];
+        const cx = c.x + Math.sin(bgPhase + i * 1.7) * 45 + pointerX * 16;
+        const cy = c.y + Math.cos(bgPhase * 0.8 + i) * 35 + pointerY * 12;
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, c.r);
+        grad.addColorStop(0, c.color);
         grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-        ctx.beginPath();
-        ctx.moveTo(bx - 110, 0);
-        ctx.lineTo(bx + 70, 0);
-        ctx.lineTo(bx + 260, h);
-        ctx.lineTo(bx + 80, h);
-        ctx.closePath();
         ctx.fillStyle = grad;
-        ctx.fill();
-      }
-
-      // 2. Soft drifting glass bokeh orbs
-      for (const orb of orbs) {
-        orb.x += orb.vx;
-        orb.y += orb.vy;
-        if (orb.y < -orb.r * 2) orb.y = h + orb.r * 2;
-        if (orb.x < -orb.r * 2) orb.x = w + orb.r * 2;
-        if (orb.x > w + orb.r * 2) orb.x = -orb.r * 2;
-
-        const ox = orb.x + pointerX * 18 * orb.depth;
-        const oy = orb.y + pointerY * 14 * orb.depth;
-        const rg = ctx.createRadialGradient(ox - orb.r * 0.25, oy - orb.r * 0.25, 2, ox, oy, orb.r);
-        if (orb.isRose) {
-          rg.addColorStop(0, `rgba(255, 255, 255, ${orb.alpha + 0.15})`);
-          rg.addColorStop(0.7, `rgba(220, 38, 38, ${orb.alpha * 0.28})`);
-          rg.addColorStop(1, 'rgba(220, 38, 38, 0)');
-        } else {
-          rg.addColorStop(0, `rgba(255, 255, 255, ${orb.alpha + 0.12})`);
-          rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        }
-
         ctx.beginPath();
-        ctx.arc(ox, oy, orb.r, 0, Math.PI * 2);
-        ctx.fillStyle = rg;
+        ctx.arc(cx, cy, c.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 3. Rising micro-pill light streaks
+      // 2. Rotating wireframe polygons & sleek diagonal streaks
       for (const p of particles) {
+        p.x += p.vx;
         p.y += p.vy;
-        p.twinkle += 0.04;
-        if (p.y < -30) p.y = h + 30;
+        p.rot += p.vRot;
 
-        const px = p.x + pointerX * 12 * p.depth;
+        if (p.y < -30) {
+          p.y = h + 30;
+          p.x = Math.random() * w;
+        }
+        if (p.x < -30) p.x = w + 30;
+        if (p.x > w + 30) p.x = -30;
+
+        const px = p.x + pointerX * 14 * p.depth;
         const py = p.y + pointerY * 10 * p.depth;
-        const a = p.alpha * (0.6 + 0.4 * Math.sin(p.twinkle));
+        const col = p.isRed
+          ? `rgba(185, 28, 28, ${p.alpha})`
+          : `rgba(9, 9, 11, ${p.alpha * 0.78})`;
 
-        ctx.beginPath();
-        ctx.strokeStyle = p.isRed ? `rgba(220, 38, 38, ${a})` : `rgba(9, 9, 11, ${a * 0.8})`;
-        ctx.lineWidth = 1.6;
-        ctx.lineCap = 'round';
-        ctx.moveTo(px, py);
-        ctx.lineTo(px, py + p.len);
-        ctx.stroke();
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.3;
+
+        if (p.kind === 'streak') {
+          ctx.beginPath();
+          ctx.moveTo(-p.size * 1.4, p.size * 0.8);
+          ctx.lineTo(p.size * 1.4, -p.size * 0.8);
+          ctx.stroke();
+        } else {
+          ctx.rotate(p.rot);
+          const sides = p.kind === 'tri' ? 3 : 4;
+          ctx.beginPath();
+          for (let s = 0; s < sides; s++) {
+            const ang = (s / sides) * Math.PI * 2;
+            const vx = Math.cos(ang) * p.size;
+            const vy = Math.sin(ang) * p.size;
+            if (s === 0) ctx.moveTo(vx, vy);
+            else ctx.lineTo(vx, vy);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+        ctx.restore();
       }
 
       bgRafId = window.requestAnimationFrame(frame);

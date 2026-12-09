@@ -82,7 +82,7 @@
     schedule(() => {
       leader.classList.remove('is-hidden-slot');
       leader.classList.add('leader-enter');
-    }, 100);
+    }, 120);
 
     // BEAT 2: Sparks burst, "N" boings upright & glides left
     schedule(() => {
@@ -90,11 +90,11 @@
       leader.classList.add('leader-snap');
       leader.style.transform = 'translateX(0)';
       shadowEl.classList.add('is-wide');
-    }, 950);
+    }, 1300);
 
     // Letters A-V-E-E-N R-A fall from top
-    const dropStart = 1080;
-    const dropStagger = 65;
+    const dropStart = 1480;
+    const dropStagger = 95;
 
     for (let i = 1; i < slots.length - 1; i++) {
       schedule(() => {
@@ -105,7 +105,7 @@
     }
 
     // BEAT 3: Clumsy "J" drops LATE and lands crooked, then fixes itself!
-    const clumsyAt = dropStart + (slots.length - 2) * dropStagger + 340;
+    const clumsyAt = dropStart + (slots.length - 2) * dropStagger + 460;
     const lastSlot = slots[slots.length - 1].slot;
 
     schedule(() => {
@@ -115,15 +115,15 @@
 
     schedule(() => {
       lastSlot.classList.add('clumsy-fix');
-    }, clumsyAt + 640);
+    }, clumsyAt + 880);
 
     // BEAT 4: Close gap & popcorn leap-and-slam morph into "PORTFOLIO"
-    const morphStart = clumsyAt + 1150;
-    const morphStagger = 90;
+    const morphStart = clumsyAt + 1620;
+    const morphStagger = 135;
 
     schedule(() => {
       slots[WORD_GAP_INDEX].slot.classList.add('gap-closed');
-    }, morphStart - 140);
+    }, morphStart - 180);
 
     slots.forEach(({ slot, inner }, idx) => {
       schedule(() => {
@@ -132,25 +132,25 @@
         schedule(() => {
           inner.textContent = TARGET_CHARS[idx];
           slot.classList.add('is-morphed');
-        }, 250);
+        }, 330);
       }, morphStart + idx * morphStagger);
     });
 
     // Cheeky extra hop on the last "O" + Shimmer & "Full-Stack Developer"
-    const completeAt = morphStart + slots.length * morphStagger + 260;
+    const completeAt = morphStart + slots.length * morphStagger + 340;
     schedule(() => {
       lastSlot.classList.add('cheeky-hop');
-    }, completeAt - 120);
+    }, completeAt - 140);
 
     schedule(() => {
       wordEl.classList.add('is-complete');
       roleEl.classList.add('is-visible');
-    }, completeAt + 180);
+    }, completeAt + 240);
 
     // Reveal main portfolio
     schedule(() => {
       finishLoader();
-    }, completeAt + 1150);
+    }, completeAt + 1500);
   }
 
   // Event listeners

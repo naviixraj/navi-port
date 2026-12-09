@@ -274,9 +274,9 @@
       lastSlot.classList.add('clumsy-fix');
     }, clumsyAt + 880);
 
-    // BEAT 4: 3D Cube rotation upwards through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
-    const langStart = clumsyAt + 1500;
-    const langStep = 480;
+    // BEAT 4: Fast upward roll through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
+    const langStart = clumsyAt + 1300;
+    const langStep = 250;
     const englishHtml = '<span>NAV<span class="ml-red">EEN</span> RAJ</span>';
 
     schedule(() => {
@@ -310,10 +310,10 @@
     schedule(() => {
       multilangEl.classList.remove('is-active');
       wordEl.classList.remove('is-dimmed');
-    }, langEnd + 400);
+    }, langEnd + 240);
 
     // BEAT 5: Close gap & popcorn leap-and-slam morph into "PORTFOLIO"
-    const morphStart = langEnd + 580;
+    const morphStart = langEnd + 320;
     const morphStagger = 135;
 
     schedule(() => {

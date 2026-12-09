@@ -274,9 +274,9 @@
       lastSlot.classList.add('clumsy-fix');
     }, clumsyAt + 880);
 
-    // BEAT 4: Multilingual name transition reel (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
+    // BEAT 4: Multilingual name switch (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
     const langStart = clumsyAt + 1500;
-    const langStep = 440;
+    const langStep = 420;
 
     schedule(() => {
       wordEl.classList.add('is-dimmed');
@@ -285,17 +285,13 @@
 
     MULTILANG_NAMES.forEach((item, idx) => {
       schedule(() => {
-        multilangEl.classList.remove('is-popping');
         multilangEl.innerHTML = `<span class="ml-lang">${item.lang}</span>${item.html}`;
-        void multilangEl.offsetWidth;
-        multilangEl.classList.add('is-popping');
-        triggerRipple(240);
       }, langStart + idx * langStep);
     });
 
     const langEnd = langStart + MULTILANG_NAMES.length * langStep + 120;
     schedule(() => {
-      multilangEl.classList.remove('is-active', 'is-popping');
+      multilangEl.classList.remove('is-active');
       wordEl.classList.remove('is-dimmed');
     }, langEnd);
 

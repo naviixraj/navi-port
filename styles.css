@@ -194,15 +194,13 @@ a {
   line-height: 1;
   perspective: 900px;
   user-select: none;
-  transition: opacity 0.2s ease, transform 0.25s ease;
 }
 
 .loader-word.is-dimmed {
   opacity: 0;
-  transform: scale(0.95);
 }
 
-/* Multilingual name flash overlay */
+/* Multilingual name flash overlay (clean instant cut, no jump) */
 .loader-multilang {
   position: absolute;
   top: 0;
@@ -227,10 +225,6 @@ a {
   opacity: 1;
 }
 
-.loader-multilang.is-popping {
-  animation: langPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
 .loader-multilang .ml-red {
   color: #dc2626;
 }
@@ -246,24 +240,6 @@ a {
   letter-spacing: 0.16em;
   color: #71717a;
   text-transform: uppercase;
-}
-
-@keyframes langPop {
-  0% {
-    opacity: 0;
-    transform: translateX(-50%) scale(0.86) translateY(8px);
-    filter: blur(5px);
-  }
-  60% {
-    opacity: 1;
-    transform: translateX(-50%) scale(1.05) translateY(-2px);
-    filter: blur(0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(-50%) scale(1) translateY(0);
-    filter: blur(0);
-  }
 }
 
 /* Each letter slot */

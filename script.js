@@ -274,9 +274,10 @@
       lastSlot.classList.add('clumsy-fix');
     }, clumsyAt + 880);
 
-    // BEAT 4: Multilingual name switch (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
+    // BEAT 4: 3D Cube rotation upwards through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
     const langStart = clumsyAt + 1500;
-    const langStep = 420;
+    const langStep = 480;
+    const englishHtml = '<span>NAV<span class="ml-red">EEN</span> RAJ</span>';
 
     schedule(() => {
       wordEl.classList.add('is-dimmed');
@@ -285,18 +286,34 @@
 
     MULTILANG_NAMES.forEach((item, idx) => {
       schedule(() => {
-        multilangEl.innerHTML = item.html;
+        const prevHtml = idx === 0 ? englishHtml : MULTILANG_NAMES[idx - 1].html;
+        multilangEl.innerHTML = `
+          <div class="cube-stage">
+            <div class="cube-face cube-out">${prevHtml}</div>
+            <div class="cube-face cube-in">${item.html}</div>
+          </div>
+        `;
       }, langStart + idx * langStep);
     });
 
-    const langEnd = langStart + MULTILANG_NAMES.length * langStep + 120;
+    const langEnd = langStart + MULTILANG_NAMES.length * langStep;
+    schedule(() => {
+      const lastLangHtml = MULTILANG_NAMES[MULTILANG_NAMES.length - 1].html;
+      multilangEl.innerHTML = `
+        <div class="cube-stage">
+          <div class="cube-face cube-out">${lastLangHtml}</div>
+          <div class="cube-face cube-in">${englishHtml}</div>
+        </div>
+      `;
+    }, langEnd);
+
     schedule(() => {
       multilangEl.classList.remove('is-active');
       wordEl.classList.remove('is-dimmed');
-    }, langEnd);
+    }, langEnd + 400);
 
     // BEAT 5: Close gap & popcorn leap-and-slam morph into "PORTFOLIO"
-    const morphStart = langEnd + 260;
+    const morphStart = langEnd + 580;
     const morphStagger = 135;
 
     schedule(() => {

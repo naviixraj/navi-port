@@ -200,17 +200,15 @@ a {
   opacity: 0;
 }
 
-/* Multilingual name flash overlay (clean instant cut, no jump) */
+/* Multilingual 3D Cube Rotation (downwards -> upwards) */
 .loader-multilang {
   position: absolute;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: max-content;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35em;
+  width: 90vw;
+  height: 1.2em;
+  perspective: 900px;
   font-family: 'Unbounded', system-ui, sans-serif;
   font-weight: 800;
   font-size: clamp(1.75rem, 5.8vw, 4.3rem);
@@ -225,8 +223,55 @@ a {
   opacity: 1;
 }
 
+.loader-multilang .cube-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.loader-multilang .cube-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.loader-multilang .cube-face.cube-out {
+  animation: cubeRollOut 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.loader-multilang .cube-face.cube-in {
+  animation: cubeRollIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .loader-multilang .ml-red {
   color: #dc2626;
+}
+
+@keyframes cubeRollOut {
+  0% {
+    opacity: 1;
+    transform: rotateX(0deg) translateZ(0.62em);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateX(90deg) translateZ(0.62em);
+  }
+}
+
+@keyframes cubeRollIn {
+  0% {
+    opacity: 0.2;
+    transform: rotateX(-90deg) translateZ(0.62em);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateX(0deg) translateZ(0.62em);
+  }
 }
 
 /* Each letter slot */

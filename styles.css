@@ -187,7 +187,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'DynaPuff', cursive;
+  font-family: 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: clamp(2.1rem, 6.8vw, 5.1rem);
   letter-spacing: 0.02em;
@@ -209,7 +209,7 @@ a {
   width: 90vw;
   height: 1.2em;
   perspective: 900px;
-  font-family: 'DynaPuff', system-ui, sans-serif;
+  font-family: 'Fredoka', system-ui, sans-serif;
   font-weight: 700;
   font-size: clamp(2rem, 6.4vw, 4.7rem);
   line-height: 1.05;

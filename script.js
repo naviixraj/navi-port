@@ -26,7 +26,15 @@
   let activeTimers = [];
   let bgRafId = null;
   let particles = [];
-  let wavePhase = 0;
+  let orbs = [];
+  let bgPhase = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+    pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
 
   function initBgCanvas() {
     if (!bgCanvas) return;
@@ -38,21 +46,30 @@
     const ctx = bgCanvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const shapes = ['diamond', 'dash', 'spark'];
-    particles = Array.from({ length: 42 }, (_, i) => ({
+    // Soft glass bokeh orbs
+    orbs = Array.from({ length: 10 }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: -(0.35 + Math.random() * 0.75),
-      size: 3 + Math.random() * 5,
-      rot: Math.random() * Math.PI * 2,
-      vRot: (Math.random() - 0.5) * 0.02,
-      type: shapes[i % shapes.length],
-      isRed: i % 3 === 0,
+      r: 32 + Math.random() * 68,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -(0.12 + Math.random() * 0.28),
+      depth: 0.4 + Math.random() * 0.8,
+      isRose: i % 2 === 0,
+      alpha: 0.14 + Math.random() * 0.14,
+    }));
+
+    // Crisp rising micro-pills & tilted light flecks
+    particles = Array.from({ length: 34 }, (_, i) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      len: 8 + Math.random() * 16,
+      vy: -(0.55 + Math.random() * 0.95),
+      depth: 0.5 + Math.random(),
+      isRed: i % 4 === 0,
       alpha: 0.1 + Math.random() * 0.16,
       twinkle: Math.random() * Math.PI * 2,
     }));
-    wavePhase = 0;
+    bgPhase = 0;
   }
 
   function startBgAnimation() {
@@ -65,74 +82,70 @@
       const w = window.innerWidth;
       const h = window.innerHeight;
       ctx.clearRect(0, 0, w, h);
-      wavePhase += 0.018;
+      bgPhase += 0.015;
 
-      // 1. Flowing silk wave ribbons across the canvas
-      const ribbons = [
-        { yFrac: 0.34, amp: 28, freq: 0.0042, speed: 1, color: 'rgba(220, 38, 38, 0.075)', lw: 1.4 },
-        { yFrac: 0.52, amp: 36, freq: 0.0034, speed: -0.8, color: 'rgba(9, 9, 11, 0.055)', lw: 1.2 },
-        { yFrac: 0.68, amp: 24, freq: 0.0048, speed: 1.25, color: 'rgba(220, 38, 38, 0.06)', lw: 1.1 },
-      ];
+      // 1. Soft sweeping diagonal light beams
+      for (let b = 0; b < 2; b++) {
+        const offset = Math.sin(bgPhase * 0.5 + b * 2.1) * (w * 0.12);
+        const bx = w * (0.28 + b * 0.42) + offset + pointerX * 14;
+        const grad = ctx.createLinearGradient(bx - 120, 0, bx + 180, h);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+        grad.addColorStop(0.55, 'rgba(255, 255, 255, 0.07)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
-      for (const r of ribbons) {
         ctx.beginPath();
-        ctx.strokeStyle = r.color;
-        ctx.lineWidth = r.lw;
-        const baseY = h * r.yFrac;
-        for (let x = 0; x <= w; x += 18) {
-          const y = baseY + Math.sin(x * r.freq + wavePhase * r.speed) * r.amp;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
+        ctx.moveTo(bx - 110, 0);
+        ctx.lineTo(bx + 70, 0);
+        ctx.lineTo(bx + 260, h);
+        ctx.lineTo(bx + 80, h);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
       }
 
-      // 2. Upward-drifting crimson & ink-black geometric sparkles
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx + Math.sin(wavePhase + i) * 0.18;
-        p.y += p.vy;
-        p.rot += p.vRot;
-        p.twinkle += 0.04;
+      // 2. Soft drifting glass bokeh orbs
+      for (const orb of orbs) {
+        orb.x += orb.vx;
+        orb.y += orb.vy;
+        if (orb.y < -orb.r * 2) orb.y = h + orb.r * 2;
+        if (orb.x < -orb.r * 2) orb.x = w + orb.r * 2;
+        if (orb.x > w + orb.r * 2) orb.x = -orb.r * 2;
 
-        if (p.x < -20) p.x = w + 20;
-        if (p.x > w + 20) p.x = -20;
-        if (p.y < -20) p.y = h + 20;
-
-        const a = p.alpha * (0.65 + 0.35 * Math.sin(p.twinkle));
-        const col = p.isRed ? `rgba(220, 38, 38, ${a})` : `rgba(9, 9, 11, ${a})`;
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.strokeStyle = col;
-        ctx.fillStyle = col;
-        ctx.lineWidth = 1.4;
-
-        if (p.type === 'diamond') {
-          const s = p.size * 0.75;
-          ctx.beginPath();
-          ctx.moveTo(0, -s);
-          ctx.lineTo(s * 0.7, 0);
-          ctx.lineTo(0, s);
-          ctx.lineTo(-s * 0.7, 0);
-          ctx.closePath();
-          ctx.fill();
-        } else if (p.type === 'dash') {
-          ctx.beginPath();
-          ctx.moveTo(-p.size, 0);
-          ctx.lineTo(p.size, 0);
-          ctx.stroke();
+        const ox = orb.x + pointerX * 18 * orb.depth;
+        const oy = orb.y + pointerY * 14 * orb.depth;
+        const rg = ctx.createRadialGradient(ox - orb.r * 0.25, oy - orb.r * 0.25, 2, ox, oy, orb.r);
+        if (orb.isRose) {
+          rg.addColorStop(0, `rgba(255, 255, 255, ${orb.alpha + 0.15})`);
+          rg.addColorStop(0.7, `rgba(220, 38, 38, ${orb.alpha * 0.28})`);
+          rg.addColorStop(1, 'rgba(220, 38, 38, 0)');
         } else {
-          const s = p.size * 0.8;
-          ctx.beginPath();
-          ctx.moveTo(-s, 0);
-          ctx.lineTo(s, 0);
-          ctx.moveTo(0, -s);
-          ctx.lineTo(0, s);
-          ctx.stroke();
+          rg.addColorStop(0, `rgba(255, 255, 255, ${orb.alpha + 0.12})`);
+          rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
         }
-        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(ox, oy, orb.r, 0, Math.PI * 2);
+        ctx.fillStyle = rg;
+        ctx.fill();
+      }
+
+      // 3. Rising micro-pill light streaks
+      for (const p of particles) {
+        p.y += p.vy;
+        p.twinkle += 0.04;
+        if (p.y < -30) p.y = h + 30;
+
+        const px = p.x + pointerX * 12 * p.depth;
+        const py = p.y + pointerY * 10 * p.depth;
+        const a = p.alpha * (0.6 + 0.4 * Math.sin(p.twinkle));
+
+        ctx.beginPath();
+        ctx.strokeStyle = p.isRed ? `rgba(220, 38, 38, ${a})` : `rgba(9, 9, 11, ${a * 0.8})`;
+        ctx.lineWidth = 1.6;
+        ctx.lineCap = 'round';
+        ctx.moveTo(px, py);
+        ctx.lineTo(px, py + p.len);
+        ctx.stroke();
       }
 
       bgRafId = window.requestAnimationFrame(frame);

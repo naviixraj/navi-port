@@ -185,7 +185,7 @@
     // Reset sparks, shadow, multilang overlay, and role subtitle
     sparksEl.className = 'loader-sparks';
     shadowEl.classList.remove('is-wide');
-    wordEl.classList.remove('is-dimmed', 'is-entering');
+    wordEl.classList.remove('is-rolling-out', 'is-rolling-in');
     multilangEl.className = 'loader-multilang';
     multilangEl.innerHTML = '';
     roleEl.classList.remove('is-visible');
@@ -241,18 +241,18 @@
 
     // BEAT 4: Smooth upward roll through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
     const langStart = clumsyAt + 1850;
-    const langStep = 330;
+    const langStep = 360;
 
     schedule(() => {
       wordEl.classList.remove('is-name-shine');
-      wordEl.classList.add('is-dimmed');
+      wordEl.classList.add('is-rolling-out');
       multilangEl.classList.add('is-active');
     }, langStart);
 
     MULTILANG_NAMES.forEach((item, idx) => {
       schedule(() => {
         if (idx === 0) {
-          // #loader-word itself rolls out, so only roll in Tamil here (zero font/width jump)
+          // #loader-word itself runs cubeRollOut, so only roll in Tamil here
           multilangEl.innerHTML = `
             <div class="cube-stage">
               <div class="cube-face cube-in">${item.html}</div>
@@ -273,23 +273,23 @@
     const langEnd = langStart + MULTILANG_NAMES.length * langStep;
     schedule(() => {
       const lastLangHtml = MULTILANG_NAMES[MULTILANG_NAMES.length - 1].html;
-      // Arabic rolls out while #loader-word itself rolls smoothly back in
+      // Arabic runs cubeRollOut while #loader-word itself runs cubeRollIn
       multilangEl.innerHTML = `
         <div class="cube-stage">
           <div class="cube-face cube-out">${lastLangHtml}</div>
         </div>
       `;
-      wordEl.classList.remove('is-dimmed');
-      wordEl.classList.add('is-entering');
+      wordEl.classList.remove('is-rolling-out');
+      wordEl.classList.add('is-rolling-in');
     }, langEnd);
 
     schedule(() => {
       multilangEl.classList.remove('is-active');
-      wordEl.classList.remove('is-entering');
-    }, langEnd + 340);
+      wordEl.classList.remove('is-rolling-in');
+    }, langEnd + 380);
 
     // BEAT 5: Close gap & popcorn leap-and-slam morph into "PORTFOLIO"
-    const morphStart = langEnd + 420;
+    const morphStart = langEnd + 460;
     const morphStagger = 95;
 
     schedule(() => {

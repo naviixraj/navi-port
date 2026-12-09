@@ -76,7 +76,7 @@
 
     const slots = buildSlots();
     const leader = slots[0].slot;
-    leader.style.transform = 'translateX(4.0ch)';
+    leader.style.transform = 'translateX(4.9ch)';
 
     // BEAT 1 (0.0s): "N" pops in and looks around (comedic double-take)
     schedule(() => {

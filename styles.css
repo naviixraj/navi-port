@@ -269,7 +269,8 @@ a {
   font-weight: 700;
   font-size: clamp(2rem, 6.4vw, 4.7rem);
   line-height: 1.05;
-  color: #2d1622;
+  color: #f3edf0;
+  text-shadow: 0 2px 12px rgba(45, 22, 34, 0.32);
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
@@ -305,7 +306,8 @@ a {
 }
 
 .loader-multilang .ml-red {
-  color: #be185d;
+  color: #b83b68;
+  text-shadow: 0 2px 12px rgba(143, 36, 76, 0.22);
 }
 
 @keyframes cubeRollOut {
@@ -361,20 +363,20 @@ a {
 .letter-char {
   display: inline-block;
   transform-origin: bottom center;
-  background: linear-gradient(160deg, #2d1622 20%, #4a2538 100%);
+  background: linear-gradient(160deg, #faf7f9 15%, #e6dce1 60%, #cfc2c9 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 12px rgba(45, 22, 34, 0.14));
+  filter: drop-shadow(0 2px 10px rgba(45, 22, 34, 0.28));
   will-change: transform, opacity, filter;
 }
 
 .letter-slot.is-red .letter-char {
-  background: linear-gradient(160deg, #db2777 15%, #be185d 58%, #881337 100%);
+  background: linear-gradient(160deg, #d45b86 15%, #b83b68 58%, #8f244c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 14px rgba(190, 24, 93, 0.22));
+  filter: drop-shadow(0 2px 12px rgba(143, 36, 76, 0.24));
 }
 
 /* Stage 1: Leader letter "N" (cartoon squash & stretch) */
@@ -426,10 +428,10 @@ a {
 .loader-word.is-complete .letter-char {
   background: linear-gradient(
     110deg,
-    #4a2538 15%,
-    #2d1622 48%,
-    #64344d 60%,
-    #2d1622 85%
+    #cfc2c9 15%,
+    #faf7f9 48%,
+    #e6dce1 60%,
+    #faf7f9 85%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -441,10 +443,10 @@ a {
 .loader-word.is-complete .letter-slot.is-red .letter-char {
   background: linear-gradient(
     110deg,
-    #881337 15%,
-    #db2777 48%,
-    #be185d 60%,
-    #9d174d 85%
+    #8f244c 15%,
+    #d45b86 48%,
+    #b83b68 60%,
+    #9e2d56 85%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -461,14 +463,14 @@ a {
   font-size: clamp(0.85rem, 1.6vw, 1.08rem);
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: #3d1e2e;
+  color: #5c3d4c;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .loader-role .role-accent {
-  color: #be185d;
+  color: #b83b68;
 }
 
 .loader-role.is-visible {

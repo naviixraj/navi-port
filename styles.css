@@ -987,18 +987,18 @@ a {
 @keyframes leaderTiltIn {
   0% {
     opacity: 0;
-    transform: translateY(36px) scaleX(0.75) scaleY(1.25) rotate(-18deg);
+    transform: translateY(-200px) scaleX(0.76) scaleY(1.32) rotate(-14deg);
     filter: blur(5px);
   }
-  30% {
+  32% {
     opacity: 1;
-    transform: translateY(0) scaleX(1.2) scaleY(0.78) rotate(-18deg);
+    transform: translateY(6px) scaleX(1.28) scaleY(0.7) rotate(-18deg);
     filter: blur(0);
   }
-  52% {
-    transform: translateY(-6px) scale(1) rotate(14deg);
+  56% {
+    transform: translateY(-8px) scale(1) rotate(14deg);
   }
-  75% {
+  78% {
     transform: translateY(0) scale(1) rotate(-20deg);
   }
   100% {

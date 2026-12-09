@@ -147,8 +147,9 @@
       if (idx >= 3 && idx <= 5) {
         slot.classList.add('is-red');
       }
-      // Alternate cartoon tilt angle for falling letters
+      // Alternate cartoon tilt angle & whole-word shine index
       slot.style.setProperty('--tilt', idx % 2 === 0 ? '-12deg' : '11deg');
+      slot.style.setProperty('--i', idx);
 
       const inner = document.createElement('span');
       inner.className = 'letter-char';

@@ -374,7 +374,7 @@ a {
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 2px 10px rgba(9, 9, 11, 0.16));
-  animation: wordShine 1.2s linear calc(var(--i, 0) * 32ms) infinite;
+  animation: wordShine 0.7s linear calc(var(--i, 0) * 32ms) 1 forwards;
   will-change: transform, opacity, filter, background-position;
 }
 
@@ -401,34 +401,34 @@ a {
 }
 
 .letter-slot.leader-enter .letter-char {
-  animation: leaderTiltIn 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, wordShine 1.2s linear calc(var(--i, 0) * 32ms) infinite;
+  animation: leaderTiltIn 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, wordShine 0.7s linear calc(var(--i, 0) * 32ms) 1 forwards;
 }
 
 .letter-slot.leader-snap .letter-char {
-  animation: leaderSnapUpright 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, wordShine 1.2s linear calc(var(--i, 0) * 32ms) infinite;
+  animation: leaderSnapUpright 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, wordShine 0.7s linear calc(var(--i, 0) * 32ms) 1 forwards;
 }
 
 /* Stage 2: Letters falling from top with cartoon bounce */
 .letter-slot.drop-enter .letter-char {
-  animation: dropFromTop 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards, wordShine 1.2s linear calc(var(--i, 0) * 32ms) infinite;
+  animation: dropFromTop 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards, wordShine 0.7s linear calc(var(--i, 0) * 32ms) 1 forwards;
 }
 
 /* Late clumsy "J" that lands crooked and fixes itself */
 .letter-slot.drop-clumsy .letter-char {
-  animation: dropClumsy 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards, wordShine 1.2s linear calc(var(--i, 0) * 32ms) infinite;
+  animation: dropClumsy 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards, wordShine 0.7s linear calc(var(--i, 0) * 32ms) 1 forwards;
 }
 
 .letter-slot.clumsy-fix .letter-char {
-  animation: clumsyFix 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, wordShine 1.2s linear calc(var(--i, 0) * 32ms) infinite;
+  animation: clumsyFix 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, wordShine 0.7s linear calc(var(--i, 0) * 32ms) 1 forwards;
 }
 
 /* Stage 3: Popcorn leap-and-slam morph to PORTFOLIO */
 .letter-slot.is-morphing .letter-char {
-  animation: morphFlip 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, wordShine 1.2s linear calc(var(--i, 0) * 32ms) infinite;
+  animation: morphFlip 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, wordShine 0.7s linear calc(var(--i, 0) * 32ms) 1 forwards;
 }
 
 .letter-slot.cheeky-hop .letter-char {
-  animation: cheekyHop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, wordShine 1.2s linear calc(var(--i, 0) * 32ms) infinite;
+  animation: cheekyHop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, wordShine 0.7s linear calc(var(--i, 0) * 32ms) 1 forwards;
 }
 
 .letter-slot.is-morphed .letter-char {
@@ -439,14 +439,18 @@ a {
   filter: drop-shadow(0 1px 0 rgba(131, 24, 67, 0.35)) drop-shadow(0 4px 14px rgba(219, 39, 119, 0.3));
 }
 
-/* Fast unified glossy shine wave across the whole PORTFOLIO word */
+/* Single fast glossy shine wave across the whole PORTFOLIO word */
 .loader-word.is-complete .letter-char {
-  animation: wordShine 0.95s linear calc(var(--i, 0) * 28ms) infinite;
+  animation: wordShineFinal 0.52s linear calc(var(--i, 0) * 28ms) 1 forwards;
 }
 
 @keyframes wordShine {
   0% { background-position: 150% 0; }
-  42% { background-position: -50% 0; }
+  100% { background-position: -50% 0; }
+}
+
+@keyframes wordShineFinal {
+  0% { background-position: 150% 0; }
   100% { background-position: -50% 0; }
 }
 

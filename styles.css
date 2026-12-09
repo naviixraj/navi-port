@@ -269,8 +269,8 @@ a {
   font-weight: 700;
   font-size: clamp(2rem, 6.4vw, 4.7rem);
   line-height: 1.05;
-  color: #ffffff;
-  text-shadow: 0 2px 0 rgba(131, 24, 67, 0.45), 0 6px 18px rgba(131, 24, 67, 0.32);
+  color: #111115;
+  text-shadow: none;
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
@@ -363,11 +363,11 @@ a {
 .letter-char {
   display: inline-block;
   transform-origin: bottom center;
-  background: linear-gradient(160deg, #ffffff 30%, #fdf2f8 100%);
+  background: linear-gradient(160deg, #09090b 25%, #27272a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 0 rgba(131, 24, 67, 0.45)) drop-shadow(0 6px 16px rgba(131, 24, 67, 0.3));
+  filter: drop-shadow(0 2px 12px rgba(9, 9, 11, 0.14));
   will-change: transform, opacity, filter;
 }
 
@@ -428,10 +428,10 @@ a {
 .loader-word.is-complete .letter-char {
   background: linear-gradient(
     110deg,
-    #fce7f3 15%,
-    #ffffff 48%,
-    #fbcfe8 60%,
-    #ffffff 85%
+    #27272a 15%,
+    #09090b 48%,
+    #3f3f46 60%,
+    #09090b 85%
   );
   background-size: 220% 100%;
   -webkit-background-clip: text;
@@ -463,8 +463,8 @@ a {
   font-size: clamp(0.85rem, 1.6vw, 1.08rem);
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: #ffffff;
-  text-shadow: 0 1px 8px rgba(131, 24, 67, 0.45);
+  color: #111115;
+  text-shadow: none;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);

@@ -243,11 +243,11 @@
       leader.classList.add('leader-snap');
       leader.style.transform = 'translateX(0)';
       shadowEl.classList.add('is-wide');
-    }, 1300);
+    }, 980);
 
     // Letters A-V-E-E-N R-A fall from top
-    const dropStart = 1480;
-    const dropStagger = 95;
+    const dropStart = 1120;
+    const dropStagger = 70;
 
     for (let i = 1; i < slots.length - 1; i++) {
       schedule(() => {
@@ -258,7 +258,7 @@
     }
 
     // BEAT 3: Clumsy "J" drops LATE and lands crooked, then fixes itself!
-    const clumsyAt = dropStart + (slots.length - 2) * dropStagger + 460;
+    const clumsyAt = dropStart + (slots.length - 2) * dropStagger + 340;
     const lastSlot = slots[slots.length - 1].slot;
 
     schedule(() => {
@@ -268,15 +268,15 @@
 
     schedule(() => {
       triggerRipple(260);
-    }, clumsyAt + 520);
+    }, clumsyAt + 380);
 
     schedule(() => {
       lastSlot.classList.add('clumsy-fix');
-    }, clumsyAt + 880);
+    }, clumsyAt + 660);
 
     // BEAT 4: Fast upward roll through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
-    const langStart = clumsyAt + 1300;
-    const langStep = 250;
+    const langStart = clumsyAt + 980;
+    const langStep = 180;
     const englishHtml = '<span>NAV<span class="ml-red">EEN</span> RAJ</span>';
 
     schedule(() => {
@@ -310,15 +310,15 @@
     schedule(() => {
       multilangEl.classList.remove('is-active');
       wordEl.classList.remove('is-dimmed');
-    }, langEnd + 240);
+    }, langEnd + 170);
 
     // BEAT 5: Close gap & popcorn leap-and-slam morph into "PORTFOLIO"
-    const morphStart = langEnd + 320;
-    const morphStagger = 135;
+    const morphStart = langEnd + 220;
+    const morphStagger = 95;
 
     schedule(() => {
       slots[WORD_GAP_INDEX].slot.classList.add('gap-closed');
-    }, morphStart - 180);
+    }, morphStart - 130);
 
     slots.forEach(({ slot, inner }, idx) => {
       schedule(() => {
@@ -328,26 +328,26 @@
           inner.textContent = TARGET_CHARS[idx];
           slot.classList.toggle('is-red', idx >= 3 && idx <= 5);
           slot.classList.add('is-morphed');
-        }, 330);
+        }, 240);
       }, morphStart + idx * morphStagger);
     });
 
     // Cheeky extra hop on the last "O" + Shimmer, Ripple & "Full-Stack Developer"
-    const completeAt = morphStart + slots.length * morphStagger + 340;
+    const completeAt = morphStart + slots.length * morphStagger + 260;
     schedule(() => {
       lastSlot.classList.add('cheeky-hop');
-    }, completeAt - 140);
+    }, completeAt - 100);
 
     schedule(() => {
       wordEl.classList.add('is-complete');
       roleEl.classList.add('is-visible');
       triggerRipple(520);
-    }, completeAt + 240);
+    }, completeAt + 180);
 
     // Reveal main portfolio
     schedule(() => {
       finishLoader();
-    }, completeAt + 1500);
+    }, completeAt + 1150);
   }
 
   // Event listeners

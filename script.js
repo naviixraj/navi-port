@@ -136,7 +136,7 @@
 
   function buildSlots() {
     wordEl.innerHTML = '';
-    wordEl.classList.remove('is-complete');
+    wordEl.classList.remove('is-complete', 'is-name-shine');
 
     return SOURCE_CHARS.map((char, idx) => {
       const slot = document.createElement('span');
@@ -234,11 +234,17 @@
       lastSlot.classList.add('clumsy-fix');
     }, clumsyAt + 660);
 
+    // Single fast shine across the full English name "NAVEEN RAJ"
+    schedule(() => {
+      wordEl.classList.add('is-name-shine');
+    }, clumsyAt + 1060);
+
     // BEAT 4: Smooth upward roll through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
-    const langStart = clumsyAt + 980;
+    const langStart = clumsyAt + 1850;
     const langStep = 250;
 
     schedule(() => {
+      wordEl.classList.remove('is-name-shine');
       wordEl.classList.add('is-dimmed');
       multilangEl.classList.add('is-active');
     }, langStart);

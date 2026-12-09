@@ -27,9 +27,15 @@
   let bgRafId = null;
   let pointerX = -9999;
   let pointerY = -9999;
+  let smoothX = -9999;
+  let smoothY = -9999;
   let bgPhase = 0;
 
   window.addEventListener('mousemove', (e) => {
+    if (smoothX < -5000) {
+      smoothX = e.clientX;
+      smoothY = e.clientY;
+    }
     pointerX = e.clientX;
     pointerY = e.clientY;
   });
@@ -58,7 +64,13 @@
       ctx.clearRect(0, 0, w, h);
       bgPhase += 0.032;
 
-      const spacing = 32;
+      // Smooth cursor trail
+      if (pointerX > -5000) {
+        smoothX += (pointerX - smoothX) * 0.16;
+        smoothY += (pointerY - smoothY) * 0.16;
+      }
+
+      const spacing = 30;
       const cols = Math.ceil(w / spacing) + 1;
       const rows = Math.ceil(h / spacing) + 1;
       const cx = w / 2;
@@ -69,21 +81,30 @@
           const x = c * spacing;
           const y = r * spacing;
 
-          // Gentle diagonal traveling wave across the dot-matrix
-          const wave = Math.sin(x * 0.012 + y * 0.012 - bgPhase);
+          // Dual-wave ripple across the dot-matrix
+          const waveA = Math.sin(x * 0.012 + y * 0.012 - bgPhase);
+          const waveB = Math.cos(x * 0.008 - y * 0.01 + bgPhase * 0.7);
+          const wave = (waveA + waveB * 0.55) / 1.55;
+
           const distCenter = Math.hypot(x - cx, y - cy);
-          // Fade out slightly right behind the center text so letters stay razor-sharp
           const centerMask = Math.min(1, Math.max(0.25, (distCenter - 90) / 180));
 
-          const distMouse = Math.hypot(x - pointerX, y - pointerY);
-          const hover = Math.max(0, 1 - distMouse / 150);
+          const dx = x - smoothX;
+          const dy = y - smoothY;
+          const distMouse = Math.hypot(dx, dy);
+          const hover = Math.max(0, 1 - distMouse / 160);
 
-          const radius = 1.0 + (wave + 1) * 0.45 + hover * 2.1;
-          const alpha = (0.07 + (wave + 1) * 0.045) * centerMask + hover * 0.35;
+          // Subtle magnetic push away from cursor
+          const push = hover * hover * 7;
+          const drawX = distMouse > 0.01 ? x + (dx / distMouse) * push : x;
+          const drawY = distMouse > 0.01 ? y + (dy / distMouse) * push : y;
+
+          const radius = 1.05 + (wave + 1) * 0.5 + hover * 2.3;
+          const alpha = (0.075 + (wave + 1) * 0.048) * centerMask + hover * 0.38;
 
           ctx.beginPath();
-          ctx.arc(x, y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = hover > 0.15
+          ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+          ctx.fillStyle = hover > 0.12
             ? `rgba(185, 28, 28, ${alpha})`
             : `rgba(9, 9, 11, ${alpha})`;
           ctx.fill();

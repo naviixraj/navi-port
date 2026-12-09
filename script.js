@@ -285,7 +285,7 @@
 
     MULTILANG_NAMES.forEach((item, idx) => {
       schedule(() => {
-        multilangEl.innerHTML = `<span class="ml-lang">${item.lang}</span>${item.html}`;
+        multilangEl.innerHTML = item.html;
       }, langStart + idx * langStep);
     });
 

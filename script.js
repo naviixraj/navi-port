@@ -26,6 +26,7 @@
   let activeTimers = [];
   let bgRafId = null;
   let particles = [];
+  let wavePhase = 0;
 
   function initBgCanvas() {
     if (!bgCanvas) return;
@@ -37,18 +38,21 @@
     const ctx = bgCanvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const shapes = ['dot', 'plus'];
-    particles = Array.from({ length: 36 }, (_, i) => ({
+    const shapes = ['diamond', 'dash', 'spark'];
+    particles = Array.from({ length: 42 }, (_, i) => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.65,
-      vy: (Math.random() - 0.5) * 0.65 - 0.15,
-      size: 2.5 + Math.random() * 4.5,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: -(0.35 + Math.random() * 0.75),
+      size: 3 + Math.random() * 5,
       rot: Math.random() * Math.PI * 2,
-      vRot: (Math.random() - 0.5) * 0.025,
+      vRot: (Math.random() - 0.5) * 0.02,
       type: shapes[i % shapes.length],
-      alpha: 0.08 + Math.random() * 0.14,
+      isRed: i % 3 === 0,
+      alpha: 0.1 + Math.random() * 0.16,
+      twinkle: Math.random() * Math.PI * 2,
     }));
+    wavePhase = 0;
   }
 
   function startBgAnimation() {
@@ -61,52 +65,71 @@
       const w = window.innerWidth;
       const h = window.innerHeight;
       ctx.clearRect(0, 0, w, h);
+      wavePhase += 0.018;
 
-      // Update & draw particles
+      // 1. Flowing silk wave ribbons across the canvas
+      const ribbons = [
+        { yFrac: 0.34, amp: 28, freq: 0.0042, speed: 1, color: 'rgba(220, 38, 38, 0.075)', lw: 1.4 },
+        { yFrac: 0.52, amp: 36, freq: 0.0034, speed: -0.8, color: 'rgba(9, 9, 11, 0.055)', lw: 1.2 },
+        { yFrac: 0.68, amp: 24, freq: 0.0048, speed: 1.25, color: 'rgba(220, 38, 38, 0.06)', lw: 1.1 },
+      ];
+
+      for (const r of ribbons) {
+        ctx.beginPath();
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = r.lw;
+        const baseY = h * r.yFrac;
+        for (let x = 0; x <= w; x += 18) {
+          const y = baseY + Math.sin(x * r.freq + wavePhase * r.speed) * r.amp;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      // 2. Upward-drifting crimson & ink-black geometric sparkles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        p.x += p.vx;
+        p.x += p.vx + Math.sin(wavePhase + i) * 0.18;
         p.y += p.vy;
         p.rot += p.vRot;
+        p.twinkle += 0.04;
 
         if (p.x < -20) p.x = w + 20;
         if (p.x > w + 20) p.x = -20;
         if (p.y < -20) p.y = h + 20;
-        if (p.y > h + 20) p.y = -20;
 
-        // Constellation lines to nearby particles
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const dx = p.x - q.x;
-          const dy = p.y - q.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 140) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(9, 9, 11, ${(1 - dist / 140) * 0.065})`;
-            ctx.lineWidth = 1;
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.stroke();
-          }
-        }
+        const a = p.alpha * (0.65 + 0.35 * Math.sin(p.twinkle));
+        const col = p.isRed ? `rgba(220, 38, 38, ${a})` : `rgba(9, 9, 11, ${a})`;
 
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
-        ctx.strokeStyle = `rgba(9, 9, 11, ${p.alpha})`;
-        ctx.fillStyle = `rgba(9, 9, 11, ${p.alpha})`;
+        ctx.strokeStyle = col;
+        ctx.fillStyle = col;
         ctx.lineWidth = 1.4;
 
-        if (p.type === 'dot') {
+        if (p.type === 'diamond') {
+          const s = p.size * 0.75;
           ctx.beginPath();
-          ctx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+          ctx.moveTo(0, -s);
+          ctx.lineTo(s * 0.7, 0);
+          ctx.lineTo(0, s);
+          ctx.lineTo(-s * 0.7, 0);
+          ctx.closePath();
           ctx.fill();
-        } else {
+        } else if (p.type === 'dash') {
           ctx.beginPath();
           ctx.moveTo(-p.size, 0);
           ctx.lineTo(p.size, 0);
-          ctx.moveTo(0, -p.size);
-          ctx.lineTo(0, p.size);
+          ctx.stroke();
+        } else {
+          const s = p.size * 0.8;
+          ctx.beginPath();
+          ctx.moveTo(-s, 0);
+          ctx.lineTo(s, 0);
+          ctx.moveTo(0, -s);
+          ctx.lineTo(0, s);
           ctx.stroke();
         }
         ctx.restore();

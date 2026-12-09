@@ -3,11 +3,20 @@
   const TARGET_CHARS = ['P', 'O', 'R', 'T', 'F', 'O', 'L', 'I', 'O'];
   const WORD_GAP_INDEX = 6; // Space before "RAJ"
 
+  const MULTILANG_NAMES = [
+    { lang: 'TAMIL', html: '<span>ந<span class="ml-red">வீன்</span> ராஜ்</span>' },
+    { lang: 'HINDI', html: '<span>न<span class="ml-red">वीन</span> राज</span>' },
+    { lang: 'JAPANESE', html: '<span>ナ<span class="ml-red">ヴィーン</span>・ラジ</span>' },
+    { lang: 'KOREAN', html: '<span>나<span class="ml-red">빈</span> 라즈</span>' },
+    { lang: 'ARABIC', html: '<span>نا<span class="ml-red">فين</span> راج</span>' },
+  ];
+
   const loaderEl = document.getElementById('loader');
   const bgCanvas = document.getElementById('loader-bg-canvas');
   const sparksEl = document.getElementById('loader-sparks');
   const shadowEl = document.querySelector('.loader-shadow');
   const wordEl = document.getElementById('loader-word');
+  const multilangEl = document.getElementById('loader-multilang');
   const roleEl = document.getElementById('loader-role');
   const skipBtn = document.getElementById('skip-loader');
   const replayBtn = document.getElementById('replay-intro');
@@ -208,9 +217,12 @@
     appEl.classList.remove('is-visible');
     loaderEl.classList.remove('is-hidden', 'is-exiting');
 
-    // Reset sparks, shadow, and role subtitle
+    // Reset sparks, shadow, multilang overlay, and role subtitle
     sparksEl.className = 'loader-sparks';
     shadowEl.classList.remove('is-wide');
+    wordEl.classList.remove('is-dimmed');
+    multilangEl.className = 'loader-multilang';
+    multilangEl.innerHTML = '';
     roleEl.classList.remove('is-visible');
     void sparksEl.offsetWidth; // Force reflow for replay
 
@@ -262,8 +274,33 @@
       lastSlot.classList.add('clumsy-fix');
     }, clumsyAt + 880);
 
-    // BEAT 4: Close gap & popcorn leap-and-slam morph into "PORTFOLIO"
-    const morphStart = clumsyAt + 1620;
+    // BEAT 4: Multilingual name transition reel (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
+    const langStart = clumsyAt + 1500;
+    const langStep = 440;
+
+    schedule(() => {
+      wordEl.classList.add('is-dimmed');
+      multilangEl.classList.add('is-active');
+    }, langStart);
+
+    MULTILANG_NAMES.forEach((item, idx) => {
+      schedule(() => {
+        multilangEl.classList.remove('is-popping');
+        multilangEl.innerHTML = `<span class="ml-lang">${item.lang}</span>${item.html}`;
+        void multilangEl.offsetWidth;
+        multilangEl.classList.add('is-popping');
+        triggerRipple(240);
+      }, langStart + idx * langStep);
+    });
+
+    const langEnd = langStart + MULTILANG_NAMES.length * langStep + 120;
+    schedule(() => {
+      multilangEl.classList.remove('is-active', 'is-popping');
+      wordEl.classList.remove('is-dimmed');
+    }, langEnd);
+
+    // BEAT 5: Close gap & popcorn leap-and-slam morph into "PORTFOLIO"
+    const morphStart = langEnd + 260;
     const morphStagger = 135;
 
     schedule(() => {

@@ -18,7 +18,6 @@
   const wordEl = document.getElementById('loader-word');
   const multilangEl = document.getElementById('loader-multilang');
   const roleEl = document.getElementById('loader-role');
-  const skipBtn = document.getElementById('skip-loader');
   const replayBtn = document.getElementById('replay-intro');
   const appEl = document.getElementById('app');
   const copyEmailBtn = document.getElementById('copy-email');
@@ -320,8 +319,6 @@
   }
 
   // Event listeners
-  skipBtn.addEventListener('click', finishLoader);
-
   replayBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     runCinematicIntro();

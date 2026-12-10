@@ -13,7 +13,6 @@
 
   const loaderEl = document.getElementById('loader');
   const bgCanvas = document.getElementById('loader-bg-canvas');
-  const sparksEl = document.getElementById('loader-sparks');
   const shadowEl = document.querySelector('.loader-shadow');
   const wordEl = document.getElementById('loader-word');
   const multilangEl = document.getElementById('loader-multilang');
@@ -147,8 +146,7 @@
       if (idx >= 3 && idx <= 5) {
         slot.classList.add('is-red');
       }
-      // Alternate cartoon tilt angle & whole-word shine index
-      slot.style.setProperty('--tilt', idx % 2 === 0 ? '-12deg' : '11deg');
+      // Whole-word shine index
       slot.style.setProperty('--i', idx);
 
       const inner = document.createElement('span');
@@ -182,38 +180,34 @@
     appEl.classList.remove('is-visible');
     loaderEl.classList.remove('is-hidden', 'is-exiting');
 
-    // Reset sparks, shadow, multilang overlay, and role subtitle
-    sparksEl.className = 'loader-sparks';
+    // Reset shadow, multilang overlay, and role subtitle
     shadowEl.classList.remove('is-wide');
-    wordEl.classList.remove('is-rolling-out', 'is-rolling-in');
+    wordEl.classList.remove('is-rolling-out', 'is-rolling-in', 'is-name-shine', 'is-complete');
     multilangEl.className = 'loader-multilang';
     multilangEl.innerHTML = '';
     roleEl.classList.remove('is-visible');
-    void sparksEl.offsetWidth; // Force reflow for replay
 
     const slots = buildSlots();
     const leader = slots[0].slot;
     leader.style.transform = 'translateX(4.25ch)';
 
-    // BEAT 1 (0.0s): "N" pops in and looks around (comedic double-take)
+    // BEAT 1 (0.0s): "N" enters cleanly from above at center
     schedule(() => {
       leader.classList.remove('is-hidden-slot');
       leader.classList.add('leader-enter');
-    }, 120);
+    }, 100);
 
-    // BEAT 2: Sparks burst, "N" boings upright & glides left
+    // BEAT 2: "N" glides smoothly left as remaining letters cascade in
     schedule(() => {
-      sparksEl.classList.add('is-bursting');
-      leader.classList.add('leader-snap');
       leader.style.transform = 'translateX(0)';
       shadowEl.classList.add('is-wide');
-    }, 980);
+    }, 520);
 
-    // Letters A-V-E-E-N R-A fall from top
-    const dropStart = 1120;
-    const dropStagger = 70;
+    // Letters A-V-E-E-N R-A-J cascade cleanly from above
+    const dropStart = 640;
+    const dropStagger = 55;
 
-    for (let i = 1; i < slots.length - 1; i++) {
+    for (let i = 1; i < slots.length; i++) {
       schedule(() => {
         const { slot } = slots[i];
         slot.classList.remove('is-hidden-slot');
@@ -221,26 +215,14 @@
       }, dropStart + (i - 1) * dropStagger);
     }
 
-    // BEAT 3: Clumsy "J" drops LATE and lands crooked, then fixes itself!
-    const clumsyAt = dropStart + (slots.length - 2) * dropStagger + 340;
-    const lastSlot = slots[slots.length - 1].slot;
-
-    schedule(() => {
-      lastSlot.classList.remove('is-hidden-slot');
-      lastSlot.classList.add('drop-clumsy');
-    }, clumsyAt);
-
-    schedule(() => {
-      lastSlot.classList.add('clumsy-fix');
-    }, clumsyAt + 660);
-
     // Single fast shine across the full English name "NAVEEN RAJ"
+    const assembledAt = dropStart + (slots.length - 1) * dropStagger + 460;
     schedule(() => {
       wordEl.classList.add('is-name-shine');
-    }, clumsyAt + 1060);
+    }, assembledAt);
 
-    // BEAT 4: Smooth upward roll through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
-    const langStart = clumsyAt + 1850;
+    // BEAT 3: Smooth upward roll through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
+    const langStart = assembledAt + 820;
     const langStep = 360;
 
     schedule(() => {
@@ -288,13 +270,13 @@
       wordEl.classList.remove('is-rolling-in');
     }, langEnd + 380);
 
-    // BEAT 5: Close gap & popcorn leap-and-slam morph into "PORTFOLIO"
-    const morphStart = langEnd + 460;
-    const morphStagger = 95;
+    // BEAT 4: Close gap & sleek 3D vertical flip morph into "PORTFOLIO"
+    const morphStart = langEnd + 420;
+    const morphStagger = 75;
 
     schedule(() => {
       slots[WORD_GAP_INDEX].slot.classList.add('gap-closed');
-    }, morphStart - 130);
+    }, morphStart - 100);
 
     slots.forEach(({ slot, inner }, idx) => {
       schedule(() => {
@@ -304,25 +286,22 @@
           inner.textContent = TARGET_CHARS[idx];
           slot.classList.toggle('is-red', idx >= 3 && idx <= 5);
           slot.classList.add('is-morphed');
-        }, 240);
+        }, 210);
       }, morphStart + idx * morphStagger);
     });
 
-    // Cheeky extra hop on the last "O" + Shimmer, Ripple & "Full-Stack Developer"
-    const completeAt = morphStart + slots.length * morphStagger + 260;
-    schedule(() => {
-      lastSlot.classList.add('cheeky-hop');
-    }, completeAt - 100);
+    // Shimmer & "Full-Stack Developer" editorial reveal
+    const completeAt = morphStart + slots.length * morphStagger + 320;
 
     schedule(() => {
       wordEl.classList.add('is-complete');
       roleEl.classList.add('is-visible');
-    }, completeAt + 180);
+    }, completeAt);
 
     // Reveal main portfolio
     schedule(() => {
       finishLoader();
-    }, completeAt + 1150);
+    }, completeAt + 1050);
   }
 
   // Event listeners

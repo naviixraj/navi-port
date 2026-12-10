@@ -611,6 +611,7 @@ a {
   z-index: 2;
   display: flex;
   justify-content: center;
+  min-height: 555px;
   margin-top: -96px;
   padding-bottom: 18px;
   perspective: 1400px;
@@ -640,19 +641,35 @@ a {
   will-change: transform;
 }
 
-/* Woven Lanyard Strap + Rivet + Swivel Clasp + Vinyl Loop */
-.id-lanyard {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  pointer-events: none;
-  transform-style: preserve-3d;
-}
-
-.id-strap {
+/* 3-Segment Articulated X/Y/Z Lanyard Rope */
+.id-rope-seg {
   position: relative;
   width: 32px;
-  height: 92px;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.id-rope-1 {
+  height: 32px;
+}
+
+.id-rope-2,
+.id-rope-3 {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: 31px;
+}
+
+.id-rope-3 {
+  margin-bottom: 458px;
+}
+
+.id-strap-texture {
+  position: absolute;
+  inset: 0;
   background:
     repeating-linear-gradient(
       45deg,
@@ -665,8 +682,19 @@ a {
   border-left: 2px solid #db2777;
   border-right: 2px solid #db2777;
   box-shadow:
-    inset 0 -12px 18px rgba(0, 0, 0, 0.5),
-    0 10px 20px rgba(0, 0, 0, 0.16);
+    inset 0 -8px 14px rgba(0, 0, 0, 0.42),
+    0 8px 16px rgba(0, 0, 0, 0.14);
+}
+
+.id-rope-end {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
 }
 
 .id-strap-stitch {

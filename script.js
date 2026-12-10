@@ -289,8 +289,11 @@
     });
   }
 
-  // Hanging 3D ID Card: Real X, Y, Z spring-damper physics + cursor-focus flip
+  // Hanging 3D ID Card + 3-Segment Articulated Rope: Real X, Y, Z spring-damper physics
   const idPendulum = document.getElementById('id-pendulum');
+  const idRope1 = document.getElementById('id-rope-1');
+  const idRope2 = document.getElementById('id-rope-2');
+  const idRope3 = document.getElementById('id-rope-3');
   const idCardHitarea = document.getElementById('id-card-hitarea');
   const idCard3d = document.getElementById('id-card-3d');
   const idWallShadow = document.getElementById('id-wall-shadow');
@@ -302,11 +305,15 @@
     let targetMouseX = 0; // -1..1
     let targetMouseY = 0; // -1..1
 
-    // Spring state for X, Y, Z axes
+    // Spring state for X, Y, Z axes + lagged rope joints
     const state = {
       rx: 0, vrx: 0,
       ry: 0, vry: 0,
       rz: 0, vrz: 0,
+      r2x: 0, vr2x: 0,
+      r2z: 0, vr2z: 0,
+      r3x: 0, vr3x: 0,
+      r3z: 0, vr3z: 0,
       tx: 0, vtx: 0,
       ty: 0, vty: 0,
       tz: 0, vtz: 0,
@@ -360,37 +367,57 @@
       t += 0.022;
 
       // Natural coupled X/Y/Z pendulum sway when hanging
-      const idleZ = Math.sin(t) * 2.2;
-      const idleY = Math.cos(t * 0.7) * 3.5;
-      const idleX = Math.sin(t * 1.3) * 1.4;
-      const idleTx = Math.sin(t) * 4;
-      const idleTy = Math.abs(Math.cos(t)) * 2.5;
+      const idleZ = Math.sin(t) * 2.4;
+      const idleY = Math.cos(t * 0.7) * 3.8;
+      const idleX = Math.sin(t * 1.3) * 1.6;
+      const idleTx = Math.sin(t) * 3.5;
+      const idleTy = Math.abs(Math.cos(t)) * 2.2;
       const idleTz = Math.sin(t * 0.8) * 5;
 
-      const targetRx = isCardFocused ? -targetMouseY * 11 : idleX - targetMouseY * 4;
-      const targetRy = isCardFocused ? targetMouseX * 13 : idleY + targetMouseX * 6;
-      const targetRz = isCardFocused ? targetMouseX * 2.5 : idleZ + targetMouseX * 2.2;
-      const targetTx = isCardFocused ? targetMouseX * 6 : idleTx + targetMouseX * 5;
-      const targetTy = isCardFocused ? targetMouseY * 4 : idleTy + targetMouseY * 3;
+      const targetRx = isCardFocused ? -targetMouseY * 11 : idleX - targetMouseY * 4.5;
+      const targetRy = isCardFocused ? targetMouseX * 13 : idleY + targetMouseX * 6.5;
+      const targetRz = isCardFocused ? targetMouseX * 2.8 : idleZ + targetMouseX * 2.6;
+      const targetTx = isCardFocused ? targetMouseX * 5 : idleTx + targetMouseX * 4;
+      const targetTy = isCardFocused ? targetMouseY * 3.5 : idleTy + targetMouseY * 2.5;
       const targetTz = isCardFocused ? 28 : idleTz;
       const targetFlip = isCardFocused ? 180 : 0;
 
       [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.09, 0.78);
       [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.09, 0.78);
-      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.07, 0.8);
+      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.075, 0.8);
+      // Lagged rope joints follow parent angle with natural whip/flex
+      [state.r2x, state.vr2x] = stepSpring(state.r2x, state.vr2x, state.rx, 0.065, 0.76);
+      [state.r2z, state.vr2z] = stepSpring(state.r2z, state.vr2z, state.rz, 0.065, 0.76);
+      [state.r3x, state.vr3x] = stepSpring(state.r3x, state.vr3x, state.r2x, 0.055, 0.74);
+      [state.r3z, state.vr3z] = stepSpring(state.r3z, state.vr3z, state.r2z, 0.055, 0.74);
+
       [state.tx, state.vtx] = stepSpring(state.tx, state.vtx, targetTx, 0.08, 0.8);
       [state.ty, state.vty] = stepSpring(state.ty, state.vty, targetTy, 0.08, 0.8);
       [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.09, 0.78);
       [state.flip, state.vflip] = stepSpring(state.flip, state.vflip, targetFlip, 0.1, 0.76);
 
-      // Lanyard rig carries X/Y/Z swing & position
+      // Top anchor subtle X/Y/Z shift
       idPendulum.style.transform =
-        `translate3d(${state.tx.toFixed(2)}px, ${state.ty.toFixed(2)}px, ${state.tz.toFixed(2)}px) ` +
-        `rotateZ(${state.rz.toFixed(2)}deg) rotateX(${(state.rx * 0.35).toFixed(2)}deg)`;
+        `translate3d(${(state.tx * 0.35).toFixed(2)}px, ${(state.ty * 0.35).toFixed(2)}px, ${(state.tz * 0.3).toFixed(2)}px)`;
 
-      // Swivel clasp twists slightly when the card flips
+      // 3-segment flexible rope bends & twists in X, Y, and Z
+      const ropeTwistY = state.ry * 0.55 + state.flip * 0.08;
+      if (idRope1) {
+        idRope1.style.transform =
+          `rotateZ(${(state.rz * 0.45).toFixed(2)}deg) rotateX(${(state.rx * 0.25).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.35).toFixed(2)}deg)`;
+      }
+      if (idRope2) {
+        idRope2.style.transform =
+          `rotateZ(${(state.r2z * 0.55).toFixed(2)}deg) rotateX(${(state.r2x * 0.35).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.45).toFixed(2)}deg)`;
+      }
+      if (idRope3) {
+        idRope3.style.transform =
+          `translateZ(${(state.tz * 0.35).toFixed(2)}px) rotateZ(${(state.r3z * 0.65).toFixed(2)}deg) rotateX(${(state.r3x * 0.45).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.55).toFixed(2)}deg)`;
+      }
+
+      // Swivel clasp twists along Y when the card flips
       if (idClasp) {
-        idClasp.style.transform = `rotateY(${(state.flip * 0.14).toFixed(2)}deg)`;
+        idClasp.style.transform = `rotateY(${(state.flip * 0.18 + state.ry * 0.3).toFixed(2)}deg)`;
       }
 
       // Dynamic wall cast shadow shifts opposite to X/Y tilt and expands with +Z lift
@@ -401,8 +428,9 @@
         idWallShadow.style.transform = `translate3d(${shX.toFixed(2)}px, ${shY.toFixed(2)}px, -40px) scale(${shScale.toFixed(3)})`;
       }
 
-      // Card carries 3D X/Y flip & tilt
+      // Card carries 3D X/Y flip & tilt + Z depth
       idCard3d.style.transform =
+        `translateZ(${(state.tz * 0.45).toFixed(2)}px) ` +
         `rotateY(${(state.flip + state.ry).toFixed(2)}deg) ` +
         `rotateX(${state.rx.toFixed(2)}deg)`;
 

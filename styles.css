@@ -641,85 +641,31 @@ a {
   will-change: transform;
 }
 
-/* 3-Segment Articulated X/Y/Z Lanyard Rope */
-.id-rope-seg {
-  position: relative;
-  width: 32px;
+/* Seamless Continuous SVG Bezier Lanyard Rope */
+.id-rope-svg {
+  width: 180px;
+  height: 112px;
+  overflow: visible;
   cursor: grab;
   user-select: none;
+  display: block;
   transform-origin: top center;
-  transform-style: preserve-3d;
   will-change: transform;
 }
 
-.id-rope-seg:active {
+.id-rope-svg:active {
   cursor: grabbing;
 }
 
-.id-rope-1 {
-  height: 32px;
-}
-
-.id-rope-2,
-.id-rope-3 {
-  position: absolute;
-  top: calc(100% - 1px);
-  left: 0;
-  width: 100%;
-  height: 31px;
-}
-
-.id-rope-3 {
-  margin-bottom: 458px;
-}
-
-.id-strap-texture {
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(
-      45deg,
-      rgba(255, 255, 255, 0.045) 0px,
-      rgba(255, 255, 255, 0.045) 2px,
-      transparent 2px,
-      transparent 5px
-    ),
-    linear-gradient(90deg, #0c0c0e 0%, #27272a 48%, #0c0c0e 100%);
-  border-left: 2px solid #db2777;
-  border-right: 2px solid #db2777;
-  box-shadow:
-    inset 0 -8px 14px rgba(0, 0, 0, 0.42),
-    0 8px 16px rgba(0, 0, 0, 0.14);
-}
-
 .id-rope-end {
-  position: absolute;
-  top: calc(100% - 2px);
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  margin-top: -12px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  transform-origin: top center;
   transform-style: preserve-3d;
-}
-
-.id-strap-stitch {
-  position: absolute;
-  inset: 0 5px;
-  border-left: 1px dashed rgba(255, 255, 255, 0.14);
-  border-right: 1px dashed rgba(255, 255, 255, 0.14);
-}
-
-.id-strap-rivet {
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fafafa 0%, #a1a1aa 55%, #3f3f46 100%);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  will-change: transform;
 }
 
 .id-clasp {

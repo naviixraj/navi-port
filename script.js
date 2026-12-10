@@ -289,12 +289,18 @@
     });
   }
 
-  // Hanging 3D ID Card + 3-Segment Articulated Rope: Real X, Y, Z shake & spring-damper physics
+  // Hanging 3D ID Card + Seamless SVG Cubic-Bezier Rope: Real X, Y, Z shake & spring physics
   const heroIdStage = document.getElementById('hero-id-stage');
   const idPendulum = document.getElementById('id-pendulum');
-  const idRope1 = document.getElementById('id-rope-1');
-  const idRope2 = document.getElementById('id-rope-2');
-  const idRope3 = document.getElementById('id-rope-3');
+  const idRopeSvg = document.getElementById('id-rope-svg');
+  const idRopePaths = [
+    document.getElementById('id-rope-shadow'),
+    document.getElementById('id-rope-border'),
+    document.getElementById('id-rope-body'),
+    document.getElementById('id-rope-stitch'),
+    document.getElementById('id-rope-stitch-mask'),
+  ].filter(Boolean);
+  const idRopeEnd = document.getElementById('id-rope-end');
   const idCardHitarea = document.getElementById('id-card-hitarea');
   const idCard3d = document.getElementById('id-card-3d');
   const idWallShadow = document.getElementById('id-wall-shadow');
@@ -313,7 +319,7 @@
     let targetMouseX = 0; // -1..1
     let targetMouseY = 0; // -1..1
 
-    // Spring state for X, Y, Z axes + lagged rope joints
+    // Spring state for X, Y, Z axes + lagged curve control points
     const state = {
       rx: 0, vrx: 0,
       ry: 0, vry: 0,
@@ -333,7 +339,6 @@
     function injectShakeImpulse(vx, vy, strength = 1) {
       const clampVx = Math.max(-45, Math.min(45, vx));
       const clampVy = Math.max(-45, Math.min(45, vy));
-      // Whip travels down rope segments -> clasp -> ID card across X, Y, Z
       state.vrz += clampVx * 0.16 * strength;
       state.vr2z += clampVx * 0.24 * strength;
       state.vr3z += clampVx * 0.34 * strength;
@@ -369,7 +374,7 @@
           const vy = e.clientY - lastPtrY;
           const speed = Math.hypot(vx, vy);
           if (speed > 2) {
-            const onRope = Boolean(e.target.closest('.id-rope-seg, .id-clasp'));
+            const onRope = Boolean(e.target.closest('.id-rope-svg, .id-clasp'));
             injectShakeImpulse(vx, vy, onRope ? 1.45 : 0.75);
           }
         }
@@ -384,7 +389,7 @@
     }
 
     // Grab & drag the rope or card to shake manually
-    const grabTargets = [idRope1, idCardHitarea].filter(Boolean);
+    const grabTargets = [idRopeSvg, idCardHitarea].filter(Boolean);
     grabTargets.forEach((el) => {
       el.addEventListener('pointerdown', (e) => {
         isDragging = true;
@@ -401,8 +406,8 @@
       if (!isDragging) return;
       const vx = lastPtrX !== null ? e.clientX - lastPtrX : 0;
       const vy = lastPtrY !== null ? e.clientY - lastPtrY : 0;
-      dragOffsetX = Math.max(-90, Math.min(90, e.clientX - dragStartX));
-      dragOffsetY = Math.max(-50, Math.min(60, e.clientY - dragStartY));
+      dragOffsetX = Math.max(-75, Math.min(75, e.clientX - dragStartX));
+      dragOffsetY = Math.max(-40, Math.min(50, e.clientY - dragStartY));
       injectShakeImpulse(vx, vy, 1.35);
       lastPtrX = e.clientX;
       lastPtrY = e.clientY;
@@ -447,29 +452,27 @@
       t += 0.022;
 
       // Natural coupled X/Y/Z pendulum sway when hanging
-      const idleZ = Math.sin(t) * 2.4;
-      const idleY = Math.cos(t * 0.7) * 3.8;
-      const idleX = Math.sin(t * 1.3) * 1.6;
-      const idleTx = Math.sin(t) * 3.5;
-      const idleTy = Math.abs(Math.cos(t)) * 2.2;
+      const idleZ = Math.sin(t) * 2.2;
+      const idleY = Math.cos(t * 0.7) * 3.5;
+      const idleX = Math.sin(t * 1.3) * 1.5;
+      const idleTx = Math.sin(t) * 3.2;
+      const idleTy = Math.abs(Math.cos(t)) * 2;
       const idleTz = Math.sin(t * 0.8) * 5;
 
-      const dragRz = isDragging ? dragOffsetX * 0.28 : 0;
-      const dragRx = isDragging ? -dragOffsetY * 0.25 : 0;
+      const dragRz = isDragging ? dragOffsetX * 0.25 : 0;
+      const dragRx = isDragging ? -dragOffsetY * 0.22 : 0;
 
       const targetRx = (isCardFocused ? -targetMouseY * 11 : idleX - targetMouseY * 4.5) + dragRx;
       const targetRy = isCardFocused ? targetMouseX * 13 : idleY + targetMouseX * 6.5;
-      const targetRz = (isCardFocused ? targetMouseX * 2.8 : idleZ + targetMouseX * 2.6) + dragRz;
+      const targetRz = (isCardFocused ? targetMouseX * 2.6 : idleZ + targetMouseX * 2.4) + dragRz;
       const targetTx = (isCardFocused ? targetMouseX * 5 : idleTx + targetMouseX * 4) + dragOffsetX * 0.35;
       const targetTy = (isCardFocused ? targetMouseY * 3.5 : idleTy + targetMouseY * 2.5) + dragOffsetY * 0.25;
-      const targetTz = isCardFocused || isDragging ? 28 : idleTz;
+      const targetTz = isCardFocused || isDragging ? 26 : idleTz;
       const targetFlip = isCardFocused ? 180 : 0;
 
-      // Lively spring-damper parameters so shaking ripples & oscillates naturally
       [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.085, 0.86);
       [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.085, 0.86);
       [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.075, 0.88);
-      // Lagged rope joints carry the shake wave down the strap
       [state.r2x, state.vr2x] = stepSpring(state.r2x, state.vr2x, state.rx, 0.07, 0.85);
       [state.r2z, state.vr2z] = stepSpring(state.r2z, state.vr2z, state.rz, 0.07, 0.87);
       [state.r3x, state.vr3x] = stepSpring(state.r3x, state.vr3x, state.r2x, 0.06, 0.84);
@@ -480,34 +483,39 @@
       [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.085, 0.84);
       [state.flip, state.vflip] = stepSpring(state.flip, state.vflip, targetFlip, 0.1, 0.78);
 
-      // Top anchor subtle X/Y/Z shift
-      idPendulum.style.transform =
-        `translate3d(${(state.tx * 0.35).toFixed(2)}px, ${(state.ty * 0.35).toFixed(2)}px, ${(state.tz * 0.3).toFixed(2)}px)`;
+      // Update seamless SVG cubic-bezier rope curve in real time
+      const cx1 = 90 + state.rz * 0.75;
+      const cy1 = 36;
+      const cx2 = 90 + state.r2z * 1.45;
+      const cy2 = 72;
+      const endX = Math.max(24, Math.min(156, 90 + state.r3z * 2.1 + state.tx * 0.45));
+      const endY = Math.max(92, Math.min(114, 104 + state.ty * 0.3));
+      const d = `M 90 0 C ${cx1.toFixed(2)} ${cy1}, ${cx2.toFixed(2)} ${cy2}, ${endX.toFixed(2)} ${endY.toFixed(2)}`;
 
-      // 3-segment flexible rope bends, whips & twists in X, Y, and Z
-      const ropeTwistY = state.ry * 0.65 + state.flip * 0.08;
-      if (idRope1) {
-        idRope1.style.transform =
-          `rotateZ(${(state.rz * 0.45).toFixed(2)}deg) rotateX(${(state.rx * 0.25).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.35).toFixed(2)}deg)`;
+      idRopePaths.forEach((p) => p.setAttribute('d', d));
+
+      const ropeTwistY = state.ry * 0.5 + state.flip * 0.06;
+      if (idRopeSvg) {
+        idRopeSvg.style.transform =
+          `translateZ(${(state.tz * 0.25).toFixed(2)}px) rotateX(${(state.rx * 0.22).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.35).toFixed(2)}deg)`;
       }
-      if (idRope2) {
-        idRope2.style.transform =
-          `rotateZ(${(state.r2z * 0.6).toFixed(2)}deg) rotateX(${(state.r2x * 0.38).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.48).toFixed(2)}deg)`;
-      }
-      if (idRope3) {
-        idRope3.style.transform =
-          `translateZ(${(state.tz * 0.35).toFixed(2)}px) rotateZ(${(state.r3z * 0.75).toFixed(2)}deg) rotateX(${(state.r3x * 0.5).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.6).toFixed(2)}deg)`;
+
+      // Lock clasp & ID card exactly to the SVG rope's bottom endpoint (endX, endY)
+      if (idRopeEnd) {
+        idRopeEnd.style.transform =
+          `translate3d(${(endX - 90).toFixed(2)}px, ${(endY - 104).toFixed(2)}px, ${(state.tz * 0.35).toFixed(2)}px) ` +
+          `rotateZ(${(state.r3z * 0.45).toFixed(2)}deg)`;
       }
 
       // Swivel clasp twists along Y when the card flips or shakes
       if (idClasp) {
-        idClasp.style.transform = `rotateY(${(state.flip * 0.18 + state.ry * 0.35).toFixed(2)}deg) rotateZ(${(state.r3z * 0.25).toFixed(2)}deg)`;
+        idClasp.style.transform = `rotateY(${(state.flip * 0.18 + state.ry * 0.35).toFixed(2)}deg) rotateZ(${(state.r3z * 0.2).toFixed(2)}deg)`;
       }
 
       // Dynamic wall cast shadow shifts opposite to X/Y tilt and expands with +Z lift
       if (idWallShadow) {
-        const shX = 12 - state.ry * 0.9 + state.tx * 0.8 + state.r3z * 0.6;
-        const shY = 18 + state.rx * 0.9 + state.ty * 0.8;
+        const shX = 12 - state.ry * 0.9 + (endX - 90) * 0.85;
+        const shY = 18 + state.rx * 0.9 + (endY - 104) * 0.85;
         const shScale = 1 + state.tz * 0.004;
         idWallShadow.style.transform = `translate3d(${shX.toFixed(2)}px, ${shY.toFixed(2)}px, -40px) scale(${shScale.toFixed(3)})`;
       }
@@ -517,7 +525,7 @@
         `translateZ(${(state.tz * 0.45).toFixed(2)}px) ` +
         `rotateY(${(state.flip + state.ry).toFixed(2)}deg) ` +
         `rotateX(${state.rx.toFixed(2)}deg) ` +
-        `rotateZ(${((state.r3z - state.rz) * 0.45).toFixed(2)}deg)`;
+        `rotateZ(${((state.r3z - state.rz) * 0.4).toFixed(2)}deg)`;
 
       window.requestAnimationFrame(animateIdCard);
     }

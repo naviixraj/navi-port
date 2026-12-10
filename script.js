@@ -4,11 +4,11 @@
   const WORD_GAP_INDEX = 6; // Space before "RAJ"
 
   const MULTILANG_NAMES = [
-    { lang: 'TAMIL', html: '<span style="font-family:\'Kavivanar\',cursive">ந<span class="ml-red">வீன்</span> ராஜ்</span>' },
-    { lang: 'HINDI', html: '<span style="font-family:\'Modak\',cursive;font-weight:400">न<span class="ml-red">वीन</span> राज</span>' },
-    { lang: 'JAPANESE', html: '<span style="font-family:\'Yusei Magic\',sans-serif">ナ<span class="ml-red">ヴィーン</span>・ラジ</span>' },
-    { lang: 'KOREAN', html: '<span style="font-family:\'Black Han Sans\',sans-serif;font-weight:400">나<span class="ml-red">빈</span> 라즈</span>' },
-    { lang: 'ARABIC', html: '<span style="font-family:\'Lemonada\',cursive">نا<span class="ml-red">فين</span> راج</span>' },
+    { lang: 'TAMIL', html: '<span style="font-family:\'Noto Sans Tamil\',sans-serif;font-weight:600">ந<span class="ml-red">வீன்</span> ராஜ்</span>' },
+    { lang: 'HINDI', html: '<span style="font-family:\'Noto Sans Devanagari\',sans-serif;font-weight:600">न<span class="ml-red">वीन</span> राज</span>' },
+    { lang: 'JAPANESE', html: '<span style="font-family:\'Noto Sans JP\',sans-serif;font-weight:600">ナ<span class="ml-red">ヴィーン</span>・ラジ</span>' },
+    { lang: 'KOREAN', html: '<span style="font-family:\'Noto Sans KR\',sans-serif;font-weight:600">나<span class="ml-red">빈</span> 라즈</span>' },
+    { lang: 'ARABIC', html: '<span style="font-family:\'Noto Sans Arabic\',sans-serif;font-weight:600">نا<span class="ml-red">فين</span> راج</span>' },
   ];
 
   const loaderEl = document.getElementById('loader');

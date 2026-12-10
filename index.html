@@ -98,6 +98,11 @@
 
           <!-- Realistic Hanging 3D Lanyard ID Card -->
           <div class="hero-id-stage" id="hero-id-stage">
+            <div class="id-anchor-mount" aria-hidden="true">
+              <span class="id-mount-screw"></span>
+              <span class="id-mount-slot"></span>
+              <span class="id-mount-screw"></span>
+            </div>
             <div class="id-wall-shadow" id="id-wall-shadow" aria-hidden="true"></div>
             <div class="id-pendulum" id="id-pendulum">
               <!-- Seamless Continuous SVG Cubic-Bezier Lanyard Rope (Zero cuts) -->
@@ -172,22 +177,28 @@
                 <!-- Interactive 3D Card (X/Y/Z Physics + 180deg Flip on Cursor Focus) -->
                 <div class="id-card-hitarea" id="id-card-hitarea" tabindex="0" aria-label="Naveen Raj Developer ID Card. Hover or focus to flip to back.">
                   <div class="id-card-3d" id="id-card-3d">
-                    <!-- 5-layer machined titanium 3D core edge -->
+                    <!-- True 3D Extruded Titanium Side Walls + Core Layers -->
+                    <div class="id-edge id-edge-left" aria-hidden="true"></div>
+                    <div class="id-edge id-edge-right" aria-hidden="true"></div>
+                    <div class="id-edge id-edge-top" aria-hidden="true"></div>
+                    <div class="id-edge id-edge-bottom" aria-hidden="true"></div>
                     <div class="id-card-core id-core-1" aria-hidden="true"></div>
                     <div class="id-card-core id-core-2" aria-hidden="true"></div>
                     <div class="id-card-core id-core-3" aria-hidden="true"></div>
                     <div class="id-card-core id-core-4" aria-hidden="true"></div>
                     <div class="id-card-core id-core-5" aria-hidden="true"></div>
 
-                  <!-- FRONT FACE -->
+                  <!-- FRONT FACE (overflow: visible so 3D child layers pop in true Z-space) -->
                   <div class="id-face id-face-front">
+                    <div class="id-face-bg id-face-bg-front" aria-hidden="true">
+                      <div class="id-pvc-grain"></div>
+                      <div class="id-holo-watermark"></div>
+                      <div class="id-pvc-sheen"></div>
+                      <div class="id-glare"></div>
+                    </div>
                     <div class="id-slot-eyelet" aria-hidden="true">
                       <div class="id-slot-hole"></div>
                     </div>
-                    <div class="id-pvc-grain" aria-hidden="true"></div>
-                    <div class="id-holo-watermark" aria-hidden="true"></div>
-                    <div class="id-pvc-sheen" aria-hidden="true"></div>
-                    <div class="id-glare" aria-hidden="true"></div>
 
                     <div class="id-front-topband">
                       <div class="id-front-header">
@@ -245,12 +256,14 @@
 
                   <!-- BACK FACE -->
                   <div class="id-face id-face-back">
+                    <div class="id-face-bg id-face-bg-back" aria-hidden="true">
+                      <div class="id-pvc-grain"></div>
+                      <div class="id-glare id-glare-dark"></div>
+                    </div>
                     <div class="id-slot-eyelet id-slot-eyelet-dark" aria-hidden="true">
                       <div class="id-slot-hole id-slot-hole-dark"></div>
                     </div>
-                    <div class="id-pvc-grain" aria-hidden="true"></div>
                     <div class="id-magstripe" aria-hidden="true"></div>
-                    <div class="id-glare id-glare-dark" aria-hidden="true"></div>
 
                     <div class="id-back-body">
                       <div class="id-back-top">

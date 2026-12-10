@@ -185,10 +185,10 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Sora', 'Inter', sans-serif;
+  font-family: 'Outfit', 'Inter', sans-serif;
   font-weight: 300;
   font-size: clamp(1.3rem, 2.5vw, 2rem);
-  letter-spacing: 0.01em;
+  letter-spacing: 0.015em;
   line-height: 1;
   perspective: 900px;
   user-select: none;
@@ -211,7 +211,7 @@ a {
   width: 90vw;
   height: 1.2em;
   perspective: 950px;
-  font-family: 'Sora', 'Inter', system-ui, sans-serif;
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
   font-weight: 300;
   font-size: clamp(1.3rem, 2.5vw, 2rem);
   line-height: 1.05;
@@ -390,7 +390,7 @@ a {
 .loader-role {
   margin-top: 12px;
   margin-left: 0;
-  font-family: 'Sora', 'Inter', var(--font-sans);
+  font-family: 'Outfit', 'Inter', var(--font-sans);
   font-size: clamp(0.74rem, 1.05vw, 0.88rem);
   font-weight: 400;
   letter-spacing: 0.14em;

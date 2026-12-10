@@ -832,10 +832,10 @@ a {
 
 .id-face-bg-front {
   background:
-    radial-gradient(circle at 86% 14%, rgba(244, 114, 182, 0.2) 0%, transparent 44%),
-    radial-gradient(circle at 22% 85%, rgba(255, 255, 255, 0.9) 0%, transparent 50%),
-    linear-gradient(155deg, #ffffff 0%, #faf3f7 56%, #f2e4ec 100%);
-  border: 1px solid rgba(24, 24, 27, 0.14);
+    radial-gradient(circle at 86% 14%, rgba(219, 39, 119, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 50%),
+    linear-gradient(155deg, #131b2e 0%, #0b1120 58%, #1a1026 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .id-left-spine {
@@ -844,8 +844,8 @@ a {
   bottom: 0;
   left: 0;
   width: 20px;
-  background: linear-gradient(180deg, #18181b 0%, #09090b 65%, #27131e 100%);
-  border-right: 1px solid rgba(219, 39, 119, 0.45);
+  background: linear-gradient(180deg, #db2777 0%, #9d174d 55%, #4c0519 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -857,8 +857,8 @@ a {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #f472b6;
-  box-shadow: 0 0 8px rgba(244, 114, 182, 0.8);
+  background: #fde68a;
+  box-shadow: 0 0 8px rgba(253, 230, 138, 0.85);
 }
 
 .id-spine-text {
@@ -867,20 +867,20 @@ a {
   font-family: var(--font-mono);
   font-size: 0.5rem;
   letter-spacing: 0.22em;
-  color: #a1a1aa;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .id-face-bg-back {
   background:
-    radial-gradient(circle at 18% 88%, rgba(219, 39, 119, 0.2) 0%, transparent 48%),
-    linear-gradient(155deg, #141418 0%, #070709 100%);
+    radial-gradient(circle at 18% 88%, rgba(219, 39, 119, 0.22) 0%, transparent 48%),
+    linear-gradient(155deg, #0f172a 0%, #070b14 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-/* Front Frosted Pearl & Carbon Split Face */
+/* Front Midnight Navy & Rose-Crimson Split Face */
 .id-face-front {
   padding: 0 20px 18px 34px;
-  color: #09090b;
+  color: #f8fafc;
   transform: translateZ(6px);
 }
 
@@ -996,8 +996,8 @@ a {
   margin: 1px -19px 0 -13px;
   padding: 28px 18px 10px 14px;
   border-radius: 0 17px 0 0;
-  background: rgba(255, 255, 255, 0.45);
-  border-bottom: 1px solid rgba(24, 24, 27, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .id-front-header {
@@ -1007,14 +1007,14 @@ a {
   font-family: var(--font-mono);
   font-size: 0.6rem;
   letter-spacing: 0.14em;
-  color: #3f3f46;
+  color: #cbd5e1;
 }
 
 .id-badge-live {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #be185d;
+  color: #f9a8d4;
   font-weight: 600;
 }
 
@@ -1026,7 +1026,7 @@ a {
   box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
 }
 
-/* Flush Printed Crest Emblem + Brushed EMV Chip */
+/* Flush Printed Crest Emblem + Brushed Gold EMV Chip */
 .id-photo-row {
   display: flex;
   align-items: center;
@@ -1041,8 +1041,8 @@ a {
   height: 118px;
   border-radius: 14px;
   padding: 2px;
-  background: linear-gradient(135deg, rgba(24, 24, 27, 0.15) 0%, rgba(219, 39, 119, 0.3) 100%);
-  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.12);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(244, 114, 182, 0.45) 100%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }
 
 .id-crest-inner {
@@ -1051,8 +1051,8 @@ a {
   height: 100%;
   border-radius: 12px;
   background:
-    radial-gradient(circle at 30% 25%, rgba(244, 114, 182, 0.16) 0%, transparent 55%),
-    linear-gradient(155deg, #1f1f26 0%, #09090c 100%);
+    radial-gradient(circle at 30% 25%, rgba(219, 39, 119, 0.24) 0%, transparent 55%),
+    linear-gradient(155deg, #1e293b 0%, #090d1a 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1064,7 +1064,7 @@ a {
   width: 76px;
   height: 76px;
   border-radius: 50%;
-  border: 1px solid rgba(244, 114, 182, 0.32);
+  border: 1px solid rgba(253, 230, 138, 0.35);
 }
 
 .id-crest-monogram {
@@ -1072,7 +1072,7 @@ a {
   font-size: 2.1rem;
   font-weight: 800;
   letter-spacing: -0.04em;
-  background: linear-gradient(135deg, #ffffff 20%, #f472b6 100%);
+  background: linear-gradient(135deg, #ffffff 20%, #f9a8d4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1087,8 +1087,8 @@ a {
   padding: 1px 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #d4d4d8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
   font-family: var(--font-mono);
   font-size: 0.5rem;
   letter-spacing: 0.14em;
@@ -1101,14 +1101,14 @@ a {
   gap: 12px;
 }
 
-/* Brushed Platinum Titanium EMV Chip */
+/* Brushed Champagne-Gold EMV Chip */
 .id-emv-chip {
   width: 36px;
   height: 27px;
   border-radius: 5px;
-  background: linear-gradient(135deg, #fafafa 0%, #a1a1aa 48%, #e4e4e7 100%);
-  border: 1px solid rgba(24, 24, 27, 0.2);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, #fef3c7 0%, #d97706 52%, #fde68a 100%);
+  border: 1px solid rgba(254, 243, 199, 0.45);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.75);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1px;
@@ -1152,7 +1152,7 @@ a {
   font-size: 1.38rem;
   font-weight: 800;
   letter-spacing: 0.01em;
-  color: #09090b;
+  color: #f8fafc;
   line-height: 1.15;
 }
 
@@ -1160,7 +1160,7 @@ a {
   margin-top: 4px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #db2777;
+  color: #f472b6;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1170,8 +1170,8 @@ a {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   padding: 10px 0;
-  border-top: 1px solid rgba(24, 24, 27, 0.1);
-  border-bottom: 1px solid rgba(24, 24, 27, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .id-meta-item {
@@ -1184,13 +1184,13 @@ a {
   font-family: var(--font-mono);
   font-size: 0.58rem;
   letter-spacing: 0.1em;
-  color: #71717a;
+  color: #94a3b8;
 }
 
 .id-meta-val {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #18181b;
+  color: #f8fafc;
 }
 
 .id-front-footer {
@@ -1207,13 +1207,13 @@ a {
   border-radius: 3px;
   background: repeating-linear-gradient(
     90deg,
-    #18181b 0px, #18181b 2px,
+    rgba(248, 250, 252, 0.85) 0px, rgba(248, 250, 252, 0.85) 2px,
     transparent 2px, transparent 4px,
-    #18181b 4px, #18181b 5px,
+    rgba(248, 250, 252, 0.85) 4px, rgba(248, 250, 252, 0.85) 5px,
     transparent 5px, transparent 8px,
-    #18181b 8px, #18181b 11px,
+    rgba(248, 250, 252, 0.85) 8px, rgba(248, 250, 252, 0.85) 11px,
     transparent 11px, transparent 13px,
-    #18181b 13px, #18181b 14px,
+    rgba(248, 250, 252, 0.85) 13px, rgba(248, 250, 252, 0.85) 14px,
     transparent 14px, transparent 18px
   );
   opacity: 0.85;

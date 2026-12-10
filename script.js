@@ -504,16 +504,17 @@
         idRopeSvg.style.transform = '';
       }
 
-      // Lock clasp & card directly to the rope's bottom endpoint (endX, endY)
+      // Lock clasp + card together at the rope's bottom endpoint (endX, endY) and hinge X/Z as one unit
       if (idRopeEnd) {
         idRopeEnd.style.transform =
           `translate3d(${(endX - 90).toFixed(2)}px, 0px, 0px) ` +
+          `rotateX(${(state.rx * 0.65).toFixed(2)}deg) ` +
           `rotateZ(${((state.r3z - state.rz) * 0.45).toFixed(2)}deg)`;
       }
 
-      // Swivel clasp stays aligned with the vinyl loop inside the card eyelet
+      // Clasp stays permanently centered over the card eyelet
       if (idClasp) {
-        idClasp.style.transform = `rotateY(${(state.flip * 0.08 + state.ry * 0.15).toFixed(2)}deg)`;
+        idClasp.style.transform = '';
       }
 
       // Dynamic wall cast shadow shifts opposite to X/Y tilt and expands with +Z lift
@@ -535,10 +536,8 @@
         idHoloSeal.style.filter = `hue-rotate(${(t * 28 + state.ry * 8 + state.rz * 6).toFixed(1)}deg)`;
       }
 
-      // Card rotates cleanly around its center Y/X axis without detaching from the vinyl loop
-      idCard3d.style.transform =
-        `rotateY(${(state.flip + state.ry).toFixed(2)}deg) ` +
-        `rotateX(${(state.rx * 0.65).toFixed(2)}deg)`;
+      // Card rotates strictly around its vertical Y axis through the eyelet so the connection never shifts
+      idCard3d.style.transform = `rotateY(${(state.flip + state.ry).toFixed(2)}deg)`;
 
       window.requestAnimationFrame(animateIdCard);
     }

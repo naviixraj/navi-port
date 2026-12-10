@@ -434,12 +434,17 @@ a {
 @keyframes roleWordPop {
   0% {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px) scale(0.96);
     filter: blur(4px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+    filter: blur(0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     filter: blur(0);
   }
 }
@@ -917,12 +922,17 @@ a {
 @keyframes leaderTiltIn {
   0% {
     opacity: 0;
-    transform: translateY(-56px);
+    transform: translateY(-68px) scale(0.95);
     filter: blur(6px);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.04);
+    filter: blur(0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     filter: blur(0);
   }
 }
@@ -930,12 +940,17 @@ a {
 @keyframes dropFromTop {
   0% {
     opacity: 0;
-    transform: translateY(-48px);
+    transform: translateY(-54px) scale(0.96);
     filter: blur(6px);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.03);
+    filter: blur(0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     filter: blur(0);
   }
 }
@@ -943,19 +958,23 @@ a {
 @keyframes morphFlip {
   0% {
     opacity: 1;
-    transform: rotateX(0deg);
+    transform: rotateX(0deg) scale(1);
   }
   48% {
     opacity: 0.25;
-    transform: rotateX(90deg);
+    transform: rotateX(90deg) scale(0.97);
   }
   52% {
     opacity: 0.25;
-    transform: rotateX(-90deg);
+    transform: rotateX(-90deg) scale(0.97);
+  }
+  80% {
+    opacity: 1;
+    transform: rotateX(0deg) scale(1.05);
   }
   100% {
     opacity: 1;
-    transform: rotateX(0deg);
+    transform: rotateX(0deg) scale(1);
   }
 }
 

@@ -525,15 +525,15 @@
         idWallShadow.style.transform = `translate3d(${shX.toFixed(2)}px, ${shY.toFixed(2)}px, -40px) scale(${shScale.toFixed(3)})`;
       }
 
-      // Live specular light reflection & holographic shimmer from X/Y tilt
+      // Live 4D (X/Y/Z + Time) specular light reflection & holographic shimmer
       if (!isCardFocused) {
-        const glareX = 50 - state.ry * 2.4;
-        const glareY = 30 + state.rx * 2.2;
+        const glareX = 50 - state.ry * 2.4 + Math.sin(t * 0.9) * 8;
+        const glareY = 30 + state.rx * 2.2 + Math.cos(t * 0.7) * 6;
         idCard3d.style.setProperty('--glare-x', `${glareX.toFixed(1)}%`);
         idCard3d.style.setProperty('--glare-y', `${glareY.toFixed(1)}%`);
       }
       if (idHoloSeal) {
-        idHoloSeal.style.filter = `hue-rotate(${(state.ry * 8 + state.rz * 6).toFixed(1)}deg)`;
+        idHoloSeal.style.filter = `hue-rotate(${(t * 28 + state.ry * 8 + state.rz * 6).toFixed(1)}deg)`;
       }
 
       // Card rotates cleanly around its center Y/X axis without detaching from the vinyl loop

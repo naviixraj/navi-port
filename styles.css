@@ -817,13 +817,20 @@ a {
     -35deg,
     transparent 0px,
     transparent 24px,
-    rgba(244, 114, 182, 0.035) 24px,
-    rgba(165, 243, 252, 0.03) 28px,
+    rgba(244, 114, 182, 0.04) 24px,
+    rgba(165, 243, 252, 0.035) 28px,
     transparent 28px,
     transparent 52px
   );
+  animation: holoDrift 9s linear infinite;
   pointer-events: none;
   z-index: 3;
+}
+
+@keyframes holoDrift {
+  0%   { transform: translate3d(0, 0, 0); }
+  50%  { transform: translate3d(18px, -18px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 /* Subtle Satin Metallic Sheen + Dynamic Specular Light Glare */
@@ -936,9 +943,15 @@ a {
   width: 78px;
   height: 78px;
   border-radius: 50%;
-  border: 1px solid rgba(244, 114, 182, 0.38);
-  box-shadow: inset 0 0 16px rgba(244, 114, 182, 0.14);
+  border: 1px dashed rgba(244, 114, 182, 0.45);
+  box-shadow: inset 0 0 18px rgba(244, 114, 182, 0.16);
   transform: translateZ(5px);
+  animation: crestOrbit 14s linear infinite;
+}
+
+@keyframes crestOrbit {
+  0%   { transform: translateZ(5px) rotateZ(0deg); }
+  100% { transform: translateZ(5px) rotateZ(360deg); }
 }
 
 .id-crest-monogram {
@@ -1003,7 +1016,19 @@ a {
 .id-nfc-icon {
   width: 22px;
   height: 22px;
-  opacity: 0.9;
+  opacity: 0.95;
+}
+
+.id-nfc-icon path {
+  animation: nfcPulse 2.4s ease-in-out infinite;
+}
+
+.id-nfc-icon path:nth-child(2) { animation-delay: 0.28s; }
+.id-nfc-icon path:nth-child(3) { animation-delay: 0.56s; }
+
+@keyframes nfcPulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
 }
 
 .id-holo-seal {

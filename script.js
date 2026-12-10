@@ -289,7 +289,8 @@
     });
   }
 
-  // Hanging 3D ID Card + 3-Segment Articulated Rope: Real X, Y, Z spring-damper physics
+  // Hanging 3D ID Card + 3-Segment Articulated Rope: Real X, Y, Z shake & spring-damper physics
+  const heroIdStage = document.getElementById('hero-id-stage');
   const idPendulum = document.getElementById('id-pendulum');
   const idRope1 = document.getElementById('id-rope-1');
   const idRope2 = document.getElementById('id-rope-2');
@@ -302,6 +303,13 @@
 
   if (idPendulum && idCardHitarea && idCard3d) {
     let isCardFocused = false;
+    let isDragging = false;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let lastPtrX = null;
+    let lastPtrY = null;
     let targetMouseX = 0; // -1..1
     let targetMouseY = 0; // -1..1
 
@@ -322,6 +330,22 @@
 
     let t = 0;
 
+    function injectShakeImpulse(vx, vy, strength = 1) {
+      const clampVx = Math.max(-45, Math.min(45, vx));
+      const clampVy = Math.max(-45, Math.min(45, vy));
+      // Whip travels down rope segments -> clasp -> ID card across X, Y, Z
+      state.vrz += clampVx * 0.16 * strength;
+      state.vr2z += clampVx * 0.24 * strength;
+      state.vr3z += clampVx * 0.34 * strength;
+      state.vrx += -clampVy * 0.14 * strength;
+      state.vr2x += -clampVy * 0.2 * strength;
+      state.vr3x += -clampVy * 0.26 * strength;
+      state.vry += clampVx * 0.22 * strength;
+      state.vtx += clampVx * 0.14 * strength;
+      state.vty += clampVy * 0.08 * strength;
+      state.vtz += (Math.abs(clampVx) + Math.abs(clampVy)) * 0.06 * strength;
+    }
+
     if (heroSection) {
       heroSection.addEventListener('mousemove', (e) => {
         const rect = heroSection.getBoundingClientRect();
@@ -332,8 +356,64 @@
       heroSection.addEventListener('mouseleave', () => {
         targetMouseX = 0;
         targetMouseY = 0;
+        lastPtrX = null;
+        lastPtrY = null;
       });
     }
+
+    // Moving/whipping cursor over the rope or card shakes both realistically
+    if (heroIdStage) {
+      heroIdStage.addEventListener('mousemove', (e) => {
+        if (lastPtrX !== null && lastPtrY !== null && !isDragging) {
+          const vx = e.clientX - lastPtrX;
+          const vy = e.clientY - lastPtrY;
+          const speed = Math.hypot(vx, vy);
+          if (speed > 2) {
+            const onRope = Boolean(e.target.closest('.id-rope-seg, .id-clasp'));
+            injectShakeImpulse(vx, vy, onRope ? 1.45 : 0.75);
+          }
+        }
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+      });
+
+      heroIdStage.addEventListener('mouseleave', () => {
+        lastPtrX = null;
+        lastPtrY = null;
+      });
+    }
+
+    // Grab & drag the rope or card to shake manually
+    const grabTargets = [idRope1, idCardHitarea].filter(Boolean);
+    grabTargets.forEach((el) => {
+      el.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragOffsetX = 0;
+        dragOffsetY = 0;
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+      });
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const vx = lastPtrX !== null ? e.clientX - lastPtrX : 0;
+      const vy = lastPtrY !== null ? e.clientY - lastPtrY : 0;
+      dragOffsetX = Math.max(-90, Math.min(90, e.clientX - dragStartX));
+      dragOffsetY = Math.max(-50, Math.min(60, e.clientY - dragStartY));
+      injectShakeImpulse(vx, vy, 1.35);
+      lastPtrX = e.clientX;
+      lastPtrY = e.clientY;
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      dragOffsetX = 0;
+      dragOffsetY = 0;
+    });
 
     idCardHitarea.addEventListener('mouseenter', () => {
       isCardFocused = true;
@@ -374,65 +454,70 @@
       const idleTy = Math.abs(Math.cos(t)) * 2.2;
       const idleTz = Math.sin(t * 0.8) * 5;
 
-      const targetRx = isCardFocused ? -targetMouseY * 11 : idleX - targetMouseY * 4.5;
+      const dragRz = isDragging ? dragOffsetX * 0.28 : 0;
+      const dragRx = isDragging ? -dragOffsetY * 0.25 : 0;
+
+      const targetRx = (isCardFocused ? -targetMouseY * 11 : idleX - targetMouseY * 4.5) + dragRx;
       const targetRy = isCardFocused ? targetMouseX * 13 : idleY + targetMouseX * 6.5;
-      const targetRz = isCardFocused ? targetMouseX * 2.8 : idleZ + targetMouseX * 2.6;
-      const targetTx = isCardFocused ? targetMouseX * 5 : idleTx + targetMouseX * 4;
-      const targetTy = isCardFocused ? targetMouseY * 3.5 : idleTy + targetMouseY * 2.5;
-      const targetTz = isCardFocused ? 28 : idleTz;
+      const targetRz = (isCardFocused ? targetMouseX * 2.8 : idleZ + targetMouseX * 2.6) + dragRz;
+      const targetTx = (isCardFocused ? targetMouseX * 5 : idleTx + targetMouseX * 4) + dragOffsetX * 0.35;
+      const targetTy = (isCardFocused ? targetMouseY * 3.5 : idleTy + targetMouseY * 2.5) + dragOffsetY * 0.25;
+      const targetTz = isCardFocused || isDragging ? 28 : idleTz;
       const targetFlip = isCardFocused ? 180 : 0;
 
-      [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.09, 0.78);
-      [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.09, 0.78);
-      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.075, 0.8);
-      // Lagged rope joints follow parent angle with natural whip/flex
-      [state.r2x, state.vr2x] = stepSpring(state.r2x, state.vr2x, state.rx, 0.065, 0.76);
-      [state.r2z, state.vr2z] = stepSpring(state.r2z, state.vr2z, state.rz, 0.065, 0.76);
-      [state.r3x, state.vr3x] = stepSpring(state.r3x, state.vr3x, state.r2x, 0.055, 0.74);
-      [state.r3z, state.vr3z] = stepSpring(state.r3z, state.vr3z, state.r2z, 0.055, 0.74);
+      // Lively spring-damper parameters so shaking ripples & oscillates naturally
+      [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.085, 0.86);
+      [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.085, 0.86);
+      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.075, 0.88);
+      // Lagged rope joints carry the shake wave down the strap
+      [state.r2x, state.vr2x] = stepSpring(state.r2x, state.vr2x, state.rx, 0.07, 0.85);
+      [state.r2z, state.vr2z] = stepSpring(state.r2z, state.vr2z, state.rz, 0.07, 0.87);
+      [state.r3x, state.vr3x] = stepSpring(state.r3x, state.vr3x, state.r2x, 0.06, 0.84);
+      [state.r3z, state.vr3z] = stepSpring(state.r3z, state.vr3z, state.r2z, 0.06, 0.86);
 
-      [state.tx, state.vtx] = stepSpring(state.tx, state.vtx, targetTx, 0.08, 0.8);
-      [state.ty, state.vty] = stepSpring(state.ty, state.vty, targetTy, 0.08, 0.8);
-      [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.09, 0.78);
-      [state.flip, state.vflip] = stepSpring(state.flip, state.vflip, targetFlip, 0.1, 0.76);
+      [state.tx, state.vtx] = stepSpring(state.tx, state.vtx, targetTx, 0.08, 0.85);
+      [state.ty, state.vty] = stepSpring(state.ty, state.vty, targetTy, 0.08, 0.85);
+      [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.085, 0.84);
+      [state.flip, state.vflip] = stepSpring(state.flip, state.vflip, targetFlip, 0.1, 0.78);
 
       // Top anchor subtle X/Y/Z shift
       idPendulum.style.transform =
         `translate3d(${(state.tx * 0.35).toFixed(2)}px, ${(state.ty * 0.35).toFixed(2)}px, ${(state.tz * 0.3).toFixed(2)}px)`;
 
-      // 3-segment flexible rope bends & twists in X, Y, and Z
-      const ropeTwistY = state.ry * 0.55 + state.flip * 0.08;
+      // 3-segment flexible rope bends, whips & twists in X, Y, and Z
+      const ropeTwistY = state.ry * 0.65 + state.flip * 0.08;
       if (idRope1) {
         idRope1.style.transform =
           `rotateZ(${(state.rz * 0.45).toFixed(2)}deg) rotateX(${(state.rx * 0.25).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.35).toFixed(2)}deg)`;
       }
       if (idRope2) {
         idRope2.style.transform =
-          `rotateZ(${(state.r2z * 0.55).toFixed(2)}deg) rotateX(${(state.r2x * 0.35).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.45).toFixed(2)}deg)`;
+          `rotateZ(${(state.r2z * 0.6).toFixed(2)}deg) rotateX(${(state.r2x * 0.38).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.48).toFixed(2)}deg)`;
       }
       if (idRope3) {
         idRope3.style.transform =
-          `translateZ(${(state.tz * 0.35).toFixed(2)}px) rotateZ(${(state.r3z * 0.65).toFixed(2)}deg) rotateX(${(state.r3x * 0.45).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.55).toFixed(2)}deg)`;
+          `translateZ(${(state.tz * 0.35).toFixed(2)}px) rotateZ(${(state.r3z * 0.75).toFixed(2)}deg) rotateX(${(state.r3x * 0.5).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.6).toFixed(2)}deg)`;
       }
 
-      // Swivel clasp twists along Y when the card flips
+      // Swivel clasp twists along Y when the card flips or shakes
       if (idClasp) {
-        idClasp.style.transform = `rotateY(${(state.flip * 0.18 + state.ry * 0.3).toFixed(2)}deg)`;
+        idClasp.style.transform = `rotateY(${(state.flip * 0.18 + state.ry * 0.35).toFixed(2)}deg) rotateZ(${(state.r3z * 0.25).toFixed(2)}deg)`;
       }
 
       // Dynamic wall cast shadow shifts opposite to X/Y tilt and expands with +Z lift
       if (idWallShadow) {
-        const shX = 12 - state.ry * 0.9 + state.tx * 0.8;
+        const shX = 12 - state.ry * 0.9 + state.tx * 0.8 + state.r3z * 0.6;
         const shY = 18 + state.rx * 0.9 + state.ty * 0.8;
         const shScale = 1 + state.tz * 0.004;
         idWallShadow.style.transform = `translate3d(${shX.toFixed(2)}px, ${shY.toFixed(2)}px, -40px) scale(${shScale.toFixed(3)})`;
       }
 
-      // Card carries 3D X/Y flip & tilt + Z depth
+      // Card carries 3D X/Y/Z flip, tilt, and rope-coupled swing
       idCard3d.style.transform =
         `translateZ(${(state.tz * 0.45).toFixed(2)}px) ` +
         `rotateY(${(state.flip + state.ry).toFixed(2)}deg) ` +
-        `rotateX(${state.rx.toFixed(2)}deg)`;
+        `rotateX(${state.rx.toFixed(2)}deg) ` +
+        `rotateZ(${((state.r3z - state.rz) * 0.45).toFixed(2)}deg)`;
 
       window.requestAnimationFrame(animateIdCard);
     }

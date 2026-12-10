@@ -645,9 +645,15 @@ a {
 .id-rope-seg {
   position: relative;
   width: 32px;
+  cursor: grab;
+  user-select: none;
   transform-origin: top center;
   transform-style: preserve-3d;
   will-change: transform;
+}
+
+.id-rope-seg:active {
+  cursor: grabbing;
 }
 
 .id-rope-1 {

@@ -204,8 +204,8 @@
     }, 520);
 
     // Letters A-V-E-E-N R-A-J cascade cleanly from above
-    const dropStart = 640;
-    const dropStagger = 55;
+    const dropStart = 580;
+    const dropStagger = 42;
 
     for (let i = 1; i < slots.length; i++) {
       schedule(() => {
@@ -216,14 +216,14 @@
     }
 
     // Single fast shine across the full English name "NAVEEN RAJ"
-    const assembledAt = dropStart + (slots.length - 1) * dropStagger + 460;
+    const assembledAt = dropStart + (slots.length - 1) * dropStagger + 420;
     schedule(() => {
       wordEl.classList.add('is-name-shine');
     }, assembledAt);
 
     // BEAT 3: Smooth upward roll through languages (Tamil -> Hindi -> Japanese -> Korean -> Arabic)
-    const langStart = assembledAt + 820;
-    const langStep = 360;
+    const langStart = assembledAt + 740;
+    const langStep = 310;
 
     schedule(() => {
       wordEl.classList.remove('is-name-shine');

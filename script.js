@@ -297,12 +297,13 @@
     document.getElementById('id-rope-shadow'),
     document.getElementById('id-rope-border'),
     document.getElementById('id-rope-body'),
+    document.getElementById('id-rope-weave'),
     document.getElementById('id-rope-stitch'),
-    document.getElementById('id-rope-stitch-mask'),
   ].filter(Boolean);
   const idRopeEnd = document.getElementById('id-rope-end');
   const idCardHitarea = document.getElementById('id-card-hitarea');
   const idCard3d = document.getElementById('id-card-3d');
+  const idHoloSeal = document.querySelector('.id-holo-seal');
   const idWallShadow = document.getElementById('id-wall-shadow');
   const idClasp = document.getElementById('id-clasp');
   const heroSection = document.getElementById('hero');
@@ -518,6 +519,17 @@
         const shY = 18 + state.rx * 0.9 + (endY - 104) * 0.85;
         const shScale = 1 + state.tz * 0.004;
         idWallShadow.style.transform = `translate3d(${shX.toFixed(2)}px, ${shY.toFixed(2)}px, -40px) scale(${shScale.toFixed(3)})`;
+      }
+
+      // Live specular light reflection & holographic shimmer from X/Y tilt
+      if (!isCardFocused) {
+        const glareX = 50 - state.ry * 2.4;
+        const glareY = 30 + state.rx * 2.2;
+        idCard3d.style.setProperty('--glare-x', `${glareX.toFixed(1)}%`);
+        idCard3d.style.setProperty('--glare-y', `${glareY.toFixed(1)}%`);
+      }
+      if (idHoloSeal) {
+        idHoloSeal.style.filter = `hue-rotate(${(state.ry * 8 + state.rz * 6).toFixed(1)}deg)`;
       }
 
       // Card carries 3D X/Y/Z flip, tilt, and rope-coupled swing

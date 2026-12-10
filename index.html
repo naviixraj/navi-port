@@ -105,27 +105,68 @@
                 <defs>
                   <linearGradient id="lanyardBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#09090b" />
-                    <stop offset="50%" stop-color="#27272a" />
+                    <stop offset="30%" stop-color="#27272a" />
+                    <stop offset="52%" stop-color="#3f3f46" />
+                    <stop offset="75%" stop-color="#18181b" />
                     <stop offset="100%" stop-color="#09090b" />
                   </linearGradient>
+                  <pattern id="nylonWeave" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="6" height="6" fill="transparent" />
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+                    <line x1="0" y1="0" x2="6" y2="0" stroke="rgba(0,0,0,0.35)" stroke-width="1" />
+                  </pattern>
+                  <filter id="ropeBlur" x="-30%" y="-10%" width="160%" height="130%">
+                    <feGaussianBlur stdDeviation="3.5" />
+                  </filter>
                 </defs>
-                <!-- Soft shadow under rope -->
-                <path id="id-rope-shadow" d="M 90 0 C 90 36, 90 72, 90 104" stroke="rgba(0,0,0,0.18)" stroke-width="28" stroke-linecap="round" />
+                <!-- Soft cast shadow under rope -->
+                <path id="id-rope-shadow" d="M 90 0 C 90 36, 90 72, 90 104" stroke="rgba(15,15,20,0.22)" stroke-width="24" stroke-linecap="round" filter="url(#ropeBlur)" transform="translate(8, 8)" />
                 <!-- Pink woven border -->
                 <path id="id-rope-border" d="M 90 0 C 90 36, 90 72, 90 104" stroke="#db2777" stroke-width="26" stroke-linecap="butt" />
-                <!-- Dark woven nylon core -->
+                <!-- Dark cylindrical nylon strap -->
                 <path id="id-rope-body" d="M 90 0 C 90 36, 90 72, 90 104" stroke="url(#lanyardBodyGrad)" stroke-width="22" stroke-linecap="butt" />
-                <!-- Fine woven center stitch -->
-                <path id="id-rope-stitch" d="M 90 0 C 90 36, 90 72, 90 104" stroke="rgba(255,255,255,0.18)" stroke-width="12" stroke-dasharray="3 4" stroke-linecap="butt" />
-                <path id="id-rope-stitch-mask" d="M 90 0 C 90 36, 90 72, 90 104" stroke="url(#lanyardBodyGrad)" stroke-width="8" stroke-linecap="butt" />
+                <!-- Realistic woven nylon texture overlay -->
+                <path id="id-rope-weave" d="M 90 0 C 90 36, 90 72, 90 104" stroke="url(#nylonWeave)" stroke-width="22" stroke-linecap="butt" />
+                <!-- Subtle center highlight -->
+                <path id="id-rope-stitch" d="M 90 0 C 90 36, 90 72, 90 104" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="butt" />
               </svg>
 
               <div class="id-rope-end" id="id-rope-end">
+                <!-- Photorealistic Chrome Swivel Clasp & Vinyl Snap Loop -->
                 <div class="id-clasp" id="id-clasp" aria-hidden="true">
-                  <span class="id-ring"></span>
-                  <span class="id-swivel"></span>
-                  <span class="id-clamp"></span>
-                  <span class="id-vinyl-loop"></span>
+                  <svg class="id-clasp-svg" viewBox="0 0 48 56" fill="none">
+                    <defs>
+                      <linearGradient id="chromeH" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#52525b" />
+                        <stop offset="28%" stop-color="#f4f4f5" />
+                        <stop offset="55%" stop-color="#a1a1aa" />
+                        <stop offset="82%" stop-color="#e4e4e7" />
+                        <stop offset="100%" stop-color="#3f3f46" />
+                      </linearGradient>
+                      <linearGradient id="chromeV" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#fafafa" />
+                        <stop offset="50%" stop-color="#a1a1aa" />
+                        <stop offset="100%" stop-color="#52525b" />
+                      </linearGradient>
+                      <radialGradient id="rivetGrad" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="55%" stop-color="#a1a1aa" />
+                        <stop offset="100%" stop-color="#3f3f46" />
+                      </radialGradient>
+                    </defs>
+                    <!-- Metal Strap Crimp & Rivet -->
+                    <rect x="11" y="0" width="26" height="9" rx="2" fill="url(#chromeH)" stroke="#27272a" stroke-width="0.6" />
+                    <circle cx="24" cy="4.5" r="2.6" fill="url(#rivetGrad)" />
+                    <!-- D-Ring & Swivel Barrel -->
+                    <rect x="14" y="8" width="20" height="7" rx="3.5" fill="none" stroke="url(#chromeH)" stroke-width="2.6" />
+                    <rect x="19" y="13" width="10" height="8" rx="3" fill="url(#chromeH)" stroke="#3f3f46" stroke-width="0.5" />
+                    <!-- Bulldog / Lobster Clamp -->
+                    <path d="M15 21 H33 L36 31 H12 Z" fill="url(#chromeV)" stroke="#3f3f46" stroke-width="0.6" />
+                    <rect x="11" y="29" width="26" height="4" rx="1.5" fill="url(#chromeH)" />
+                    <!-- Translucent Frosted Vinyl Loop + Snap Button -->
+                    <rect x="17" y="32" width="14" height="19" rx="4" fill="rgba(255,255,255,0.72)" stroke="rgba(24,24,27,0.22)" stroke-width="0.8" />
+                    <circle cx="24" cy="40" r="3.4" fill="url(#rivetGrad)" stroke="rgba(0,0,0,0.2)" stroke-width="0.5" />
+                  </svg>
                 </div>
 
                 <!-- Interactive 3D Card (X/Y/Z Physics + 180deg Flip on Cursor Focus) -->

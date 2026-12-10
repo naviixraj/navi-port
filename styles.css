@@ -670,54 +670,24 @@ a {
 
 .id-clasp {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  margin-top: -2px;
+  justify-content: center;
+  margin-top: 2px;
   position: relative;
-  z-index: 3;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.22));
 }
 
-.id-ring {
-  width: 24px;
-  height: 11px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #f4f4f5 0%, #a1a1aa 55%, #52525b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-}
-
-.id-swivel {
-  width: 11px;
-  height: 13px;
-  margin-top: -2px;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #71717a 0%, #f4f4f5 48%, #52525b 100%);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
-}
-
-.id-clamp {
-  width: 34px;
-  height: 11px;
-  margin-top: -2px;
-  border-radius: 3px 3px 4px 4px;
-  background: linear-gradient(180deg, #f4f4f5 0%, #a1a1aa 58%, #71717a 100%);
-  border: 1px solid rgba(24, 24, 27, 0.22);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22);
-}
-
-.id-vinyl-loop {
-  width: 14px;
-  height: 16px;
-  margin-top: -2px;
-  border-radius: 0 0 6px 6px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(228, 228, 231, 0.85) 100%);
-  border: 1px solid rgba(24, 24, 27, 0.16);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+.id-clasp-svg {
+  width: 48px;
+  height: 56px;
+  display: block;
 }
 
 /* Interactive 3D Card Container (X/Y/Z Physics + 180deg Flip) */
 .id-card-hitarea {
-  margin-top: -13px;
+  margin-top: -18px;
   width: 288px;
   height: 416px;
   perspective: 1300px;

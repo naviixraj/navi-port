@@ -289,6 +289,30 @@
     });
   }
 
+  // Hanging 3D ID Card: subtle tilt & specular glare on cursor focus
+  const idCardHitarea = document.getElementById('id-card-hitarea');
+  const idCard3d = document.getElementById('id-card-3d');
+
+  if (idCardHitarea && idCard3d) {
+    idCardHitarea.addEventListener('mousemove', (e) => {
+      const rect = idCardHitarea.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width;
+      const ny = (e.clientY - rect.top) / rect.height;
+      const tiltX = (0.5 - ny) * 12;
+      const tiltY = 180 + (nx - 0.5) * 14;
+
+      idCard3d.style.transform = `rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
+      idCard3d.style.setProperty('--glare-x', `${(100 - nx * 100).toFixed(1)}%`);
+      idCard3d.style.setProperty('--glare-y', `${(ny * 100).toFixed(1)}%`);
+    });
+
+    idCardHitarea.addEventListener('mouseleave', () => {
+      idCard3d.style.transform = '';
+      idCard3d.style.removeProperty('--glare-x');
+      idCard3d.style.removeProperty('--glare-y');
+    });
+  }
+
   // Start on load
   runCinematicIntro();
 })();

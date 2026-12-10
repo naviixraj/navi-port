@@ -484,39 +484,43 @@
       [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.085, 0.78);
       [state.flip, state.vflip] = stepSpring(state.flip, state.vflip, targetFlip, 0.1, 0.76);
 
-      // Update seamless SVG cubic-bezier rope curve with natural taut bounds
-      const cx1 = 90 + state.rz * 0.45;
+      // Keep entire hanging rig in one shared 3D plane anchored at top center
+      idPendulum.style.transform =
+        `translate3d(0px, 0px, ${state.tz.toFixed(2)}px) ` +
+        `rotateX(${(state.rx * 0.3).toFixed(2)}deg) ` +
+        `rotateZ(${(state.rz * 0.45).toFixed(2)}deg)`;
+
+      // Update seamless SVG cubic-bezier rope curve in the exact local plane
+      const cx1 = 90 + state.rz * 0.35;
       const cy1 = 36;
-      const cx2 = 90 + state.r2z * 0.85;
+      const cx2 = 90 + state.r2z * 0.7;
       const cy2 = 72;
-      const endX = Math.max(66, Math.min(114, 90 + state.r3z * 1.2 + state.tx * 0.35));
-      const endY = Math.max(98, Math.min(110, 104 + state.ty * 0.25));
+      const endX = Math.max(76, Math.min(104, 90 + state.r3z * 0.9 + state.tx * 0.25));
+      const endY = 104;
       const d = `M 90 0 C ${cx1.toFixed(2)} ${cy1}, ${cx2.toFixed(2)} ${cy2}, ${endX.toFixed(2)} ${endY.toFixed(2)}`;
 
       idRopePaths.forEach((p) => p.setAttribute('d', d));
 
-      const ropeTwistY = state.ry * 0.35 + state.flip * 0.04;
       if (idRopeSvg) {
-        idRopeSvg.style.transform =
-          `translateZ(${(state.tz * 0.2).toFixed(2)}px) rotateX(${(state.rx * 0.15).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.25).toFixed(2)}deg)`;
+        idRopeSvg.style.transform = '';
       }
 
-      // Lock clasp & ID card exactly to the SVG rope's bottom endpoint (endX, endY)
+      // Lock clasp & card directly to the SVG rope's bottom endpoint (endX, endY) with zero Z gap
       if (idRopeEnd) {
         idRopeEnd.style.transform =
-          `translate3d(${(endX - 90).toFixed(2)}px, ${(endY - 104).toFixed(2)}px, ${(state.tz * 0.3).toFixed(2)}px) ` +
-          `rotateZ(${(state.r3z * 0.3).toFixed(2)}deg)`;
+          `translate3d(${(endX - 90).toFixed(2)}px, 0px, 0px) ` +
+          `rotateZ(${((state.r3z - state.rz) * 0.45).toFixed(2)}deg)`;
       }
 
-      // Swivel clasp twists along Y when the card flips or shakes
+      // Swivel clasp stays aligned with the vinyl loop inside the card eyelet
       if (idClasp) {
-        idClasp.style.transform = `rotateY(${(state.flip * 0.12 + state.ry * 0.22).toFixed(2)}deg) rotateZ(${(state.r3z * 0.12).toFixed(2)}deg)`;
+        idClasp.style.transform = `rotateY(${(state.flip * 0.08 + state.ry * 0.15).toFixed(2)}deg)`;
       }
 
       // Dynamic wall cast shadow shifts opposite to X/Y tilt and expands with +Z lift
       if (idWallShadow) {
         const shX = 12 - state.ry * 0.7 + (endX - 90) * 0.75;
-        const shY = 18 + state.rx * 0.7 + (endY - 104) * 0.75;
+        const shY = 18 + state.rx * 0.7;
         const shScale = 1 + state.tz * 0.003;
         idWallShadow.style.transform = `translate3d(${shX.toFixed(2)}px, ${shY.toFixed(2)}px, -40px) scale(${shScale.toFixed(3)})`;
       }
@@ -532,12 +536,10 @@
         idHoloSeal.style.filter = `hue-rotate(${(state.ry * 8 + state.rz * 6).toFixed(1)}deg)`;
       }
 
-      // Card carries 3D X/Y/Z flip, tilt, and rope-coupled swing
+      // Card rotates cleanly around its center Y/X axis without detaching from the vinyl loop
       idCard3d.style.transform =
-        `translateZ(${(state.tz * 0.45).toFixed(2)}px) ` +
         `rotateY(${(state.flip + state.ry).toFixed(2)}deg) ` +
-        `rotateX(${state.rx.toFixed(2)}deg) ` +
-        `rotateZ(${((state.r3z - state.rz) * 0.4).toFixed(2)}deg)`;
+        `rotateX(${(state.rx * 0.65).toFixed(2)}deg)`;
 
       window.requestAnimationFrame(animateIdCard);
     }

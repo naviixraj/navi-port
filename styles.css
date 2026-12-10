@@ -202,7 +202,7 @@ a {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 600;
   font-size: clamp(2rem, 6.2vw, 4.6rem);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.01em;
   line-height: 1;
   perspective: 900px;
   user-select: none;
@@ -296,7 +296,8 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.02ch;
+  width: auto;
+  min-width: 0.28ch;
   height: 1.1em;
   transform-style: preserve-3d;
   transition:
@@ -307,7 +308,7 @@ a {
 
 /* Gap between NAVEEN and RAJ before morphing */
 .letter-slot.word-gap {
-  margin-left: 0.36ch;
+  margin-left: 0.26ch;
 }
 
 .letter-slot.word-gap.gap-closed {
@@ -917,8 +918,8 @@ a {
 @keyframes leaderTiltIn {
   0% {
     opacity: 0;
-    transform: translateY(-34px) scale(0.985);
-    filter: blur(5px);
+    transform: translateY(-22px) scale(0.99);
+    filter: blur(3px);
   }
   100% {
     opacity: 1;
@@ -930,8 +931,8 @@ a {
 @keyframes dropFromTop {
   0% {
     opacity: 0;
-    transform: translateY(-28px) scale(0.985);
-    filter: blur(4px);
+    transform: translateY(-18px) scale(0.99);
+    filter: blur(3px);
   }
   100% {
     opacity: 1;

@@ -189,7 +189,7 @@
 
     const slots = buildSlots();
     const leader = slots[0].slot;
-    leader.style.transform = 'translateX(4.25ch)';
+    leader.style.transform = 'translateX(3.35ch)';
 
     // BEAT 1 (0.0s): "N" enters cleanly from above at center
     schedule(() => {

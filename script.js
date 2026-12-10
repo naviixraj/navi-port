@@ -293,6 +293,8 @@
   const idPendulum = document.getElementById('id-pendulum');
   const idCardHitarea = document.getElementById('id-card-hitarea');
   const idCard3d = document.getElementById('id-card-3d');
+  const idWallShadow = document.getElementById('id-wall-shadow');
+  const idClasp = document.getElementById('id-clasp');
   const heroSection = document.getElementById('hero');
 
   if (idPendulum && idCardHitarea && idCard3d) {
@@ -385,6 +387,19 @@
       idPendulum.style.transform =
         `translate3d(${state.tx.toFixed(2)}px, ${state.ty.toFixed(2)}px, ${state.tz.toFixed(2)}px) ` +
         `rotateZ(${state.rz.toFixed(2)}deg) rotateX(${(state.rx * 0.35).toFixed(2)}deg)`;
+
+      // Swivel clasp twists slightly when the card flips
+      if (idClasp) {
+        idClasp.style.transform = `rotateY(${(state.flip * 0.14).toFixed(2)}deg)`;
+      }
+
+      // Dynamic wall cast shadow shifts opposite to X/Y tilt and expands with +Z lift
+      if (idWallShadow) {
+        const shX = 12 - state.ry * 0.9 + state.tx * 0.8;
+        const shY = 18 + state.rx * 0.9 + state.ty * 0.8;
+        const shScale = 1 + state.tz * 0.004;
+        idWallShadow.style.transform = `translate3d(${shX.toFixed(2)}px, ${shY.toFixed(2)}px, -40px) scale(${shScale.toFixed(3)})`;
+      }
 
       // Card carries 3D X/Y flip & tilt
       idCard3d.style.transform =

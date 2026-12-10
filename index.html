@@ -98,6 +98,7 @@
 
           <!-- Realistic Hanging 3D Lanyard ID Card -->
           <div class="hero-id-stage" id="hero-id-stage">
+            <div class="id-wall-shadow" id="id-wall-shadow" aria-hidden="true"></div>
             <div class="id-pendulum" id="id-pendulum">
               <!-- Woven Lanyard Strap + Rivet + Swivel Clasp + Vinyl Loop -->
               <div class="id-lanyard" aria-hidden="true">
@@ -105,7 +106,7 @@
                   <span class="id-strap-stitch"></span>
                   <span class="id-strap-rivet"></span>
                 </div>
-                <div class="id-clasp">
+                <div class="id-clasp" id="id-clasp">
                   <span class="id-ring"></span>
                   <span class="id-swivel"></span>
                   <span class="id-clamp"></span>
@@ -116,9 +117,18 @@
               <!-- Interactive 3D Card (X/Y/Z Physics + 180deg Flip on Cursor Focus) -->
               <div class="id-card-hitarea" id="id-card-hitarea" tabindex="0" aria-label="Naveen Raj Developer ID Card. Hover or focus to flip to back.">
                 <div class="id-card-3d" id="id-card-3d">
+                  <!-- Physical PVC Core Layers (Gives real 3D edge thickness during flip) -->
+                  <div class="id-card-core id-core-1" aria-hidden="true"></div>
+                  <div class="id-card-core id-core-2" aria-hidden="true"></div>
+                  <div class="id-card-core id-core-3" aria-hidden="true"></div>
+
                   <!-- FRONT FACE -->
                   <div class="id-face id-face-front">
-                    <div class="id-slot-hole" aria-hidden="true"></div>
+                    <div class="id-slot-eyelet" aria-hidden="true">
+                      <div class="id-slot-hole"></div>
+                    </div>
+                    <div class="id-pvc-grain" aria-hidden="true"></div>
+                    <div class="id-holo-watermark" aria-hidden="true"></div>
                     <div class="id-pvc-sheen" aria-hidden="true"></div>
                     <div class="id-glare" aria-hidden="true"></div>
 
@@ -156,6 +166,11 @@
                         <div class="id-emv-chip" aria-hidden="true">
                           <span></span><span></span><span></span><span></span>
                         </div>
+                        <svg class="id-nfc-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M8.5 15.5C10.2 13.8 10.2 10.2 8.5 8.5" stroke="#71717a" stroke-width="1.6" stroke-linecap="round" />
+                          <path d="M11.8 18C14.6 15.2 14.6 8.8 11.8 6" stroke="#71717a" stroke-width="1.6" stroke-linecap="round" />
+                          <path d="M15.2 20.5C19 16.6 19 7.4 15.2 3.5" stroke="#db2777" stroke-width="1.6" stroke-linecap="round" />
+                        </svg>
                         <div class="id-holo-seal" aria-hidden="true">NR</div>
                       </div>
                     </div>
@@ -187,7 +202,10 @@
 
                   <!-- BACK FACE -->
                   <div class="id-face id-face-back">
-                    <div class="id-slot-hole id-slot-hole-dark" aria-hidden="true"></div>
+                    <div class="id-slot-eyelet id-slot-eyelet-dark" aria-hidden="true">
+                      <div class="id-slot-hole id-slot-hole-dark"></div>
+                    </div>
+                    <div class="id-pvc-grain" aria-hidden="true"></div>
                     <div class="id-magstripe" aria-hidden="true"></div>
                     <div class="id-glare id-glare-dark" aria-hidden="true"></div>
 
@@ -224,6 +242,7 @@
                             <svg class="id-sig-svg" viewBox="0 0 140 34" fill="none" aria-hidden="true">
                               <path d="M8 25C16 10 22 9 22 23C22 26 28 11 36 16C42 20 40 24 47 20C54 16 58 14 63 21C67 26 76 12 85 18C91 22 99 16 112 19C120 21 128 17 134 15" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
+                            <span class="id-cvv-box">842</span>
                           </div>
                         </div>
                         <div class="id-qr-wrap" aria-hidden="true">

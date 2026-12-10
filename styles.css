@@ -70,8 +70,7 @@ a {
 }
 
 /* 6 Split Vertical Curtain Panels separated by lines */
-.loader-columns,
-.app-bg-columns {
+.loader-columns {
   position: absolute;
   inset: 0;
   display: grid;
@@ -80,13 +79,12 @@ a {
   pointer-events: none;
 }
 
-.loader-col,
-.app-bg-col {
+.loader-col {
   width: calc(100% + 2px);
   margin-left: -1px;
   height: 100%;
-  background: linear-gradient(180deg, #f3a8c4 0%, #f9cadb 38%, #fde8f0 72%, #ffffff 100%);
-  border-right: 1px solid rgba(45, 22, 34, 0.045);
+  background: linear-gradient(180deg, #f4aec7 0%, #f9cddc 38%, #fde9f0 74%, #ffffff 100%);
+  border-right: 1px solid rgba(45, 22, 34, 0.055);
   transition: transform 0.78s cubic-bezier(0.83, 0, 0.17, 1);
   will-change: transform;
 }
@@ -122,8 +120,7 @@ a {
 }
 
 /* Soft central ambient glow */
-.loader-ambient,
-.app-bg-ambient {
+.loader-ambient {
   position: absolute;
   width: 560px;
   height: 560px;
@@ -140,23 +137,13 @@ a {
   animation: ambientPulse 4.5s ease-in-out infinite alternate;
 }
 
-/* Subtle architectural grid */
-.loader-grid,
-.app-bg-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(45, 22, 34, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(45, 22, 34, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.3) 20%, rgba(0, 0, 0, 0.85) 85%);
-  pointer-events: none;
-  z-index: 2;
+/* Architectural square grid hidden to keep clean 6-column look from reference */
+.loader-grid {
+  display: none;
 }
 
 /* Live animated particle canvas */
-.loader-bg-canvas,
-.app-bg-canvas {
+.loader-bg-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -197,8 +184,8 @@ a {
   align-items: center;
   justify-content: center;
   font-family: 'Sora', 'Inter', sans-serif;
-  font-weight: 400;
-  font-size: clamp(1.45rem, 3vw, 2.35rem);
+  font-weight: 300;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
   letter-spacing: 0.01em;
   line-height: 1;
   perspective: 900px;
@@ -206,11 +193,11 @@ a {
 }
 
 .loader-word.is-rolling-out {
-  animation: cubeRollOut 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: cubeRollOut 0.26s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
 .loader-word.is-rolling-in {
-  animation: cubeRollIn 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: cubeRollIn 0.26s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
 /* Multilingual Smooth 3D Cube Rotation (Upwards) */
@@ -223,8 +210,8 @@ a {
   height: 1.2em;
   perspective: 950px;
   font-family: 'Sora', 'Inter', system-ui, sans-serif;
-  font-weight: 400;
-  font-size: clamp(1.45rem, 3vw, 2.35rem);
+  font-weight: 300;
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
   line-height: 1.05;
   color: #18181b;
   opacity: 0;
@@ -254,11 +241,11 @@ a {
 }
 
 .loader-multilang .cube-face.cube-out {
-  animation: cubeRollOut 0.35s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: cubeRollOut 0.26s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
 .loader-multilang .cube-face.cube-in {
-  animation: cubeRollIn 0.35s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: cubeRollIn 0.26s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
 .loader-multilang .ml-red {
@@ -445,20 +432,7 @@ a {
 /* =========================================================
    MAIN PORTFOLIO LAYOUT
    ========================================================= */
-.app-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  overflow: hidden;
-}
-
 .app {
-  position: relative;
-  z-index: 1;
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -487,9 +461,9 @@ a {
   max-width: 1120px;
   margin: 0 auto;
   padding: 20px 24px;
-  background: rgba(255, 245, 249, 0.72);
+  background: rgba(250, 250, 250, 0.85);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(45, 22, 34, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .brand {

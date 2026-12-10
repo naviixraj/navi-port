@@ -463,8 +463,8 @@
       const dragRz = isDragging ? dragOffsetX * 0.14 : 0;
       const dragRx = isDragging ? -dragOffsetY * 0.12 : 0;
 
-      const targetRx = (isCardFocused ? -targetMouseY * 6 : idleX - targetMouseY * 2) + dragRx;
-      const targetRy = isCardFocused ? targetMouseX * 7 : idleY + targetMouseX * 2.5;
+      const targetRx = (isCardFocused ? -targetMouseY * 9 : idleX - targetMouseY * 2.5) + dragRx;
+      const targetRy = isCardFocused ? targetMouseX * 11 : idleY + targetMouseX * 3.2;
       const targetRz = (isCardFocused ? targetMouseX * 1.1 : idleZ + targetMouseX * 1.1) + dragRz;
       const targetTx = (isCardFocused ? targetMouseX * 2 : idleTx + targetMouseX * 1.6) + dragOffsetX * 0.22;
       const targetTy = (isCardFocused ? targetMouseY * 1.5 : idleTy + targetMouseY * 1.1) + dragOffsetY * 0.15;

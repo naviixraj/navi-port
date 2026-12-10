@@ -614,7 +614,7 @@ a {
   min-height: 555px;
   margin-top: -96px;
   padding-bottom: 18px;
-  perspective: 1400px;
+  perspective: 950px;
   transform-style: preserve-3d;
 }
 
@@ -690,7 +690,7 @@ a {
   margin-top: -18px;
   width: 288px;
   height: 416px;
-  perspective: 1300px;
+  perspective: 850px;
   cursor: pointer;
   outline: none;
   transform-style: preserve-3d;
@@ -707,22 +707,24 @@ a {
 
 .id-card-hitarea:focus-visible .id-card-3d {
   transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-  transform: translateZ(26px) rotateY(180deg);
+  transform: rotateY(180deg);
 }
 
-/* Physical PVC Core Layers (Gives real 3D edge thickness during flip) */
+/* Physical Machined Titanium Core Layers (Gives solid 12px 3D edge thickness) */
 .id-card-core {
   position: absolute;
   inset: 1px;
   border-radius: 17px;
-  background: linear-gradient(135deg, #3f3f46 0%, #a1a1aa 50%, #27272a 100%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(135deg, #3f3f46 0%, #d4d4d8 48%, #27272a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
   pointer-events: none;
 }
 
-.id-core-1 { transform: translateZ(-2px); }
-.id-core-2 { transform: translateZ(0px); }
-.id-core-3 { transform: translateZ(2px); }
+.id-core-1 { transform: translateZ(-4.5px); }
+.id-core-2 { transform: translateZ(-2.2px); }
+.id-core-3 { transform: translateZ(0px); }
+.id-core-4 { transform: translateZ(2.2px); }
+.id-core-5 { transform: translateZ(4.5px); }
 
 .id-face {
   position: absolute;
@@ -735,8 +737,8 @@ a {
   flex-direction: column;
   transform-style: preserve-3d;
   box-shadow:
-    0 32px 64px -14px rgba(9, 9, 12, 0.42),
-    0 14px 30px -10px rgba(219, 39, 119, 0.2),
+    0 36px 70px -14px rgba(9, 9, 12, 0.48),
+    0 16px 34px -10px rgba(219, 39, 119, 0.22),
     inset 0 1px 1px rgba(255, 255, 255, 0.28),
     inset 0 -1px 1px rgba(0, 0, 0, 0.55);
 }
@@ -750,7 +752,7 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.16);
   padding: 0 22px 18px;
   color: #fafafa;
-  transform: translateZ(3.5px);
+  transform: translateZ(6px);
 }
 
 .id-face-back {
@@ -759,7 +761,7 @@ a {
     linear-gradient(155deg, #141418 0%, #070709 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #fafafa;
-  transform: rotateY(180deg) translateZ(3.5px);
+  transform: rotateY(180deg) translateZ(6px);
 }
 
 /* Brushed Titanium Grommet Eyelet + Punch Slot Cutout */
@@ -909,9 +911,10 @@ a {
   padding: 1px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(244, 114, 182, 0.4) 50%, rgba(255, 255, 255, 0.12) 100%);
   box-shadow:
-    0 14px 28px rgba(0, 0, 0, 0.45),
+    0 18px 34px rgba(0, 0, 0, 0.55),
     inset 0 1px 1px rgba(255, 255, 255, 0.25);
-  transform: translateZ(6px);
+  transform-style: preserve-3d;
+  transform: translateZ(18px);
 }
 
 .id-crest-inner {
@@ -925,7 +928,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  transform-style: preserve-3d;
 }
 
 .id-crest-ring {
@@ -933,8 +936,9 @@ a {
   width: 78px;
   height: 78px;
   border-radius: 50%;
-  border: 1px solid rgba(244, 114, 182, 0.35);
-  box-shadow: inset 0 0 16px rgba(244, 114, 182, 0.12);
+  border: 1px solid rgba(244, 114, 182, 0.38);
+  box-shadow: inset 0 0 16px rgba(244, 114, 182, 0.14);
+  transform: translateZ(5px);
 }
 
 .id-crest-monogram {
@@ -946,14 +950,15 @@ a {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7));
+  transform: translateZ(12px);
 }
 
 .id-photo-stamp {
   position: absolute;
   bottom: 7px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateZ(6px);
   white-space: nowrap;
   padding: 1px 6px;
   border-radius: 999px;
@@ -970,7 +975,8 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  transform: translateZ(5px);
+  transform-style: preserve-3d;
+  transform: translateZ(14px);
 }
 
 /* Brushed Platinum Titanium EMV Chip */

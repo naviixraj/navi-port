@@ -338,18 +338,18 @@
     let t = 0;
 
     function injectShakeImpulse(vx, vy, strength = 1) {
-      const clampVx = Math.max(-45, Math.min(45, vx));
-      const clampVy = Math.max(-45, Math.min(45, vy));
-      state.vrz += clampVx * 0.16 * strength;
-      state.vr2z += clampVx * 0.24 * strength;
-      state.vr3z += clampVx * 0.34 * strength;
-      state.vrx += -clampVy * 0.14 * strength;
-      state.vr2x += -clampVy * 0.2 * strength;
-      state.vr3x += -clampVy * 0.26 * strength;
-      state.vry += clampVx * 0.22 * strength;
-      state.vtx += clampVx * 0.14 * strength;
-      state.vty += clampVy * 0.08 * strength;
-      state.vtz += (Math.abs(clampVx) + Math.abs(clampVy)) * 0.06 * strength;
+      const clampVx = Math.max(-20, Math.min(20, vx));
+      const clampVy = Math.max(-20, Math.min(20, vy));
+      state.vrz += clampVx * 0.065 * strength;
+      state.vr2z += clampVx * 0.095 * strength;
+      state.vr3z += clampVx * 0.13 * strength;
+      state.vrx += -clampVy * 0.055 * strength;
+      state.vr2x += -clampVy * 0.08 * strength;
+      state.vr3x += -clampVy * 0.11 * strength;
+      state.vry += clampVx * 0.09 * strength;
+      state.vtx += clampVx * 0.055 * strength;
+      state.vty += clampVy * 0.03 * strength;
+      state.vtz += (Math.abs(clampVx) + Math.abs(clampVy)) * 0.025 * strength;
     }
 
     if (heroSection) {
@@ -452,72 +452,72 @@
     function animateIdCard() {
       t += 0.022;
 
-      // Natural coupled X/Y/Z pendulum sway when hanging
-      const idleZ = Math.sin(t) * 2.2;
-      const idleY = Math.cos(t * 0.7) * 3.5;
-      const idleX = Math.sin(t * 1.3) * 1.5;
-      const idleTx = Math.sin(t) * 3.2;
-      const idleTy = Math.abs(Math.cos(t)) * 2;
-      const idleTz = Math.sin(t * 0.8) * 5;
+      // Gentle, weighted X/Y/Z pendulum sway when hanging
+      const idleZ = Math.sin(t) * 0.7;
+      const idleY = Math.cos(t * 0.7) * 1.1;
+      const idleX = Math.sin(t * 1.3) * 0.5;
+      const idleTx = Math.sin(t) * 0.8;
+      const idleTy = Math.abs(Math.cos(t)) * 0.5;
+      const idleTz = Math.sin(t * 0.8) * 1.5;
 
-      const dragRz = isDragging ? dragOffsetX * 0.25 : 0;
-      const dragRx = isDragging ? -dragOffsetY * 0.22 : 0;
+      const dragRz = isDragging ? dragOffsetX * 0.14 : 0;
+      const dragRx = isDragging ? -dragOffsetY * 0.12 : 0;
 
-      const targetRx = (isCardFocused ? -targetMouseY * 11 : idleX - targetMouseY * 4.5) + dragRx;
-      const targetRy = isCardFocused ? targetMouseX * 13 : idleY + targetMouseX * 6.5;
-      const targetRz = (isCardFocused ? targetMouseX * 2.6 : idleZ + targetMouseX * 2.4) + dragRz;
-      const targetTx = (isCardFocused ? targetMouseX * 5 : idleTx + targetMouseX * 4) + dragOffsetX * 0.35;
-      const targetTy = (isCardFocused ? targetMouseY * 3.5 : idleTy + targetMouseY * 2.5) + dragOffsetY * 0.25;
-      const targetTz = isCardFocused || isDragging ? 26 : idleTz;
+      const targetRx = (isCardFocused ? -targetMouseY * 6 : idleX - targetMouseY * 2) + dragRx;
+      const targetRy = isCardFocused ? targetMouseX * 7 : idleY + targetMouseX * 2.5;
+      const targetRz = (isCardFocused ? targetMouseX * 1.1 : idleZ + targetMouseX * 1.1) + dragRz;
+      const targetTx = (isCardFocused ? targetMouseX * 2 : idleTx + targetMouseX * 1.6) + dragOffsetX * 0.22;
+      const targetTy = (isCardFocused ? targetMouseY * 1.5 : idleTy + targetMouseY * 1.1) + dragOffsetY * 0.15;
+      const targetTz = isCardFocused || isDragging ? 16 : idleTz;
       const targetFlip = isCardFocused ? 180 : 0;
 
-      [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.085, 0.86);
-      [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.085, 0.86);
-      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.075, 0.88);
-      [state.r2x, state.vr2x] = stepSpring(state.r2x, state.vr2x, state.rx, 0.07, 0.85);
-      [state.r2z, state.vr2z] = stepSpring(state.r2z, state.vr2z, state.rz, 0.07, 0.87);
-      [state.r3x, state.vr3x] = stepSpring(state.r3x, state.vr3x, state.r2x, 0.06, 0.84);
-      [state.r3z, state.vr3z] = stepSpring(state.r3z, state.vr3z, state.r2z, 0.06, 0.86);
+      [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.085, 0.78);
+      [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.085, 0.78);
+      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.075, 0.80);
+      [state.r2x, state.vr2x] = stepSpring(state.r2x, state.vr2x, state.rx, 0.07, 0.78);
+      [state.r2z, state.vr2z] = stepSpring(state.r2z, state.vr2z, state.rz, 0.07, 0.80);
+      [state.r3x, state.vr3x] = stepSpring(state.r3x, state.r3x, state.r2x, 0.06, 0.78);
+      [state.r3z, state.vr3z] = stepSpring(state.r3z, state.vr3z, state.r2z, 0.06, 0.80);
 
-      [state.tx, state.vtx] = stepSpring(state.tx, state.vtx, targetTx, 0.08, 0.85);
-      [state.ty, state.vty] = stepSpring(state.ty, state.vty, targetTy, 0.08, 0.85);
-      [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.085, 0.84);
-      [state.flip, state.vflip] = stepSpring(state.flip, state.vflip, targetFlip, 0.1, 0.78);
+      [state.tx, state.vtx] = stepSpring(state.tx, state.vtx, targetTx, 0.08, 0.78);
+      [state.ty, state.vty] = stepSpring(state.ty, state.vty, targetTy, 0.08, 0.78);
+      [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.085, 0.78);
+      [state.flip, state.vflip] = stepSpring(state.flip, state.vflip, targetFlip, 0.1, 0.76);
 
-      // Update seamless SVG cubic-bezier rope curve in real time
-      const cx1 = 90 + state.rz * 0.75;
+      // Update seamless SVG cubic-bezier rope curve with natural taut bounds
+      const cx1 = 90 + state.rz * 0.45;
       const cy1 = 36;
-      const cx2 = 90 + state.r2z * 1.45;
+      const cx2 = 90 + state.r2z * 0.85;
       const cy2 = 72;
-      const endX = Math.max(24, Math.min(156, 90 + state.r3z * 2.1 + state.tx * 0.45));
-      const endY = Math.max(92, Math.min(114, 104 + state.ty * 0.3));
+      const endX = Math.max(66, Math.min(114, 90 + state.r3z * 1.2 + state.tx * 0.35));
+      const endY = Math.max(98, Math.min(110, 104 + state.ty * 0.25));
       const d = `M 90 0 C ${cx1.toFixed(2)} ${cy1}, ${cx2.toFixed(2)} ${cy2}, ${endX.toFixed(2)} ${endY.toFixed(2)}`;
 
       idRopePaths.forEach((p) => p.setAttribute('d', d));
 
-      const ropeTwistY = state.ry * 0.5 + state.flip * 0.06;
+      const ropeTwistY = state.ry * 0.35 + state.flip * 0.04;
       if (idRopeSvg) {
         idRopeSvg.style.transform =
-          `translateZ(${(state.tz * 0.25).toFixed(2)}px) rotateX(${(state.rx * 0.22).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.35).toFixed(2)}deg)`;
+          `translateZ(${(state.tz * 0.2).toFixed(2)}px) rotateX(${(state.rx * 0.15).toFixed(2)}deg) rotateY(${(ropeTwistY * 0.25).toFixed(2)}deg)`;
       }
 
       // Lock clasp & ID card exactly to the SVG rope's bottom endpoint (endX, endY)
       if (idRopeEnd) {
         idRopeEnd.style.transform =
-          `translate3d(${(endX - 90).toFixed(2)}px, ${(endY - 104).toFixed(2)}px, ${(state.tz * 0.35).toFixed(2)}px) ` +
-          `rotateZ(${(state.r3z * 0.45).toFixed(2)}deg)`;
+          `translate3d(${(endX - 90).toFixed(2)}px, ${(endY - 104).toFixed(2)}px, ${(state.tz * 0.3).toFixed(2)}px) ` +
+          `rotateZ(${(state.r3z * 0.3).toFixed(2)}deg)`;
       }
 
       // Swivel clasp twists along Y when the card flips or shakes
       if (idClasp) {
-        idClasp.style.transform = `rotateY(${(state.flip * 0.18 + state.ry * 0.35).toFixed(2)}deg) rotateZ(${(state.r3z * 0.2).toFixed(2)}deg)`;
+        idClasp.style.transform = `rotateY(${(state.flip * 0.12 + state.ry * 0.22).toFixed(2)}deg) rotateZ(${(state.r3z * 0.12).toFixed(2)}deg)`;
       }
 
       // Dynamic wall cast shadow shifts opposite to X/Y tilt and expands with +Z lift
       if (idWallShadow) {
-        const shX = 12 - state.ry * 0.9 + (endX - 90) * 0.85;
-        const shY = 18 + state.rx * 0.9 + (endY - 104) * 0.85;
-        const shScale = 1 + state.tz * 0.004;
+        const shX = 12 - state.ry * 0.7 + (endX - 90) * 0.75;
+        const shY = 18 + state.rx * 0.7 + (endY - 104) * 0.75;
+        const shScale = 1 + state.tz * 0.003;
         idWallShadow.style.transform = `translate3d(${shX.toFixed(2)}px, ${shY.toFixed(2)}px, -40px) scale(${shScale.toFixed(3)})`;
       }
 

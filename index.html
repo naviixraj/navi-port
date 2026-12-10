@@ -98,15 +98,10 @@
 
           <!-- Realistic Hanging 3D Lanyard ID Card -->
           <div class="hero-id-stage" id="hero-id-stage">
-            <div class="id-anchor-mount" aria-hidden="true">
-              <span class="id-mount-screw"></span>
-              <span class="id-mount-slot"></span>
-              <span class="id-mount-screw"></span>
-            </div>
             <div class="id-wall-shadow" id="id-wall-shadow" aria-hidden="true"></div>
             <div class="id-pendulum" id="id-pendulum">
-              <!-- Seamless Continuous SVG Cubic-Bezier Lanyard Rope (Zero cuts) -->
-              <svg class="id-rope-svg" id="id-rope-svg" viewBox="0 0 180 112" fill="none" aria-label="Lanyard rope">
+              <!-- Realistic V-Shaped Dual-Strap Woven Lanyard (Zero cuts) -->
+              <svg class="id-rope-svg" id="id-rope-svg" viewBox="0 0 220 124" fill="none" aria-label="Woven lanyard">
                 <defs>
                   <linearGradient id="lanyardBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#09090b" />
@@ -121,19 +116,23 @@
                     <line x1="0" y1="0" x2="6" y2="0" stroke="rgba(0,0,0,0.35)" stroke-width="1" />
                   </pattern>
                   <filter id="ropeBlur" x="-30%" y="-10%" width="160%" height="130%">
-                    <feGaussianBlur stdDeviation="3.5" />
+                    <feGaussianBlur stdDeviation="4" />
                   </filter>
                 </defs>
-                <!-- Soft cast shadow under rope -->
-                <path id="id-rope-shadow" d="M 90 0 C 90 36, 90 72, 90 104" stroke="rgba(15,15,20,0.22)" stroke-width="24" stroke-linecap="round" filter="url(#ropeBlur)" transform="translate(8, 8)" />
-                <!-- Pink woven border -->
-                <path id="id-rope-border" d="M 90 0 C 90 36, 90 72, 90 104" stroke="#db2777" stroke-width="26" stroke-linecap="butt" />
-                <!-- Dark cylindrical nylon strap -->
-                <path id="id-rope-body" d="M 90 0 C 90 36, 90 72, 90 104" stroke="url(#lanyardBodyGrad)" stroke-width="22" stroke-linecap="butt" />
-                <!-- Realistic woven nylon texture overlay -->
-                <path id="id-rope-weave" d="M 90 0 C 90 36, 90 72, 90 104" stroke="url(#nylonWeave)" stroke-width="22" stroke-linecap="butt" />
-                <!-- Subtle center highlight -->
-                <path id="id-rope-stitch" d="M 90 0 C 90 36, 90 72, 90 104" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="butt" />
+                <!-- Cast shadows for both straps -->
+                <path id="id-rope-l-shadow" d="M 56 0 C 66 42, 84 82, 106 116" stroke="rgba(15,15,20,0.22)" stroke-width="26" stroke-linecap="round" filter="url(#ropeBlur)" transform="translate(8, 10)" />
+                <path id="id-rope-r-shadow" d="M 164 0 C 154 42, 136 82, 114 116" stroke="rgba(15,15,20,0.22)" stroke-width="26" stroke-linecap="round" filter="url(#ropeBlur)" transform="translate(8, 10)" />
+
+                <!-- Left Strap (Back layer of V-fold) -->
+                <path id="id-rope-l-border" d="M 56 0 C 66 42, 84 82, 106 116" stroke="#be185d" stroke-width="28" stroke-linecap="butt" />
+                <path id="id-rope-l-body" d="M 56 0 C 66 42, 84 82, 106 116" stroke="url(#lanyardBodyGrad)" stroke-width="24" stroke-linecap="butt" />
+                <path id="id-rope-l-weave" d="M 56 0 C 66 42, 84 82, 106 116" stroke="url(#nylonWeave)" stroke-width="24" stroke-linecap="butt" />
+
+                <!-- Right Strap (Front overlapping layer of V-fold) -->
+                <path id="id-rope-r-border" d="M 164 0 C 154 42, 136 82, 114 116" stroke="#db2777" stroke-width="28" stroke-linecap="butt" />
+                <path id="id-rope-r-body" d="M 164 0 C 154 42, 136 82, 114 116" stroke="url(#lanyardBodyGrad)" stroke-width="24" stroke-linecap="butt" />
+                <path id="id-rope-r-weave" d="M 164 0 C 154 42, 136 82, 114 116" stroke="url(#nylonWeave)" stroke-width="24" stroke-linecap="butt" />
+                <path id="id-rope-r-stitch" d="M 164 0 C 154 42, 136 82, 114 116" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="butt" />
               </svg>
 
               <div class="id-rope-end" id="id-rope-end">

@@ -713,10 +713,10 @@ a {
 /* Physical PVC Core Layers (Gives real 3D edge thickness during flip) */
 .id-card-core {
   position: absolute;
-  inset: 0;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #e4e4e7 0%, #f4f4f5 50%, #d4d4d8 100%);
-  border: 1px solid rgba(161, 161, 170, 0.75);
+  inset: 1px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #3f3f46 0%, #a1a1aa 50%, #27272a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   pointer-events: none;
 }
 
@@ -733,34 +733,36 @@ a {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transform-style: preserve-3d;
   box-shadow:
-    0 28px 56px -14px rgba(18, 18, 22, 0.24),
-    0 12px 26px -8px rgba(219, 39, 119, 0.15),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.08);
+    0 32px 64px -14px rgba(9, 9, 12, 0.42),
+    0 14px 30px -10px rgba(219, 39, 119, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.55);
 }
 
-/* Front PVC Badge Face */
+/* Front Luxury Obsidian Titanium Face */
 .id-face-front {
   background:
-    radial-gradient(circle at 88% 12%, rgba(244, 114, 182, 0.16) 0%, transparent 45%),
-    linear-gradient(160deg, #ffffff 0%, #fcf7f9 55%, #f5e9ef 100%);
-  border: 1px solid rgba(24, 24, 27, 0.14);
+    radial-gradient(circle at 86% 12%, rgba(244, 114, 182, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
+    linear-gradient(155deg, #16161c 0%, #09090c 54%, #1a0f16 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   padding: 0 22px 18px;
-  color: #09090b;
+  color: #fafafa;
   transform: translateZ(3.5px);
 }
 
 .id-face-back {
   background:
-    radial-gradient(circle at 18% 88%, rgba(219, 39, 119, 0.18) 0%, transparent 48%),
-    linear-gradient(155deg, #16161a 0%, #09090b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+    radial-gradient(circle at 18% 88%, rgba(219, 39, 119, 0.2) 0%, transparent 48%),
+    linear-gradient(155deg, #141418 0%, #070709 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #fafafa;
   transform: rotateY(180deg) translateZ(3.5px);
 }
 
-/* Metallic Grommet Eyelet + Punch Slot Cutout */
+/* Brushed Titanium Grommet Eyelet + Punch Slot Cutout */
 .id-slot-eyelet {
   position: absolute;
   top: 7px;
@@ -769,9 +771,9 @@ a {
   width: 52px;
   height: 15px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #f4f4f5 0%, #a1a1aa 55%, #71717a 100%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  background: linear-gradient(180deg, #e4e4e7 0%, #71717a 55%, #3f3f46 100%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -780,27 +782,27 @@ a {
 
 .id-slot-eyelet-dark {
   background: linear-gradient(180deg, #52525b 0%, #27272a 60%, #18181b 100%);
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .id-slot-hole {
   width: 42px;
   height: 8px;
   border-radius: 999px;
-  background: #e4e4e7;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
-}
-
-.id-slot-hole-dark {
   background: #09090b;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
 }
 
-/* Subtle PVC Satin Micro-Grain & Holographic Security Watermark */
+.id-slot-hole-dark {
+  background: #09090b;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Subtle Brushed Titanium Micro-Grain & Holographic Security Watermark */
 .id-pvc-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.035;
+  opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 3;
@@ -813,8 +815,8 @@ a {
     -35deg,
     transparent 0px,
     transparent 24px,
-    rgba(219, 39, 119, 0.025) 24px,
-    rgba(56, 189, 248, 0.025) 28px,
+    rgba(244, 114, 182, 0.035) 24px,
+    rgba(165, 243, 252, 0.03) 28px,
     transparent 28px,
     transparent 52px
   );
@@ -822,16 +824,16 @@ a {
   z-index: 3;
 }
 
-/* Subtle PVC Laminate Sheen + Dynamic Specular Light Glare */
+/* Subtle Satin Metallic Sheen + Dynamic Specular Light Glare */
 .id-pvc-sheen {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     125deg,
-    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.14) 0%,
     transparent 35%,
     transparent 65%,
-    rgba(255, 255, 255, 0.2) 100%
+    rgba(244, 114, 182, 0.08) 100%
   );
   pointer-events: none;
   z-index: 4;
@@ -842,25 +844,25 @@ a {
   inset: 0;
   background: radial-gradient(
     circle at var(--glare-x, 30%) var(--glare-y, 20%),
-    rgba(255, 255, 255, 0.7) 0%,
-    rgba(255, 255, 255, 0.14) 34%,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(244, 114, 182, 0.1) 34%,
     transparent 62%
   );
   pointer-events: none;
   z-index: 5;
-  mix-blend-mode: overlay;
+  mix-blend-mode: screen;
 }
 
 .id-glare-dark {
-  opacity: 0.45;
+  opacity: 0.7;
 }
 
 /* Front Header Band */
 .id-front-topband {
   margin: 0 -22px;
   padding: 28px 22px 12px;
-  background: linear-gradient(90deg, #09090b 0%, #1f1219 70%, #3b1227 100%);
-  border-bottom: 2px solid #db2777;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0%, rgba(244, 114, 182, 0.08) 100%);
+  border-bottom: 1px solid rgba(244, 114, 182, 0.32);
 }
 
 .id-front-header {
@@ -868,9 +870,9 @@ a {
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  color: #e4e4e7;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: #d4d4d8;
 }
 
 .id-badge-live {
@@ -886,48 +888,81 @@ a {
   height: 6px;
   border-radius: 50%;
   background: #22c55e;
-  box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
 }
 
-/* Portrait Frame + EMV Chip & Holo Seal */
+/* Machined 3D Crest Emblem + Brushed Platinum EMV Chip */
 .id-photo-row {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin: 18px 0 14px;
+  gap: 18px;
+  margin: 20px 0 16px;
+  transform-style: preserve-3d;
 }
 
 .id-photo-frame {
   position: relative;
-  width: 108px;
+  width: 112px;
   height: 118px;
-  border-radius: 12px;
-  padding: 3px;
-  background: #ffffff;
-  border: 1px solid rgba(24, 24, 27, 0.12);
-  box-shadow: 0 10px 20px rgba(24, 24, 27, 0.12);
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(244, 114, 182, 0.4) 50%, rgba(255, 255, 255, 0.12) 100%);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  transform: translateZ(6px);
+}
+
+.id-crest-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(244, 114, 182, 0.18) 0%, transparent 55%),
+    linear-gradient(155deg, #1f1f26 0%, #0c0c10 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
 }
 
-.id-portrait-svg {
-  width: 100%;
-  height: 100%;
-  border-radius: 9px;
-  display: block;
+.id-crest-ring {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 114, 182, 0.35);
+  box-shadow: inset 0 0 16px rgba(244, 114, 182, 0.12);
+}
+
+.id-crest-monogram {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #ffffff 15%, #e4e4e7 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
 }
 
 .id-photo-stamp {
   position: absolute;
   bottom: 7px;
-  right: 7px;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: rgba(9, 9, 11, 0.72);
-  color: #f9a8d4;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a1a1aa;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.08em;
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
 }
 
 .id-side-hardware {
@@ -935,15 +970,19 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  transform: translateZ(5px);
 }
 
+/* Brushed Platinum Titanium EMV Chip */
 .id-emv-chip {
-  width: 34px;
-  height: 26px;
-  border-radius: 5px;
-  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 52%, #fef3c7 100%);
-  border: 1px solid rgba(146, 64, 14, 0.35);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  width: 36px;
+  height: 27px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fafafa 0%, #a1a1aa 48%, #e4e4e7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1px;
@@ -951,14 +990,14 @@ a {
 }
 
 .id-emv-chip span {
-  border: 0.5px solid rgba(120, 53, 15, 0.35);
+  border: 0.5px solid rgba(39, 39, 42, 0.38);
   border-radius: 1px;
 }
 
 .id-nfc-icon {
   width: 22px;
   height: 22px;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .id-holo-seal {
@@ -966,37 +1005,42 @@ a {
   height: 30px;
   border-radius: 50%;
   background: conic-gradient(from 45deg, #f9a8d4, #fef3c7, #a5f3fc, #e9d5ff, #f9a8d4);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
   font-size: 0.56rem;
   font-weight: 600;
-  color: #18181b;
+  color: #09090b;
 }
 
 .id-identity {
   text-align: center;
   margin-bottom: 14px;
+  transform: translateZ(4px);
 }
 
 .id-name {
   font-family: var(--font-display);
   font-size: 1.38rem;
   font-weight: 800;
-  letter-spacing: 0.02em;
-  color: #09090b;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   line-height: 1.15;
 }
 
 .id-role {
-  margin-top: 3px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #db2777;
-  letter-spacing: 0.02em;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #f472b6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .id-meta-grid {
@@ -1004,8 +1048,8 @@ a {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   padding: 10px 0;
-  border-top: 1px solid rgba(24, 24, 27, 0.1);
-  border-bottom: 1px solid rgba(24, 24, 27, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .id-meta-item {
@@ -1016,15 +1060,15 @@ a {
 
 .id-meta-label {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
   color: #71717a;
 }
 
 .id-meta-val {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #18181b;
+  color: #f4f4f5;
 }
 
 .id-front-footer {
@@ -1037,20 +1081,20 @@ a {
 
 .id-barcode {
   width: 100%;
-  height: 26px;
+  height: 24px;
   border-radius: 3px;
   background: repeating-linear-gradient(
     90deg,
-    #18181b 0px, #18181b 2px,
+    rgba(244, 244, 245, 0.82) 0px, rgba(244, 244, 245, 0.82) 2px,
     transparent 2px, transparent 4px,
-    #18181b 4px, #18181b 5px,
+    rgba(244, 244, 245, 0.82) 4px, rgba(244, 244, 245, 0.82) 5px,
     transparent 5px, transparent 8px,
-    #18181b 8px, #18181b 11px,
+    rgba(244, 244, 245, 0.82) 8px, rgba(244, 244, 245, 0.82) 11px,
     transparent 11px, transparent 13px,
-    #18181b 13px, #18181b 14px,
+    rgba(244, 244, 245, 0.82) 13px, rgba(244, 244, 245, 0.82) 14px,
     transparent 14px, transparent 18px
   );
-  opacity: 0.86;
+  opacity: 0.82;
 }
 
 .id-serial-row {
@@ -1060,7 +1104,7 @@ a {
 
 .id-serial {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   letter-spacing: 0.14em;
   color: #71717a;
 }

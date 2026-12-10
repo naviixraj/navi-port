@@ -199,7 +199,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Sora', sans-serif;
   font-weight: 600;
   font-size: clamp(2rem, 6.2vw, 4.6rem);
   letter-spacing: 0.01em;
@@ -225,7 +225,7 @@ a {
   width: 90vw;
   height: 1.2em;
   perspective: 950px;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Sora', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(1.9rem, 5.8vw, 4.3rem);
   line-height: 1.05;
@@ -404,7 +404,7 @@ a {
 .loader-role {
   margin-top: 10px;
   margin-left: 4px;
-  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-family: 'Sora', var(--font-sans);
   font-size: clamp(0.85rem, 1.4vw, 1.05rem);
   font-weight: 500;
   letter-spacing: 0.06em;

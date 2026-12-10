@@ -13,6 +13,7 @@
 
   const loaderEl = document.getElementById('loader');
   const bgCanvas = document.getElementById('loader-bg-canvas');
+  const appBgCanvas = document.getElementById('app-bg-canvas');
   const shadowEl = document.querySelector('.loader-shadow');
   const wordEl = document.getElementById('loader-word');
   const multilangEl = document.getElementById('loader-multilang');
@@ -22,12 +23,10 @@
   const copyEmailBtn = document.getElementById('copy-email');
 
   let activeTimers = [];
-  let bgRafId = null;
   let pointerX = -9999;
   let pointerY = -9999;
   let smoothX = -9999;
   let smoothY = -9999;
-  let bgPhase = 0;
 
   window.addEventListener('mousemove', (e) => {
     if (smoothX < -5000) {
@@ -38,89 +37,101 @@
     pointerY = e.clientY;
   });
 
-  function initBgCanvas() {
-    if (!bgCanvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    bgCanvas.width = w * dpr;
-    bgCanvas.height = h * dpr;
-    const ctx = bgCanvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    bgPhase = 0;
-  }
+  function createDotMatrixEffect(canvas) {
+    let rafId = null;
+    let phase = 0;
 
-  function startBgAnimation() {
-    stopBgAnimation();
-    initBgCanvas();
-    if (!bgCanvas) return;
-    const ctx = bgCanvas.getContext('2d');
-
-    function frame() {
+    function resize() {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = window.innerWidth;
       const h = window.innerHeight;
-      ctx.clearRect(0, 0, w, h);
-      bgPhase += 0.032;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
 
-      // Smooth cursor trail
-      if (pointerX > -5000) {
-        smoothX += (pointerX - smoothX) * 0.16;
-        smoothY += (pointerY - smoothY) * 0.16;
+    function stop() {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
       }
+    }
 
-      const spacing = 30;
-      const cols = Math.ceil(w / spacing) + 1;
-      const rows = Math.ceil(h / spacing) + 1;
-      const cx = w / 2;
-      const cy = h / 2;
+    function start() {
+      stop();
+      resize();
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
 
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const x = c * spacing;
-          const y = r * spacing;
+      function frame() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+        phase += 0.032;
 
-          const dx = x - smoothX;
-          const dy = y - smoothY;
-          const distMouse = Math.hypot(dx, dy);
-          const hover = Math.max(0, 1 - distMouse / 180);
-
-          // Show effect ONLY inside the cursor-focused area
-          if (hover <= 0.01) continue;
-
-          // Dual-wave ripple across the cursor spotlight
-          const waveA = Math.sin(x * 0.012 + y * 0.012 - bgPhase);
-          const waveB = Math.cos(x * 0.008 - y * 0.01 + bgPhase * 0.7);
-          const wave = (waveA + waveB * 0.55) / 1.55;
-
-          // Subtle magnetic push away from cursor
-          const push = hover * hover * 7;
-          const drawX = distMouse > 0.01 ? x + (dx / distMouse) * push : x;
-          const drawY = distMouse > 0.01 ? y + (dy / distMouse) * push : y;
-
-          const radius = 1.0 + (wave + 1) * 0.45 + hover * 2.2;
-          const alpha = hover * (0.42 + (wave + 1) * 0.14);
-
-          ctx.beginPath();
-          ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
-          ctx.fillStyle = hover > 0.35
-            ? `rgba(190, 24, 93, ${alpha})`
-            : `rgba(45, 22, 34, ${alpha * 0.85})`;
-          ctx.fill();
+        // Smooth cursor trail
+        if (pointerX > -5000) {
+          smoothX += (pointerX - smoothX) * 0.16;
+          smoothY += (pointerY - smoothY) * 0.16;
         }
+
+        const spacing = 30;
+        const cols = Math.ceil(w / spacing) + 1;
+        const rows = Math.ceil(h / spacing) + 1;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = c * spacing;
+            const y = r * spacing;
+
+            const dx = x - smoothX;
+            const dy = y - smoothY;
+            const distMouse = Math.hypot(dx, dy);
+            const hover = Math.max(0, 1 - distMouse / 180);
+
+            // Show effect ONLY inside the cursor-focused area
+            if (hover <= 0.01) continue;
+
+            // Dual-wave ripple across the cursor spotlight
+            const waveA = Math.sin(x * 0.012 + y * 0.012 - phase);
+            const waveB = Math.cos(x * 0.008 - y * 0.01 + phase * 0.7);
+            const wave = (waveA + waveB * 0.55) / 1.55;
+
+            // Subtle magnetic push away from cursor
+            const push = hover * hover * 7;
+            const drawX = distMouse > 0.01 ? x + (dx / distMouse) * push : x;
+            const drawY = distMouse > 0.01 ? y + (dy / distMouse) * push : y;
+
+            const radius = 1.0 + (wave + 1) * 0.45 + hover * 2.2;
+            const alpha = hover * (0.42 + (wave + 1) * 0.14);
+
+            ctx.beginPath();
+            ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+            ctx.fillStyle = hover > 0.35
+              ? `rgba(190, 24, 93, ${alpha})`
+              : `rgba(45, 22, 34, ${alpha * 0.85})`;
+            ctx.fill();
+          }
+        }
+
+        rafId = window.requestAnimationFrame(frame);
       }
 
-      bgRafId = window.requestAnimationFrame(frame);
+      rafId = window.requestAnimationFrame(frame);
     }
 
-    bgRafId = window.requestAnimationFrame(frame);
+    return { start, stop, resize };
   }
 
-  function stopBgAnimation() {
-    if (bgRafId !== null) {
-      window.cancelAnimationFrame(bgRafId);
-      bgRafId = null;
-    }
-  }
+  const loaderBgEffect = createDotMatrixEffect(bgCanvas);
+  const appBgEffect = createDotMatrixEffect(appBgCanvas);
+
+  window.addEventListener('resize', () => {
+    loaderBgEffect.resize();
+    appBgEffect.resize();
+  });
 
   function schedule(fn, delay) {
     const id = window.setTimeout(fn, delay);
@@ -161,19 +172,21 @@
 
   function finishLoader() {
     clearAllTimers();
+    appBgEffect.start();
     loaderEl.classList.add('is-exiting');
     appEl.classList.add('is-visible');
     document.body.classList.remove('is-loading');
 
     schedule(() => {
       loaderEl.classList.add('is-hidden');
-      stopBgAnimation();
+      loaderBgEffect.stop();
     }, 1200);
   }
 
   function runCinematicIntro() {
     clearAllTimers();
-    startBgAnimation();
+    appBgEffect.stop();
+    loaderBgEffect.start();
 
     // Reset overlay & app visibility
     document.body.classList.add('is-loading');

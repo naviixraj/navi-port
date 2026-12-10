@@ -100,39 +100,36 @@
           <div class="hero-id-stage" id="hero-id-stage">
             <div class="id-wall-shadow" id="id-wall-shadow" aria-hidden="true"></div>
             <div class="id-pendulum" id="id-pendulum">
-              <!-- Realistic V-Shaped Dual-Strap Woven Lanyard (Zero cuts) -->
-              <svg class="id-rope-svg" id="id-rope-svg" viewBox="0 0 220 124" fill="none" aria-label="Woven lanyard">
+              <!-- Single Dense Woven Nylon Lanyard Rope (Zero cuts) -->
+              <svg class="id-rope-svg" id="id-rope-svg" viewBox="0 0 180 124" fill="none" aria-label="Dense woven lanyard rope">
                 <defs>
                   <linearGradient id="lanyardBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#09090b" />
-                    <stop offset="30%" stop-color="#27272a" />
-                    <stop offset="52%" stop-color="#3f3f46" />
-                    <stop offset="75%" stop-color="#18181b" />
-                    <stop offset="100%" stop-color="#09090b" />
+                    <stop offset="0%" stop-color="#050507" />
+                    <stop offset="22%" stop-color="#18181b" />
+                    <stop offset="50%" stop-color="#3f3f46" />
+                    <stop offset="78%" stop-color="#18181b" />
+                    <stop offset="100%" stop-color="#050507" />
                   </linearGradient>
                   <pattern id="nylonWeave" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                     <rect width="6" height="6" fill="transparent" />
-                    <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
-                    <line x1="0" y1="0" x2="6" y2="0" stroke="rgba(0,0,0,0.35)" stroke-width="1" />
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,0.11)" stroke-width="1.6" />
+                    <line x1="0" y1="0" x2="6" y2="0" stroke="rgba(0,0,0,0.45)" stroke-width="1.2" />
                   </pattern>
                   <filter id="ropeBlur" x="-30%" y="-10%" width="160%" height="130%">
-                    <feGaussianBlur stdDeviation="4" />
+                    <feGaussianBlur stdDeviation="4.5" />
                   </filter>
                 </defs>
-                <!-- Cast shadows for both straps -->
-                <path id="id-rope-l-shadow" d="M 56 0 C 66 42, 84 82, 106 116" stroke="rgba(15,15,20,0.22)" stroke-width="26" stroke-linecap="round" filter="url(#ropeBlur)" transform="translate(8, 10)" />
-                <path id="id-rope-r-shadow" d="M 164 0 C 154 42, 136 82, 114 116" stroke="rgba(15,15,20,0.22)" stroke-width="26" stroke-linecap="round" filter="url(#ropeBlur)" transform="translate(8, 10)" />
-
-                <!-- Left Strap (Back layer of V-fold) -->
-                <path id="id-rope-l-border" d="M 56 0 C 66 42, 84 82, 106 116" stroke="#be185d" stroke-width="28" stroke-linecap="butt" />
-                <path id="id-rope-l-body" d="M 56 0 C 66 42, 84 82, 106 116" stroke="url(#lanyardBodyGrad)" stroke-width="24" stroke-linecap="butt" />
-                <path id="id-rope-l-weave" d="M 56 0 C 66 42, 84 82, 106 116" stroke="url(#nylonWeave)" stroke-width="24" stroke-linecap="butt" />
-
-                <!-- Right Strap (Front overlapping layer of V-fold) -->
-                <path id="id-rope-r-border" d="M 164 0 C 154 42, 136 82, 114 116" stroke="#db2777" stroke-width="28" stroke-linecap="butt" />
-                <path id="id-rope-r-body" d="M 164 0 C 154 42, 136 82, 114 116" stroke="url(#lanyardBodyGrad)" stroke-width="24" stroke-linecap="butt" />
-                <path id="id-rope-r-weave" d="M 164 0 C 154 42, 136 82, 114 116" stroke="url(#nylonWeave)" stroke-width="24" stroke-linecap="butt" />
-                <path id="id-rope-r-stitch" d="M 164 0 C 154 42, 136 82, 114 116" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="butt" />
+                <!-- Cast shadow under dense rope -->
+                <path id="id-rope-shadow" d="M 90 0 C 90 40, 90 80, 90 116" stroke="rgba(15,15,20,0.26)" stroke-width="36" stroke-linecap="round" filter="url(#ropeBlur)" transform="translate(8, 10)" />
+                <!-- Outer rose-pink woven trim -->
+                <path id="id-rope-border" d="M 90 0 C 90 40, 90 80, 90 116" stroke="#db2777" stroke-width="38" stroke-linecap="butt" />
+                <!-- Dense cylindrical dark nylon core -->
+                <path id="id-rope-body" d="M 90 0 C 90 40, 90 80, 90 116" stroke="url(#lanyardBodyGrad)" stroke-width="34" stroke-linecap="butt" />
+                <!-- Tight woven nylon texture overlay -->
+                <path id="id-rope-weave" d="M 90 0 C 90 40, 90 80, 90 116" stroke="url(#nylonWeave)" stroke-width="34" stroke-linecap="butt" />
+                <!-- Dual center stitch seams -->
+                <path id="id-rope-stitch-l" d="M 90 0 C 90 40, 90 80, 90 116" stroke="rgba(255,255,255,0.16)" stroke-width="14" stroke-dasharray="3 4" stroke-linecap="butt" />
+                <path id="id-rope-stitch-r" d="M 90 0 C 90 40, 90 80, 90 116" stroke="url(#lanyardBodyGrad)" stroke-width="10" stroke-linecap="butt" />
               </svg>
 
               <div class="id-rope-end" id="id-rope-end">
@@ -190,6 +187,10 @@
                   <!-- FRONT FACE (overflow: visible so 3D child layers pop in true Z-space) -->
                   <div class="id-face id-face-front">
                     <div class="id-face-bg id-face-bg-front" aria-hidden="true">
+                      <div class="id-left-spine">
+                        <span class="id-spine-dot"></span>
+                        <span class="id-spine-text">NAVII · 2026</span>
+                      </div>
                       <div class="id-pvc-grain"></div>
                       <div class="id-holo-watermark"></div>
                       <div class="id-pvc-sheen"></div>
@@ -201,8 +202,8 @@
 
                     <div class="id-front-topband">
                       <div class="id-front-header">
-                        <span class="id-org">NAVII · LABS</span>
-                        <span class="id-badge-live"><span class="id-live-dot"></span>EXEC PASS</span>
+                        <span class="id-org">ENGINEER // L4</span>
+                        <span class="id-badge-live"><span class="id-live-dot"></span>VERIFIED</span>
                       </div>
                     </div>
 
@@ -211,7 +212,7 @@
                         <div class="id-crest-inner">
                           <div class="id-crest-ring" aria-hidden="true"></div>
                           <span class="id-crest-monogram">NR</span>
-                          <span class="id-photo-stamp">EDITION · 26</span>
+                          <span class="id-photo-stamp">STUDIO · 26</span>
                         </div>
                       </div>
 
@@ -220,35 +221,35 @@
                           <span></span><span></span><span></span><span></span>
                         </div>
                         <svg class="id-nfc-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                          <path d="M8.5 15.5C10.2 13.8 10.2 10.2 8.5 8.5" stroke="#a1a1aa" stroke-width="1.6" stroke-linecap="round" />
-                          <path d="M11.8 18C14.6 15.2 14.6 8.8 11.8 6" stroke="#a1a1aa" stroke-width="1.6" stroke-linecap="round" />
-                          <path d="M15.2 20.5C19 16.6 19 7.4 15.2 3.5" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round" />
+                          <path d="M8.5 15.5C10.2 13.8 10.2 10.2 8.5 8.5" stroke="#52525b" stroke-width="1.6" stroke-linecap="round" />
+                          <path d="M11.8 18C14.6 15.2 14.6 8.8 11.8 6" stroke="#52525b" stroke-width="1.6" stroke-linecap="round" />
+                          <path d="M15.2 20.5C19 16.6 19 7.4 15.2 3.5" stroke="#db2777" stroke-width="1.6" stroke-linecap="round" />
                         </svg>
                         <div class="id-holo-seal" aria-hidden="true">NR</div>
                       </div>
                     </div>
 
                     <div class="id-identity">
-                      <h2 class="id-name">NAVEEN RAJ</h2>
+                      <h2 class="id-name">Naveen Raj</h2>
                       <p class="id-role">Full-Stack Developer</p>
                     </div>
 
                     <div class="id-meta-grid">
                       <div class="id-meta-item">
-                        <span class="id-meta-label">DEPT</span>
+                        <span class="id-meta-label">FOCUS</span>
                         <span class="id-meta-val">Systems &amp; UI</span>
                       </div>
                       <div class="id-meta-item">
-                        <span class="id-meta-label">BADGE NO.</span>
-                        <span class="id-meta-val">NR-0426-FS</span>
+                        <span class="id-meta-label">ID NO.</span>
+                        <span class="id-meta-val">NR-0426</span>
                       </div>
                     </div>
 
                     <div class="id-front-footer">
                       <div class="id-barcode" aria-hidden="true"></div>
                       <div class="id-serial-row">
-                        <span class="id-serial">ISSUED 2026</span>
-                        <span class="id-serial">VERIFIED</span>
+                        <span class="id-serial">GLOBAL ACCESS</span>
+                        <span class="id-serial">2026</span>
                       </div>
                     </div>
                   </div>

@@ -293,18 +293,13 @@
   const heroIdStage = document.getElementById('hero-id-stage');
   const idPendulum = document.getElementById('id-pendulum');
   const idRopeSvg = document.getElementById('id-rope-svg');
-  const idRopeLeftPaths = [
-    document.getElementById('id-rope-l-shadow'),
-    document.getElementById('id-rope-l-border'),
-    document.getElementById('id-rope-l-body'),
-    document.getElementById('id-rope-l-weave'),
-  ].filter(Boolean);
-  const idRopeRightPaths = [
-    document.getElementById('id-rope-r-shadow'),
-    document.getElementById('id-rope-r-border'),
-    document.getElementById('id-rope-r-body'),
-    document.getElementById('id-rope-r-weave'),
-    document.getElementById('id-rope-r-stitch'),
+  const idRopePaths = [
+    document.getElementById('id-rope-shadow'),
+    document.getElementById('id-rope-border'),
+    document.getElementById('id-rope-body'),
+    document.getElementById('id-rope-weave'),
+    document.getElementById('id-rope-stitch-l'),
+    document.getElementById('id-rope-stitch-r'),
   ].filter(Boolean);
   const idRopeEnd = document.getElementById('id-rope-end');
   const idCardHitarea = document.getElementById('id-card-hitarea');
@@ -496,29 +491,23 @@
         `rotateX(${(state.rx * 0.3).toFixed(2)}deg) ` +
         `rotateZ(${(state.rz * 0.45).toFixed(2)}deg)`;
 
-      // Update V-shaped dual-strap SVG Bezier curves in the exact local plane
-      const endX = Math.max(92, Math.min(128, 110 + state.r3z * 0.9 + state.tx * 0.25));
+      // Update single dense SVG cubic-bezier rope curve in the exact local plane
+      const cx1 = 90 + state.rz * 0.35;
+      const cx2 = 90 + state.r2z * 0.7;
+      const endX = Math.max(76, Math.min(104, 90 + state.r3z * 0.9 + state.tx * 0.25));
       const endY = 116;
+      const d = `M 90 0 C ${cx1.toFixed(2)} 40, ${cx2.toFixed(2)} 80, ${endX.toFixed(2)} ${endY}`;
 
-      const lCx1 = 66 + state.rz * 0.35;
-      const lCx2 = 84 + state.r2z * 0.7;
-      const dLeft = `M 56 0 C ${lCx1.toFixed(2)} 42, ${lCx2.toFixed(2)} 82, ${(endX - 4).toFixed(2)} ${endY}`;
-
-      const rCx1 = 154 + state.rz * 0.35;
-      const rCx2 = 136 + state.r2z * 0.7;
-      const dRight = `M 164 0 C ${rCx1.toFixed(2)} 42, ${rCx2.toFixed(2)} 82, ${(endX + 4).toFixed(2)} ${endY}`;
-
-      idRopeLeftPaths.forEach((p) => p.setAttribute('d', dLeft));
-      idRopeRightPaths.forEach((p) => p.setAttribute('d', dRight));
+      idRopePaths.forEach((p) => p.setAttribute('d', d));
 
       if (idRopeSvg) {
         idRopeSvg.style.transform = '';
       }
 
-      // Lock clasp & card directly to the V-strap convergence point (endX, endY)
+      // Lock clasp & card directly to the rope's bottom endpoint (endX, endY)
       if (idRopeEnd) {
         idRopeEnd.style.transform =
-          `translate3d(${(endX - 110).toFixed(2)}px, 0px, 0px) ` +
+          `translate3d(${(endX - 90).toFixed(2)}px, 0px, 0px) ` +
           `rotateZ(${((state.r3z - state.rz) * 0.45).toFixed(2)}deg)`;
       }
 
@@ -529,7 +518,7 @@
 
       // Dynamic wall cast shadow shifts opposite to X/Y tilt and expands with +Z lift
       if (idWallShadow) {
-        const shX = 12 - state.ry * 0.7 + (endX - 110) * 0.75;
+        const shX = 12 - state.ry * 0.7 + (endX - 90) * 0.75;
         const shY = 18 + state.rx * 0.7;
         const shScale = 1 + state.tz * 0.003;
         idWallShadow.style.transform = `translate3d(${shX.toFixed(2)}px, ${shY.toFixed(2)}px, -40px) scale(${shScale.toFixed(3)})`;

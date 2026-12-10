@@ -680,7 +680,7 @@ a {
 
 /* Seamless Continuous SVG Bezier Lanyard Rope */
 .id-rope-svg {
-  width: 220px;
+  width: 180px;
   height: 124px;
   overflow: visible;
   cursor: grab;
@@ -832,10 +832,42 @@ a {
 
 .id-face-bg-front {
   background:
-    radial-gradient(circle at 86% 12%, rgba(244, 114, 182, 0.22) 0%, transparent 42%),
-    radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.06) 0%, transparent 45%),
-    linear-gradient(155deg, #16161c 0%, #09090c 54%, #1a0f16 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+    radial-gradient(circle at 86% 14%, rgba(244, 114, 182, 0.2) 0%, transparent 44%),
+    radial-gradient(circle at 22% 85%, rgba(255, 255, 255, 0.9) 0%, transparent 50%),
+    linear-gradient(155deg, #ffffff 0%, #faf3f7 56%, #f2e4ec 100%);
+  border: 1px solid rgba(24, 24, 27, 0.14);
+}
+
+.id-left-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  background: linear-gradient(180deg, #18181b 0%, #09090b 65%, #27131e 100%);
+  border-right: 1px solid rgba(219, 39, 119, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.id-spine-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f472b6;
+  box-shadow: 0 0 8px rgba(244, 114, 182, 0.8);
+}
+
+.id-spine-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.22em;
+  color: #a1a1aa;
 }
 
 .id-face-bg-back {
@@ -845,8 +877,10 @@ a {
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-/* Front Luxury Obsidian Titanium Face */
+/* Front Frosted Pearl & Carbon Split Face */
 .id-face-front {
+  padding: 0 20px 18px 34px;
+  color: #09090b;
   transform: translateZ(6px);
 }
 
@@ -959,11 +993,11 @@ a {
 
 /* Front Header Band */
 .id-front-topband {
-  margin: 1px -21px 0;
-  padding: 28px 21px 12px;
-  border-radius: 17px 17px 0 0;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0%, rgba(244, 114, 182, 0.08) 100%);
-  border-bottom: 1px solid rgba(244, 114, 182, 0.32);
+  margin: 1px -19px 0 -13px;
+  padding: 28px 18px 10px 14px;
+  border-radius: 0 17px 0 0;
+  background: rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid rgba(24, 24, 27, 0.08);
   transform: translateZ(6px);
 }
 
@@ -972,17 +1006,17 @@ a {
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   letter-spacing: 0.14em;
-  color: #d4d4d8;
+  color: #3f3f46;
 }
 
 .id-badge-live {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #f9a8d4;
-  font-weight: 500;
+  color: #be185d;
+  font-weight: 600;
 }
 
 .id-live-dot {
@@ -1150,19 +1184,16 @@ a {
   font-family: var(--font-display);
   font-size: 1.38rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
-  background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  letter-spacing: 0.01em;
+  color: #09090b;
   line-height: 1.15;
 }
 
 .id-role {
   margin-top: 4px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #f472b6;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #db2777;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1172,8 +1203,8 @@ a {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   padding: 10px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(24, 24, 27, 0.1);
+  border-bottom: 1px solid rgba(24, 24, 27, 0.1);
 }
 
 .id-meta-item {
@@ -1192,7 +1223,7 @@ a {
 .id-meta-val {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #f4f4f5;
+  color: #18181b;
 }
 
 .id-front-footer {
@@ -1209,16 +1240,16 @@ a {
   border-radius: 3px;
   background: repeating-linear-gradient(
     90deg,
-    rgba(244, 244, 245, 0.82) 0px, rgba(244, 244, 245, 0.82) 2px,
+    #18181b 0px, #18181b 2px,
     transparent 2px, transparent 4px,
-    rgba(244, 244, 245, 0.82) 4px, rgba(244, 244, 245, 0.82) 5px,
+    #18181b 4px, #18181b 5px,
     transparent 5px, transparent 8px,
-    rgba(244, 244, 245, 0.82) 8px, rgba(244, 244, 245, 0.82) 11px,
+    #18181b 8px, #18181b 11px,
     transparent 11px, transparent 13px,
-    rgba(244, 244, 245, 0.82) 13px, rgba(244, 244, 245, 0.82) 14px,
+    #18181b 13px, #18181b 14px,
     transparent 14px, transparent 18px
   );
-  opacity: 0.82;
+  opacity: 0.85;
 }
 
 .id-serial-row {

@@ -453,50 +453,50 @@
     function animateIdCard() {
       t += 0.022;
 
-      // Gentle, weighted X/Y/Z pendulum sway when hanging
-      const idleZ = Math.sin(t) * 0.7;
-      const idleY = Math.cos(t * 0.7) * 1.1;
-      const idleX = Math.sin(t * 1.3) * 0.5;
-      const idleTx = Math.sin(t) * 0.8;
-      const idleTy = Math.abs(Math.cos(t)) * 0.5;
-      const idleTz = Math.sin(t * 0.8) * 1.5;
+      // Smooth X/Y/Z pendulum sway when hanging
+      const idleZ = Math.sin(t) * 2.2;
+      const idleY = Math.cos(t * 0.7) * 2.8;
+      const idleX = Math.sin(t * 1.3) * 1.8;
+      const idleTx = Math.sin(t) * 3.5;
+      const idleTy = Math.sin(t * 1.4) * 2.5;
+      const idleTz = Math.sin(t * 0.85) * 9;
 
-      const dragRz = isDragging ? dragOffsetX * 0.14 : 0;
-      const dragRx = isDragging ? -dragOffsetY * 0.12 : 0;
+      const dragRz = isDragging ? dragOffsetX * 0.22 : 0;
+      const dragRx = isDragging ? -dragOffsetY * 0.18 : 0;
 
-      const targetRx = (isCardFocused ? -targetMouseY * 9 : idleX - targetMouseY * 2.5) + dragRx;
-      const targetRy = isCardFocused ? targetMouseX * 11 : idleY + targetMouseX * 3.2;
-      const targetRz = (isCardFocused ? targetMouseX * 1.1 : idleZ + targetMouseX * 1.1) + dragRz;
-      const targetTx = (isCardFocused ? targetMouseX * 2 : idleTx + targetMouseX * 1.6) + dragOffsetX * 0.22;
-      const targetTy = (isCardFocused ? targetMouseY * 1.5 : idleTy + targetMouseY * 1.1) + dragOffsetY * 0.15;
-      const targetTz = isCardFocused || isDragging ? 16 : idleTz;
+      const targetRx = (isCardFocused ? -targetMouseY * 10 : idleX - targetMouseY * 5) + dragRx;
+      const targetRy = isCardFocused ? targetMouseX * 12 : idleY + targetMouseX * 5.5;
+      const targetRz = (isCardFocused ? targetMouseX * 2.4 : idleZ + targetMouseX * 2.6) + dragRz;
+      const targetTx = (isCardFocused ? targetMouseX * 6 : idleTx + targetMouseX * 5.5) + dragOffsetX * 0.35;
+      const targetTy = (isCardFocused ? targetMouseY * 4 : idleTy + targetMouseY * 3.5) + dragOffsetY * 0.25;
+      const targetTz = isCardFocused || isDragging ? 32 : idleTz;
       const targetFlip = isCardFocused ? 180 : 0;
 
-      [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.085, 0.78);
-      [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.085, 0.78);
-      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.075, 0.80);
-      [state.r2x, state.vr2x] = stepSpring(state.r2x, state.vr2x, state.rx, 0.07, 0.78);
-      [state.r2z, state.vr2z] = stepSpring(state.r2z, state.vr2z, state.rz, 0.07, 0.80);
-      [state.r3x, state.vr3x] = stepSpring(state.r3x, state.r3x, state.r2x, 0.06, 0.78);
-      [state.r3z, state.vr3z] = stepSpring(state.r3z, state.vr3z, state.r2z, 0.06, 0.80);
+      [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.085, 0.8);
+      [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.085, 0.8);
+      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.075, 0.82);
+      [state.r2x, state.vr2x] = stepSpring(state.r2x, state.vr2x, state.rx, 0.07, 0.8);
+      [state.r2z, state.vr2z] = stepSpring(state.r2z, state.vr2z, state.rz, 0.07, 0.82);
+      [state.r3x, state.vr3x] = stepSpring(state.r3x, state.vr3x, state.r2x, 0.06, 0.8);
+      [state.r3z, state.vr3z] = stepSpring(state.r3z, state.vr3z, state.r2z, 0.06, 0.82);
 
-      [state.tx, state.vtx] = stepSpring(state.tx, state.vtx, targetTx, 0.08, 0.78);
-      [state.ty, state.vty] = stepSpring(state.ty, state.vty, targetTy, 0.08, 0.78);
-      [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.085, 0.78);
+      [state.tx, state.vtx] = stepSpring(state.tx, state.vtx, targetTx, 0.08, 0.8);
+      [state.ty, state.vty] = stepSpring(state.ty, state.vty, targetTy, 0.08, 0.8);
+      [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.085, 0.8);
       [state.flip, state.vflip] = stepSpring(state.flip, state.vflip, targetFlip, 0.1, 0.76);
 
-      // Keep entire hanging rig in one shared 3D plane anchored at top center
+      // Entire rope + clasp + card rig moves in X, Y, Z in one shared 3D plane
       idPendulum.style.transform =
         `translate3d(0px, 0px, ${state.tz.toFixed(2)}px) ` +
-        `rotateX(${(state.rx * 0.3).toFixed(2)}deg) ` +
-        `rotateZ(${(state.rz * 0.45).toFixed(2)}deg)`;
+        `rotateX(${(state.rx * 0.55).toFixed(2)}deg) ` +
+        `rotateZ(${(state.rz * 0.6).toFixed(2)}deg)`;
 
-      // Update single dense SVG cubic-bezier rope curve in the exact local plane
-      const cx1 = 90 + state.rz * 0.35;
-      const cx2 = 90 + state.r2z * 0.7;
-      const endX = Math.max(76, Math.min(104, 90 + state.r3z * 0.9 + state.tx * 0.25));
-      const endY = 116;
-      const d = `M 90 0 C ${cx1.toFixed(2)} 40, ${cx2.toFixed(2)} 80, ${endX.toFixed(2)} ${endY}`;
+      // Update single dense SVG cubic-bezier rope curve across X and Y
+      const cx1 = 90 + state.rz * 1.4;
+      const cx2 = 90 + state.r2z * 2.4;
+      const endX = Math.max(54, Math.min(126, 90 + state.r3z * 3.2 + state.tx * 0.85));
+      const endY = Math.max(106, Math.min(126, 116 + state.ty * 0.85));
+      const d = `M 90 0 C ${cx1.toFixed(2)} 40, ${cx2.toFixed(2)} 80, ${endX.toFixed(2)} ${endY.toFixed(2)}`;
 
       idRopePaths.forEach((p) => p.setAttribute('d', d));
 
@@ -504,12 +504,12 @@
         idRopeSvg.style.transform = '';
       }
 
-      // Lock clasp + card together at the rope's bottom endpoint (endX, endY) and hinge X/Z as one unit
+      // Lock clasp + card directly to the rope's bottom endpoint (endX, endY) and hinge X/Z as one unit
       if (idRopeEnd) {
         idRopeEnd.style.transform =
-          `translate3d(${(endX - 90).toFixed(2)}px, 0px, 0px) ` +
-          `rotateX(${(state.rx * 0.65).toFixed(2)}deg) ` +
-          `rotateZ(${((state.r3z - state.rz) * 0.45).toFixed(2)}deg)`;
+          `translate3d(${(endX - 90).toFixed(2)}px, ${(endY - 116).toFixed(2)}px, 0px) ` +
+          `rotateX(${(state.rx * 0.5).toFixed(2)}deg) ` +
+          `rotateZ(${((state.r3z - state.rz) * 0.55).toFixed(2)}deg)`;
       }
 
       // Clasp stays permanently centered over the card eyelet

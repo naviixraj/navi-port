@@ -97,57 +97,91 @@
           </div>
 
           <!-- Realistic Hanging 3D Lanyard ID Card -->
-          <div class="hero-id-stage">
+          <div class="hero-id-stage" id="hero-id-stage">
             <div class="id-pendulum" id="id-pendulum">
-              <!-- Woven Lanyard Strap + Metal Hardware -->
+              <!-- Woven Lanyard Strap + Rivet + Swivel Clasp + Vinyl Loop -->
               <div class="id-lanyard" aria-hidden="true">
-                <div class="id-strap"></div>
+                <div class="id-strap">
+                  <span class="id-strap-stitch"></span>
+                  <span class="id-strap-rivet"></span>
+                </div>
                 <div class="id-clasp">
                   <span class="id-ring"></span>
-                  <span class="id-hook"></span>
+                  <span class="id-swivel"></span>
                   <span class="id-clamp"></span>
+                  <span class="id-vinyl-loop"></span>
                 </div>
               </div>
 
-              <!-- Interactive 3D Card (Flips 180deg on Cursor Focus) -->
+              <!-- Interactive 3D Card (X/Y/Z Physics + 180deg Flip on Cursor Focus) -->
               <div class="id-card-hitarea" id="id-card-hitarea" tabindex="0" aria-label="Naveen Raj Developer ID Card. Hover or focus to flip to back.">
                 <div class="id-card-3d" id="id-card-3d">
                   <!-- FRONT FACE -->
                   <div class="id-face id-face-front">
                     <div class="id-slot-hole" aria-hidden="true"></div>
+                    <div class="id-pvc-sheen" aria-hidden="true"></div>
                     <div class="id-glare" aria-hidden="true"></div>
 
-                    <div class="id-front-header">
-                      <span class="id-org">NR // STUDIO</span>
-                      <span class="id-badge-live"><span class="id-live-dot"></span>ACTIVE</span>
+                    <div class="id-front-topband">
+                      <div class="id-front-header">
+                        <span class="id-org">NAVII // ENGINEERING</span>
+                        <span class="id-badge-live"><span class="id-live-dot"></span>ACCESS GRANTED</span>
+                      </div>
                     </div>
 
-                    <div class="id-avatar-box">
-                      <div class="id-avatar-ring">
-                        <span class="id-avatar-monogram">NR</span>
+                    <div class="id-photo-row">
+                      <div class="id-photo-frame">
+                        <svg class="id-portrait-svg" viewBox="0 0 120 132" fill="none" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="bgGrad" x1="0" y1="0" x2="120" y2="132" gradientUnits="userSpaceOnUse">
+                              <stop offset="0%" stop-color="#18181b" />
+                              <stop offset="100%" stop-color="#3f1d2e" />
+                            </linearGradient>
+                            <linearGradient id="suitGrad" x1="60" y1="78" x2="60" y2="132" gradientUnits="userSpaceOnUse">
+                              <stop offset="0%" stop-color="#27272a" />
+                              <stop offset="100%" stop-color="#09090b" />
+                            </linearGradient>
+                          </defs>
+                          <rect width="120" height="132" rx="12" fill="url(#bgGrad)" />
+                          <circle cx="96" cy="24" r="28" fill="#db2777" fill-opacity="0.22" />
+                          <path d="M18 132C18 102 36 86 60 86C84 86 102 102 102 132H18Z" fill="url(#suitGrad)" />
+                          <path d="M48 86L60 102L72 86" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                          <circle cx="60" cy="54" r="21" fill="#e4e4e7" />
+                          <path d="M39 50C39 36 48 28 60 28C72 28 81 36 81 50C76 43 68 40 60 40C52 40 44 43 39 50Z" fill="#18181b" />
+                        </svg>
+                        <span class="id-photo-stamp">2026</span>
                       </div>
-                      <div class="id-holo-chip" aria-hidden="true"></div>
+
+                      <div class="id-side-hardware">
+                        <div class="id-emv-chip" aria-hidden="true">
+                          <span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="id-holo-seal" aria-hidden="true">NR</div>
+                      </div>
                     </div>
 
                     <div class="id-identity">
-                      <h2 class="id-name">Naveen Raj</h2>
+                      <h2 class="id-name">NAVEEN RAJ</h2>
                       <p class="id-role">Full-Stack Developer</p>
                     </div>
 
                     <div class="id-meta-grid">
                       <div class="id-meta-item">
-                        <span class="id-meta-label">FOCUS</span>
+                        <span class="id-meta-label">DEPT</span>
                         <span class="id-meta-val">Systems &amp; UI</span>
                       </div>
                       <div class="id-meta-item">
-                        <span class="id-meta-label">ID NO.</span>
-                        <span class="id-meta-val">NR-2026-FS</span>
+                        <span class="id-meta-label">BADGE NO.</span>
+                        <span class="id-meta-val">NR-0426-FS</span>
                       </div>
                     </div>
 
                     <div class="id-front-footer">
                       <div class="id-barcode" aria-hidden="true"></div>
-                      <span class="id-serial">VERIFIED ENGINEER</span>
+                      <div class="id-serial-row">
+                        <span class="id-serial">ISSUED 2026</span>
+                        <span class="id-serial">VERIFIED</span>
+                      </div>
                     </div>
                   </div>
 
@@ -159,36 +193,60 @@
 
                     <div class="id-back-body">
                       <div class="id-back-top">
-                        <span class="id-back-tag">CREDENTIALS // 02</span>
-                        <span class="id-back-year">2026</span>
+                        <span class="id-back-tag">SECURITY // BACK</span>
+                        <span class="id-back-year">REV 2026.4</span>
                       </div>
 
                       <p class="id-back-bio">
-                        Engineering resilient backend architectures, distributed queues,
-                        and high-craft web experiences end-to-end.
+                        Authorized full-stack software engineer. Building resilient
+                        distributed backends, APIs, and precision interfaces.
                       </p>
 
                       <div class="id-back-specs">
                         <div class="id-spec-row">
-                          <span>CORE</span>
-                          <span>TypeScript · Node · React</span>
+                          <span>STACK</span>
+                          <span>TS · Node · Redis · React</span>
                         </div>
                         <div class="id-spec-row">
                           <span>GITHUB</span>
                           <span>@naviixraj</span>
                         </div>
                         <div class="id-spec-row">
-                          <span>STATUS</span>
-                          <span class="id-spec-accent">Open to Roles</span>
+                          <span>CLEARANCE</span>
+                          <span class="id-spec-accent">Full-Stack L4</span>
                         </div>
                       </div>
 
                       <div class="id-back-bottom">
-                        <div class="id-sig-strip">
-                          <span class="id-sig-text">Naveen Raj</span>
+                        <div class="id-sig-block">
+                          <span class="id-sig-label">AUTHORIZED SIGNATURE</span>
+                          <div class="id-sig-strip">
+                            <svg class="id-sig-svg" viewBox="0 0 140 34" fill="none" aria-hidden="true">
+                              <path d="M8 25C16 10 22 9 22 23C22 26 28 11 36 16C42 20 40 24 47 20C54 16 58 14 63 21C67 26 76 12 85 18C91 22 99 16 112 19C120 21 128 17 134 15" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                          </div>
                         </div>
-                        <div class="id-qr-box" aria-hidden="true"></div>
+                        <div class="id-qr-wrap" aria-hidden="true">
+                          <svg class="id-qr-svg" viewBox="0 0 36 36" fill="none">
+                            <rect width="36" height="36" rx="4" fill="#fafafa" />
+                            <rect x="4" y="4" width="10" height="10" stroke="#09090b" stroke-width="2" />
+                            <rect x="7" y="7" width="4" height="4" fill="#09090b" />
+                            <rect x="22" y="4" width="10" height="10" stroke="#09090b" stroke-width="2" />
+                            <rect x="25" y="7" width="4" height="4" fill="#09090b" />
+                            <rect x="4" y="22" width="10" height="10" stroke="#09090b" stroke-width="2" />
+                            <rect x="7" y="25" width="4" height="4" fill="#09090b" />
+                            <rect x="17" y="6" width="2" height="6" fill="#09090b" />
+                            <rect x="17" y="16" width="6" height="2" fill="#09090b" />
+                            <rect x="22" y="20" width="4" height="4" fill="#db2777" />
+                            <rect x="28" y="22" width="4" height="10" fill="#09090b" />
+                            <rect x="18" y="26" width="6" height="6" fill="#09090b" />
+                          </svg>
+                        </div>
                       </div>
+
+                      <p class="id-back-notice">
+                        If found, please return to naveen.raj@example.com
+                      </p>
                     </div>
                   </div>
                 </div>

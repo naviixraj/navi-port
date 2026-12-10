@@ -289,28 +289,112 @@
     });
   }
 
-  // Hanging 3D ID Card: subtle tilt & specular glare on cursor focus
+  // Hanging 3D ID Card: Real X, Y, Z spring-damper physics + cursor-focus flip
+  const idPendulum = document.getElementById('id-pendulum');
   const idCardHitarea = document.getElementById('id-card-hitarea');
   const idCard3d = document.getElementById('id-card-3d');
+  const heroSection = document.getElementById('hero');
 
-  if (idCardHitarea && idCard3d) {
+  if (idPendulum && idCardHitarea && idCard3d) {
+    let isCardFocused = false;
+    let targetMouseX = 0; // -1..1
+    let targetMouseY = 0; // -1..1
+
+    // Spring state for X, Y, Z axes
+    const state = {
+      rx: 0, vrx: 0,
+      ry: 0, vry: 0,
+      rz: 0, vrz: 0,
+      tx: 0, vtx: 0,
+      ty: 0, vty: 0,
+      tz: 0, vtz: 0,
+      flip: 0, vflip: 0,
+    };
+
+    let t = 0;
+
+    if (heroSection) {
+      heroSection.addEventListener('mousemove', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      });
+
+      heroSection.addEventListener('mouseleave', () => {
+        targetMouseX = 0;
+        targetMouseY = 0;
+      });
+    }
+
+    idCardHitarea.addEventListener('mouseenter', () => {
+      isCardFocused = true;
+    });
+
     idCardHitarea.addEventListener('mousemove', (e) => {
       const rect = idCardHitarea.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width;
       const ny = (e.clientY - rect.top) / rect.height;
-      const tiltX = (0.5 - ny) * 12;
-      const tiltY = 180 + (nx - 0.5) * 14;
+      targetMouseX = (nx - 0.5) * 2;
+      targetMouseY = (ny - 0.5) * 2;
 
-      idCard3d.style.transform = `rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
       idCard3d.style.setProperty('--glare-x', `${(100 - nx * 100).toFixed(1)}%`);
       idCard3d.style.setProperty('--glare-y', `${(ny * 100).toFixed(1)}%`);
     });
 
     idCardHitarea.addEventListener('mouseleave', () => {
-      idCard3d.style.transform = '';
+      isCardFocused = false;
       idCard3d.style.removeProperty('--glare-x');
       idCard3d.style.removeProperty('--glare-y');
     });
+
+    function stepSpring(pos, vel, target, stiffness, damping) {
+      const force = (target - pos) * stiffness;
+      const nextVel = (vel + force) * damping;
+      const nextPos = pos + nextVel;
+      return [nextPos, nextVel];
+    }
+
+    function animateIdCard() {
+      t += 0.022;
+
+      // Natural coupled X/Y/Z pendulum sway when hanging
+      const idleZ = Math.sin(t) * 2.2;
+      const idleY = Math.cos(t * 0.7) * 3.5;
+      const idleX = Math.sin(t * 1.3) * 1.4;
+      const idleTx = Math.sin(t) * 4;
+      const idleTy = Math.abs(Math.cos(t)) * 2.5;
+      const idleTz = Math.sin(t * 0.8) * 5;
+
+      const targetRx = isCardFocused ? -targetMouseY * 11 : idleX - targetMouseY * 4;
+      const targetRy = isCardFocused ? targetMouseX * 13 : idleY + targetMouseX * 6;
+      const targetRz = isCardFocused ? targetMouseX * 2.5 : idleZ + targetMouseX * 2.2;
+      const targetTx = isCardFocused ? targetMouseX * 6 : idleTx + targetMouseX * 5;
+      const targetTy = isCardFocused ? targetMouseY * 4 : idleTy + targetMouseY * 3;
+      const targetTz = isCardFocused ? 28 : idleTz;
+      const targetFlip = isCardFocused ? 180 : 0;
+
+      [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.09, 0.78);
+      [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.09, 0.78);
+      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.07, 0.8);
+      [state.tx, state.vtx] = stepSpring(state.tx, state.vtx, targetTx, 0.08, 0.8);
+      [state.ty, state.vty] = stepSpring(state.ty, state.vty, targetTy, 0.08, 0.8);
+      [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.09, 0.78);
+      [state.flip, state.vflip] = stepSpring(state.flip, state.vflip, targetFlip, 0.1, 0.76);
+
+      // Lanyard rig carries X/Y/Z swing & position
+      idPendulum.style.transform =
+        `translate3d(${state.tx.toFixed(2)}px, ${state.ty.toFixed(2)}px, ${state.tz.toFixed(2)}px) ` +
+        `rotateZ(${state.rz.toFixed(2)}deg) rotateX(${(state.rx * 0.35).toFixed(2)}deg)`;
+
+      // Card carries 3D X/Y flip & tilt
+      idCard3d.style.transform =
+        `rotateY(${(state.flip + state.ry).toFixed(2)}deg) ` +
+        `rotateX(${state.rx.toFixed(2)}deg)`;
+
+      window.requestAnimationFrame(animateIdCard);
+    }
+
+    window.requestAnimationFrame(animateIdCard);
   }
 
   // Start on load

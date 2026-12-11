@@ -527,18 +527,20 @@ a {
   align-items: flex-end;
   justify-content: center;
   padding: 0;
+  background: linear-gradient(165deg, #241b18 0%, #171211 54%, #0c0909 100%);
   overflow: hidden;
 }
 
 .ai-hero-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    ellipse at 50% 42%,
-    rgba(236, 72, 153, 0.14) 0%,
-    rgba(249, 180, 206, 0.08) 42%,
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(194, 134, 102, 0.22) 0%,
+      rgba(219, 39, 119, 0.12) 34%,
+      transparent 68%
+    );
   pointer-events: none;
 }
 
@@ -574,13 +576,13 @@ a {
   gap: 8px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
+  color: #e7e5e4;
 }
 
 .ai-live-dot {

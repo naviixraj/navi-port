@@ -601,6 +601,16 @@
     });
   }
 
+  // Transparent navbar over Page 1 Hero, dark glass when scrolled to light sections
+  const navbarEl = document.querySelector('.navbar');
+  if (navbarEl) {
+    const syncNavbar = () => {
+      navbarEl.classList.toggle('is-scrolled', window.scrollY > window.innerHeight * 0.72);
+    };
+    window.addEventListener('scroll', syncNavbar, { passive: true });
+    syncNavbar();
+  }
+
   // Start on load
   runCinematicIntro();
 })();

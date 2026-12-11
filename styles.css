@@ -707,32 +707,6 @@ a {
   50%      { height: 20px; opacity: 1; }
 }
 
-.ai-caption-card {
-  position: absolute;
-  bottom: 44px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(760px, calc(100% - 32px));
-  padding: 12px 18px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(24, 24, 27, 0.08);
-  box-shadow: 0 12px 30px -10px rgba(9, 9, 11, 0.12);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  z-index: 5;
-}
-
-.ai-caption-text {
-  flex: 1;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--text);
-  line-height: 1.45;
-}
-
 .ai-controls {
   display: flex;
   align-items: center;
@@ -755,25 +729,6 @@ a {
 .ai-ctrl-btn:hover {
   border-color: rgba(219, 39, 119, 0.45);
   color: #db2777;
-}
-
-.ai-scroll-cue {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  z-index: 5;
-  white-space: nowrap;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.ai-scroll-cue:hover {
-  color: #db2777;
-  transform: translateY(2px);
 }
 
 /* PAGE 2: Identity & Hanging 3D ID Card */

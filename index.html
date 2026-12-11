@@ -81,20 +81,10 @@
           <!-- Full-Scene Presenter Video (Plays on hover, resets to start on end/scroll) -->
           <div class="ai-stage is-paused" id="ai-stage">
             <div class="ai-character-wrap" id="ai-character-wrap">
-              <svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
-                <defs>
-                  <filter id="hd-sharpen" color-interpolation-filters="sRGB">
-                    <feConvolveMatrix
-                      order="3"
-                      kernelMatrix="0 -0.15 0 -0.15 1.60 -0.15 0 -0.15 0"
-                    />
-                  </filter>
-                </defs>
-              </svg>
               <video
                 id="ai-presenter-video"
                 class="ai-presenter-video"
-                src="navi%20profile.mp4"
+                src="navi-profile-hd.mp4"
                 playsinline
                 preload="auto"
               ></video>

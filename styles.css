@@ -875,7 +875,6 @@ a {
   background: #09090b;
   image-rendering: high-quality;
   backface-visibility: hidden;
-  filter: url(#hd-sharpen) contrast(1.06) saturate(1.05);
   pointer-events: auto;
   cursor: pointer;
 }

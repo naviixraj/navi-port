@@ -909,9 +909,7 @@ a {
   height: 100%;
   padding-bottom: 0;
   transform:
-    translate3d(calc(var(--char-offset-x) + var(--char-x, 0px)), var(--char-y, 0px), 0)
-    rotateX(var(--char-rx, 0deg))
-    rotateY(var(--char-ry, 0deg));
+    translate3d(calc(var(--char-offset-x) + var(--char-x, 0px)), var(--char-y, 0px), 0);
   backface-visibility: hidden;
   will-change: transform;
 }
@@ -925,18 +923,20 @@ a {
 .ai-presenter-video {
   position: relative;
   z-index: 2;
-  height: 106vh;
+  height: 104vh;
   min-height: 640px;
-  max-height: 1080px;
-  margin-bottom: -3vh;
+  max-height: 1020px;
+  margin-bottom: -2vh;
   width: auto;
   max-width: 100%;
   object-fit: contain;
   background: transparent;
+  image-rendering: high-quality;
   backface-visibility: hidden;
   filter:
-    contrast(1.04)
-    saturate(1.03)
+    url(#hd-sharpen)
+    contrast(1.05)
+    saturate(1.04)
     drop-shadow(-14px 16px 26px rgba(9, 9, 11, 0.48))
     drop-shadow(4px -2px 14px rgba(255, 200, 140, 0.16));
   pointer-events: auto;

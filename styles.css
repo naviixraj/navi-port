@@ -461,7 +461,7 @@ a {
   z-index: 50;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   width: 100%;
   padding: 20px clamp(24px, 5vw, 56px);
   background: transparent;
@@ -473,22 +473,6 @@ a {
   background: rgba(11, 8, 7, 0.88);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.brand {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: 0.04em;
-  color: #fafafa;
-}
-
-.brand-mark {
-  color: #f472b6;
-}
-
-.brand-dot {
-  color: #ec4899;
 }
 
 .nav-links {
@@ -553,73 +537,63 @@ a {
   pointer-events: none;
 }
 
-/* Left Side Editorial Intro next to Character */
+/* Left Side Big Modern Title + Horizontal Bullet Points */
 .ai-left-bio {
   position: absolute;
   left: clamp(24px, 5vw, 64px);
   top: 52%;
   transform: translateY(-50%);
-  max-width: 330px;
+  max-width: 440px;
   z-index: 4;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
 }
 
-.ai-bio-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  color: #f9a8d4;
-}
-
-.ai-bio-headline {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+.ai-bio-title {
+  font-family: 'Space Grotesk', var(--font-display);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.35rem, 4.1vw, 3.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   color: #fafafa;
 }
 
-.ai-bio-sub {
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: rgba(245, 236, 238, 0.78);
+.ai-bio-title span {
+  color: #f472b6;
 }
 
-/* Editorial Studio Side Annotations */
-.ai-studio-meta {
-  position: absolute;
-  bottom: 42px;
-  z-index: 2;
+.ai-bio-bullets {
+  list-style: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  color: rgba(24, 18, 18, 0.65);
-  pointer-events: none;
+  gap: 10px 20px;
 }
 
-.ai-studio-right {
-  right: clamp(24px, 5vw, 56px);
+.ai-bio-bullets li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Outfit', var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(245, 236, 238, 0.88);
+  white-space: nowrap;
 }
 
-.ai-meta-dot {
-  width: 5px;
-  height: 5px;
+.ai-bio-bullets li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #db2777;
+  background: #f472b6;
+  flex-shrink: 0;
 }
 
 @media (max-width: 960px) {
-  .ai-left-bio,
-  .ai-studio-meta {
+  .ai-left-bio {
     display: none;
   }
 }

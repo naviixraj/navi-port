@@ -280,10 +280,12 @@
   }
 
   // Event listeners
-  replayBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    runCinematicIntro();
-  });
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      runCinematicIntro();
+    });
+  }
 
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', async () => {

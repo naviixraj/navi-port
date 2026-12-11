@@ -31,33 +31,37 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     100
   );
 
-  // Studio lighting: warm tungsten key + subtle cool shadow fill + soft bounce
-  const hemiLight = new THREE.HemisphereLight(0xfff1e0, 0x18181b, 0.85);
+  // Studio lighting: warm tungsten key + recessed cove lights + subtle cool fill
+  const hemiLight = new THREE.HemisphereLight(0xfff1e0, 0x18181b, 0.95);
   scene.add(hemiLight);
 
-  const keyLight = new THREE.DirectionalLight(0xffe4c4, 1.5);
-  keyLight.position.set(4.5, 6.5, 4.0);
+  const keyLight = new THREE.DirectionalLight(0xffe6c8, 1.35);
+  keyLight.position.set(2.5, 3.3, 4.2);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1024, 1024);
   keyLight.shadow.camera.near = 0.5;
-  keyLight.shadow.camera.far = 25;
+  keyLight.shadow.camera.far = 22;
   keyLight.shadow.bias = -0.0005;
   scene.add(keyLight);
 
-  const warmCoveLight = new THREE.PointLight(0xffbe7b, 3.2, 16, 1.5);
-  warmCoveLight.position.set(-2.2, 2.8, -1.6);
-  scene.add(warmCoveLight);
+  const deskCoveLight = new THREE.PointLight(0xffbe7b, 4.5, 14, 1.4);
+  deskCoveLight.position.set(-1.55, 2.55, -3.4);
+  scene.add(deskCoveLight);
 
-  const rightSlatLight = new THREE.PointLight(0xffcb92, 2.8, 16, 1.5);
-  rightSlatLight.position.set(3.2, 2.6, -1.2);
+  const rightSlatLight = new THREE.PointLight(0xffcb92, 4.2, 15, 1.4);
+  rightSlatLight.position.set(4.6, 2.6, -1.2);
   scene.add(rightSlatLight);
 
-  const coolFillLight = new THREE.PointLight(0x94a3b8, 0.55, 18, 1.4);
-  coolFillLight.position.set(-3.5, 1.8, 3.2);
+  const centerFillLight = new THREE.PointLight(0xfff2e2, 2.2, 16, 1.4);
+  centerFillLight.position.set(0.2, 3.0, 1.4);
+  scene.add(centerFillLight);
+
+  const coolFillLight = new THREE.PointLight(0x94a3b8, 0.75, 18, 1.4);
+  coolFillLight.position.set(-3.8, 1.8, 2.8);
   scene.add(coolFillLight);
 
-  const baseCamPos = new THREE.Vector3(0, 1.65, 4.2);
-  const baseLookAt = new THREE.Vector3(0, 1.35, -1.8);
+  const baseCamPos = new THREE.Vector3(0.35, 1.55, 4.1);
+  const baseLookAt = new THREE.Vector3(-0.35, 1.35, -3.0);
   camera.position.copy(baseCamPos);
   camera.lookAt(baseLookAt);
 
@@ -72,6 +76,10 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
     'modern_wood_office_room.glb',
     (gltf) => {
       const model = gltf.scene;
+
+      // Convert Z-up Blender export to Y-up Three.js space
+      model.rotation.x = -Math.PI / 2;
+      model.updateMatrixWorld(true);
 
       // Normalize scale & center room cleanly around the camera frustum
       const rawBox = new THREE.Box3().setFromObject(model);
@@ -102,13 +110,13 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
       scene.add(model);
 
-      // Re-compute normalized bounds to frame the room naturally
+      // Frame camera from the open front looking into the studio desk & walnut slats
       const fitBox = new THREE.Box3().setFromObject(model);
       const fitSize = new THREE.Vector3();
       fitBox.getSize(fitSize);
 
-      baseCamPos.set(0, fitSize.y * 0.42, fitSize.z * 0.44);
-      baseLookAt.set(0, fitSize.y * 0.34, -fitSize.z * 0.25);
+      baseCamPos.set(0.35, fitSize.y * 0.44, fitSize.z * 0.45);
+      baseLookAt.set(-0.35, fitSize.y * 0.36, -fitSize.z * 0.32);
       camera.position.copy(baseCamPos);
       camera.lookAt(baseLookAt);
 

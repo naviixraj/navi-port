@@ -527,7 +527,8 @@ a {
   transition: opacity 0.6s ease;
 }
 
-.ai-hero.has-3d-room .ai-hero-workspace {
+.ai-hero.has-3d-room .ai-hero-workspace,
+.ai-hero.has-3d-room .ai-room-lights {
   opacity: 0;
 }
 

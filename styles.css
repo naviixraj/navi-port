@@ -464,12 +464,12 @@ a {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(250, 250, 250, 0.76);
+  color: rgba(250, 250, 250, 0.78);
 }
 
 .nav-links a {
   position: relative;
-  padding-bottom: 4px;
+  padding: 4px 0;
   transition: color 0.25s ease;
 }
 
@@ -477,13 +477,13 @@ a {
   content: '';
   position: absolute;
   left: 0;
-  right: 0;
   bottom: 0;
-  height: 1.5px;
+  width: 100%;
+  height: 1px;
   background: #fafafa;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-links a:hover {
@@ -507,10 +507,9 @@ a {
   background: linear-gradient(
     180deg,
     #09090b 0%,
-    #141417 28%,
-    #27272a 48%,
-    #52525b 66%,
-    #d4d4d8 86%,
+    #18181b 32%,
+    #3f3f46 62%,
+    #a1a1aa 84%,
     #fafafa 100%
   );
   overflow: hidden;
@@ -557,16 +556,16 @@ a {
 }
 
 .ai-bio-title {
-  font-family: 'Space Grotesk', var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.8rem, 4.7vw, 4.2rem);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
-  color: #09090b;
+  font-family: 'Syne', 'Space Grotesk', var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: #0b0807;
 }
 
 .ai-bio-title span {
-  color: #09090b;
+  color: #0b0807;
 }
 
 .ai-bio-bullets {
@@ -576,7 +575,7 @@ a {
   align-items: center;
   gap: 14px;
   padding-top: 12px;
-  border-top: 1px solid rgba(9, 9, 11, 0.2);
+  border-top: 1.5px solid rgba(11, 8, 7, 0.28);
 }
 
 .ai-bio-bullets li {
@@ -584,18 +583,18 @@ a {
   align-items: center;
   gap: 14px;
   font-family: 'Plus Jakarta Sans', var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #09090b;
+  color: #0b0807;
   white-space: nowrap;
 }
 
 .ai-bio-bullets li:not(:last-child)::after {
   content: '/';
   font-weight: 400;
-  color: rgba(9, 9, 11, 0.36);
+  color: rgba(11, 8, 7, 0.42);
 }
 
 @media (max-width: 960px) {
@@ -608,13 +607,13 @@ a {
   position: absolute;
   left: 0;
   right: 0;
-  top: 11%;
+  top: 10%;
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.3) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.3) 100%);
 }
 
 .ai-marquee-track {

@@ -79,15 +79,11 @@
               <span class="ai-live-dot"></span>
               NAVEEN RAJ · AI PRESENTER
             </span>
-            <div class="ai-controls">
-              <button id="ai-toggle-play" class="ai-ctrl-btn" type="button">Pause</button>
-              <button id="ai-toggle-mute" class="ai-ctrl-btn" type="button">Enable Sound</button>
-            </div>
           </div>
 
-          <!-- Center Transparent Character Video (No Green Screen) -->
-          <div class="ai-stage" id="ai-stage">
-            <div class="ai-character-wrap">
+          <!-- Center Transparent Character Video (Plays on hover, resets to start on leave) -->
+          <div class="ai-stage is-paused" id="ai-stage">
+            <div class="ai-character-wrap" id="ai-character-wrap">
               <div class="ai-voice-rings" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
@@ -95,9 +91,7 @@
                 id="ai-presenter-video"
                 class="ai-presenter-video"
                 src="navi-profile-alpha.webm"
-                autoplay
                 loop
-                muted
                 playsinline
                 preload="auto"
               ></video>

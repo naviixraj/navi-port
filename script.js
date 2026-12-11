@@ -165,6 +165,12 @@
     appEl.classList.add('is-visible');
     document.body.classList.remove('is-loading');
 
+    const vid = document.getElementById('ai-presenter-video');
+    if (vid) {
+      vid.currentTime = 0;
+      vid.play().catch(() => {});
+    }
+
     schedule(() => {
       loaderEl.classList.add('is-hidden');
       stopBgAnimation();
@@ -545,67 +551,38 @@
     window.requestAnimationFrame(animateIdCard);
   }
 
-  // PAGE 1: AI Presenter Hero Skeleton Controller
+  // PAGE 1: Transparent AI Presenter Video Controller
   const aiStage = document.getElementById('ai-stage');
-  const aiCaptionText = document.getElementById('ai-caption-text');
-  const aiTopicBtns = Array.from(document.querySelectorAll('.ai-topic-btn'));
+  const aiVideo = document.getElementById('ai-presenter-video');
   const aiTogglePlay = document.getElementById('ai-toggle-play');
   const aiToggleMute = document.getElementById('ai-toggle-mute');
 
-  if (aiStage && aiCaptionText && aiTopicBtns.length) {
-    const AI_TOPICS = [
-      '“Hi, I’m Naveen Raj — a Full-Stack Developer engineering scalable web systems end-to-end.”',
-      '“On the backend, I architect resilient APIs, distributed queues, and real-time services with Node.js, TypeScript, and Redis.”',
-      '“On the frontend, I craft fast, interactive React and 3D web interfaces with crisp attention to motion and detail.”',
-      '“From system design to production deployment, I focus on reliability, clean code, and developer experience.”',
-    ];
-
-    let currentTopic = 0;
-    let isPlaying = true;
-    let isMuted = true;
-    let aiInterval = null;
-
-    function setAiTopic(idx) {
-      currentTopic = idx % AI_TOPICS.length;
-      aiCaptionText.textContent = AI_TOPICS[currentTopic];
-      aiTopicBtns.forEach((btn, i) => {
-        btn.classList.toggle('is-active', i === currentTopic);
-      });
-    }
-
-    function startAiCycle() {
-      if (aiInterval) window.clearInterval(aiInterval);
-      aiInterval = window.setInterval(() => {
-        if (isPlaying) {
-          setAiTopic((currentTopic + 1) % AI_TOPICS.length);
-        }
-      }, 4200);
-    }
-
-    aiTopicBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.topic || 0);
-        setAiTopic(idx);
-        startAiCycle();
-      });
-    });
-
+  if (aiStage && aiVideo) {
     if (aiTogglePlay) {
       aiTogglePlay.addEventListener('click', () => {
-        isPlaying = !isPlaying;
-        aiStage.classList.toggle('is-paused', !isPlaying);
-        aiTogglePlay.textContent = isPlaying ? 'Pause AI' : 'Resume AI';
+        if (aiVideo.paused) {
+          aiVideo.play().catch(() => {});
+          aiStage.classList.remove('is-paused');
+          aiTogglePlay.textContent = 'Pause';
+        } else {
+          aiVideo.pause();
+          aiStage.classList.add('is-paused');
+          aiTogglePlay.textContent = 'Play';
+        }
       });
     }
 
     if (aiToggleMute) {
       aiToggleMute.addEventListener('click', () => {
-        isMuted = !isMuted;
-        aiToggleMute.textContent = isMuted ? 'Audio: Muted' : 'Audio: Unmuted';
+        aiVideo.muted = !aiVideo.muted;
+        aiToggleMute.textContent = aiVideo.muted ? 'Enable Sound' : 'Mute Sound';
+        if (!aiVideo.muted && aiVideo.paused) {
+          aiVideo.play().catch(() => {});
+          aiStage.classList.remove('is-paused');
+          if (aiTogglePlay) aiTogglePlay.textContent = 'Pause';
+        }
       });
     }
-
-    startAiCycle();
   }
 
   // Start on load

@@ -745,23 +745,24 @@ a {
   top: auto;
   bottom: clamp(28px, 6vh, 56px);
   transform: none;
-  max-width: 540px;
+  max-width: 560px;
   z-index: 4;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .ai-bio-title {
-  font-family: 'Syne', 'Space Grotesk', var(--font-display);
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   font-weight: 800;
-  font-size: clamp(2.6rem, 4.5vw, 4rem);
-  line-height: 0.96;
-  letter-spacing: -0.04em;
+  font-size: clamp(3.1rem, 5.2vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
   color: #0b0807;
 }
 
 .ai-bio-title span {
+  font-weight: 600;
   color: #0b0807;
 }
 
@@ -770,28 +771,26 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
-  padding-top: 12px;
-  border-top: 1.5px solid rgba(11, 8, 7, 0.28);
+  gap: 16px;
 }
 
 .ai-bio-bullets li {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   font-family: 'Plus Jakarta Sans', var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #0b0807;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(11, 8, 7, 0.85);
   white-space: nowrap;
 }
 
 .ai-bio-bullets li:not(:last-child)::after {
-  content: '/';
-  font-weight: 400;
-  color: rgba(11, 8, 7, 0.42);
+  content: '';
+  width: 1px;
+  height: 12px;
+  background: rgba(11, 8, 7, 0.32);
 }
 
 @media (max-width: 960px) {

@@ -64,6 +64,7 @@
       <!-- PAGE 1: Full-Screen Centered AI Presenter Hero -->
       <section id="hero" class="ai-hero">
         <div class="ai-hero-workspace" aria-hidden="true"></div>
+        <canvas id="room-3d-canvas" class="room-3d-canvas" aria-hidden="true"></canvas>
         <div class="ai-room-lights" aria-hidden="true">
           <span class="room-light-desk-cove"></span>
           <span class="room-light-monitor"></span>
@@ -544,5 +545,14 @@
   </div>
 
   <script src="script.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="room3d.js"></script>
 </body>
 </html>

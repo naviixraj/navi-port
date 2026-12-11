@@ -579,8 +579,8 @@ a {
   letter-spacing: -0.02em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(6, 4, 4, 0.78);
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08);
+  color: rgba(245, 232, 228, 0.24);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
 }
 
 @keyframes aiNameMarquee {
@@ -618,6 +618,13 @@ a {
   width: 100%;
   height: 100%;
   padding-bottom: 0;
+  transform: translateX(6%);
+}
+
+@media (max-width: 768px) {
+  .ai-character-wrap {
+    transform: translateX(0);
+  }
 }
 
 .ai-presenter-video {

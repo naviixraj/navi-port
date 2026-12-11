@@ -166,9 +166,15 @@
     document.body.classList.remove('is-loading');
 
     const vid = document.getElementById('ai-presenter-video');
+    const stage = document.getElementById('ai-stage');
     if (vid) {
-      vid.pause();
       vid.currentTime = 0;
+      vid.muted = false;
+      if (stage) stage.classList.remove('is-paused');
+      vid.play().catch(() => {
+        vid.muted = true;
+        vid.play().catch(() => {});
+      });
     }
 
     schedule(() => {
@@ -551,36 +557,45 @@
     window.requestAnimationFrame(animateIdCard);
   }
 
-  // PAGE 1: Hover-to-Play AI Presenter Video (Resets to start when not hovered)
+  // PAGE 1: Auto-play once after intro, then play-to-end on hover (never stops mid-speech)
   const aiStage = document.getElementById('ai-stage');
   const aiVideo = document.getElementById('ai-presenter-video');
 
   if (aiStage && aiVideo) {
-    aiVideo.pause();
-    aiVideo.currentTime = 0;
+    let isVideoPlaying = false;
 
-    aiVideo.addEventListener('mouseenter', () => {
+    function playVideoToEnd() {
+      if (isVideoPlaying && !aiVideo.paused && !aiVideo.ended) return;
+      isVideoPlaying = true;
       aiStage.classList.remove('is-paused');
       aiVideo.muted = false;
       aiVideo.play().catch(() => {
-        // Fallback to muted if browser blocks unmuted play before first click
         aiVideo.muted = true;
         aiVideo.play().catch(() => {});
       });
+    }
+
+    aiVideo.addEventListener('play', () => {
+      isVideoPlaying = true;
+      aiStage.classList.remove('is-paused');
+    });
+
+    aiVideo.addEventListener('ended', () => {
+      isVideoPlaying = false;
+      aiVideo.pause();
+      aiVideo.currentTime = 0;
+      aiStage.classList.add('is-paused');
+    });
+
+    aiVideo.addEventListener('mouseenter', () => {
+      playVideoToEnd();
     });
 
     aiVideo.addEventListener('click', () => {
       aiVideo.muted = false;
       if (aiVideo.paused) {
-        aiStage.classList.remove('is-paused');
-        aiVideo.play().catch(() => {});
+        playVideoToEnd();
       }
-    });
-
-    aiVideo.addEventListener('mouseleave', () => {
-      aiVideo.pause();
-      aiVideo.currentTime = 0;
-      aiStage.classList.add('is-paused');
     });
   }
 

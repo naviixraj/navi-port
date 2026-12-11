@@ -527,7 +527,14 @@ a {
   align-items: flex-end;
   justify-content: center;
   padding: 0;
-  background: linear-gradient(165deg, #241b18 0%, #171211 54%, #0c0909 100%);
+  background: linear-gradient(
+    180deg,
+    #0b0807 0%,
+    #1c1412 32%,
+    #45342f 62%,
+    #9e847c 84%,
+    #f5ecee 100%
+  );
   overflow: hidden;
 }
 

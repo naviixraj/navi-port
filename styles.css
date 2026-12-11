@@ -121,24 +121,6 @@ a {
   transform: translateY(-24px);
 }
 
-/* Soft central ambient glow */
-.loader-ambient {
-  position: absolute;
-  width: 560px;
-  height: 560px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(255, 255, 255, 0.15) 38%,
-    transparent 68%
-  );
-  filter: blur(32px);
-  pointer-events: none;
-  z-index: 2;
-  animation: ambientPulse 4.5s ease-in-out infinite alternate;
-}
-
 /* Architectural square grid hidden to keep clean 6-column look from reference */
 .loader-grid {
   display: none;

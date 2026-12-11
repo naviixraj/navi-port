@@ -858,14 +858,10 @@ a {
 
 .ai-character-wrap {
   position: absolute;
-  inset: -2.5%;
-  width: 105%;
-  height: 105%;
-  transform:
-    translate3d(var(--room-x, 0px), var(--room-y, 0px), 0)
-    rotateX(var(--room-rx, 0deg))
-    rotateY(var(--room-ry, 0deg))
-    scale(1.04);
+  inset: -1.5%;
+  width: 103%;
+  height: 103%;
+  transform: translate3d(var(--room-x, 0px), var(--room-y, 0px), 0);
   backface-visibility: hidden;
   will-change: transform;
 }
@@ -879,6 +875,7 @@ a {
   background: #09090b;
   image-rendering: high-quality;
   backface-visibility: hidden;
+  filter: url(#hd-sharpen) contrast(1.06) saturate(1.05);
   pointer-events: auto;
   cursor: pointer;
 }

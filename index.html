@@ -58,6 +58,7 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
+        <a href="#identity">Identity</a>
         <a href="#projects">Work</a>
         <a href="#stack">Stack</a>
         <a href="#contact">Contact</a>
@@ -69,8 +70,70 @@
     </header>
 
     <main>
-      <!-- Hero Section -->
-      <section id="hero" class="hero">
+      <!-- PAGE 1: Full-Screen Centered AI Presenter Hero (Skeleton) -->
+      <section id="hero" class="ai-hero">
+        <div class="ai-hero-glow" aria-hidden="true"></div>
+        <div class="container ai-hero-inner">
+          <div class="ai-top-bar">
+            <span class="ai-status-badge">
+              <span class="ai-live-dot"></span>
+              AI PRESENTER · SKELETON
+            </span>
+
+            <div class="ai-topic-pills" role="tablist" aria-label="AI Speech Topics">
+              <button class="ai-topic-btn is-active" type="button" data-topic="0">01 Intro</button>
+              <button class="ai-topic-btn" type="button" data-topic="1">02 Backend</button>
+              <button class="ai-topic-btn" type="button" data-topic="2">03 Frontend</button>
+              <button class="ai-topic-btn" type="button" data-topic="3">04 Systems</button>
+            </div>
+          </div>
+
+          <!-- Center Full-Screen AI Person / Video Slot -->
+          <div class="ai-stage" id="ai-stage">
+            <div class="ai-avatar-frame">
+              <div class="ai-voice-rings" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+
+              <!-- Placeholder AI Person Silhouette (Ready for real AI video/avatar) -->
+              <svg class="ai-silhouette-svg" viewBox="0 0 180 200" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="aiSilGrad" x1="90" y1="20" x2="90" y2="200" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#27272a" />
+                    <stop offset="100%" stop-color="#09090b" />
+                  </linearGradient>
+                </defs>
+                <circle cx="90" cy="64" r="30" fill="url(#aiSilGrad)" stroke="rgba(219,39,119,0.45)" stroke-width="1.5" />
+                <path d="M26 196C26 146 54 118 90 118C126 118 154 146 154 196" fill="url(#aiSilGrad)" stroke="rgba(219,39,119,0.35)" stroke-width="1.5" />
+              </svg>
+
+              <div class="ai-wave-bars" id="ai-wave-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+
+              <span class="ai-slot-tag">AI NAVEEN · FULL-SCREEN VIDEO / AVATAR PLACEHOLDER</span>
+            </div>
+
+            <!-- Live AI Speech Transcript / Subtitle Bar -->
+            <div class="ai-caption-card">
+              <p class="ai-caption-text" id="ai-caption-text">
+                “Hi, I’m Naveen Raj — a Full-Stack Developer engineering scalable web systems end-to-end.”
+              </p>
+              <div class="ai-controls">
+                <button id="ai-toggle-play" class="ai-ctrl-btn" type="button">Pause AI</button>
+                <button id="ai-toggle-mute" class="ai-ctrl-btn" type="button">Audio: Muted</button>
+              </div>
+            </div>
+          </div>
+
+          <a href="#identity" class="ai-scroll-cue">
+            Scroll to Identity &amp; ID Card ↓
+          </a>
+        </div>
+      </section>
+
+      <!-- PAGE 2: Identity & Hanging 3D Lanyard ID Card -->
+      <section id="identity" class="hero identity-section">
         <div class="hero-glow"></div>
         <div class="container hero-grid">
           <div class="hero-inner">

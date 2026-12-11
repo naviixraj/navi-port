@@ -518,11 +518,285 @@ a {
   transform: translateY(-1px);
 }
 
-/* Hero */
+/* PAGE 1: Full-Screen Centered AI Presenter Hero (Skeleton) */
+.ai-hero {
+  position: relative;
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 0 42px;
+  overflow: hidden;
+}
+
+.ai-hero-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(236, 72, 153, 0.14) 0%,
+    rgba(249, 180, 206, 0.08) 42%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.ai-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.ai-top-bar {
+  width: 100%;
+  max-width: 880px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ai-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.ai-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #db2777;
+  box-shadow: 0 0 10px rgba(219, 39, 119, 0.65);
+  animation: aiLivePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes aiLivePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.3); opacity: 0.55; }
+}
+
+.ai-topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-topic-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ai-topic-btn:hover {
+  border-color: rgba(219, 39, 119, 0.4);
+  color: #be185d;
+}
+
+.ai-topic-btn.is-active {
+  background: #18181b;
+  border-color: #18181b;
+  color: #ffffff;
+}
+
+.ai-stage {
+  width: 100%;
+  max-width: 880px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.ai-avatar-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 46vh, 430px);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(219, 39, 119, 0.14) 0%, transparent 55%),
+    linear-gradient(160deg, #16161d 0%, #09090c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 30px 64px -16px rgba(9, 9, 12, 0.28),
+    0 12px 28px -10px rgba(219, 39, 119, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding-bottom: 24px;
+}
+
+.ai-voice-rings {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ai-voice-rings span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 114, 182, 0.25);
+  transform: translate(-50%, -50%) scale(0.9);
+  animation: aiVoiceRing 3.2s ease-out infinite;
+}
+
+.ai-voice-rings span:nth-child(2) { animation-delay: 1.05s; }
+.ai-voice-rings span:nth-child(3) { animation-delay: 2.1s; }
+
+@keyframes aiVoiceRing {
+  0%   { transform: translate(-50%, -50%) scale(0.85); opacity: 0.65; }
+  100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+}
+
+.ai-stage.is-paused .ai-voice-rings span,
+.ai-stage.is-paused .ai-wave-bars span {
+  animation-play-state: paused;
+}
+
+.ai-silhouette-svg {
+  width: clamp(140px, 20vw, 185px);
+  height: auto;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 8px;
+}
+
+.ai-wave-bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  position: relative;
+  z-index: 3;
+  margin-bottom: 10px;
+}
+
+.ai-wave-bars span {
+  width: 3px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f9a8d4 0%, #db2777 100%);
+  animation: aiWaveBar 1.1s ease-in-out infinite;
+}
+
+.ai-wave-bars span:nth-child(2) { animation-delay: 0.12s; }
+.ai-wave-bars span:nth-child(3) { animation-delay: 0.24s; }
+.ai-wave-bars span:nth-child(4) { animation-delay: 0.36s; }
+.ai-wave-bars span:nth-child(5) { animation-delay: 0.48s; }
+.ai-wave-bars span:nth-child(6) { animation-delay: 0.36s; }
+.ai-wave-bars span:nth-child(7) { animation-delay: 0.24s; }
+.ai-wave-bars span:nth-child(8) { animation-delay: 0.12s; }
+.ai-wave-bars span:nth-child(9) { animation-delay: 0s; }
+
+@keyframes aiWaveBar {
+  0%, 100% { height: 6px; opacity: 0.55; }
+  50%      { height: 24px; opacity: 1; }
+}
+
+.ai-slot-tag {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: #a1a1aa;
+}
+
+.ai-caption-card {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 28px -12px rgba(9, 9, 11, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ai-caption-text {
+  flex: 1 1 420px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.ai-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-ctrl-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fafafa;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ai-ctrl-btn:hover {
+  border-color: rgba(219, 39, 119, 0.45);
+  color: #db2777;
+}
+
+.ai-scroll-cue {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.ai-scroll-cue:hover {
+  color: #db2777;
+  transform: translateY(2px);
+}
+
+/* PAGE 2: Identity & Hanging 3D ID Card */
 .hero {
   position: relative;
   padding: 96px 0 88px;
   overflow: hidden;
+}
+
+.identity-section {
+  min-height: calc(100vh - 68px);
+  border-top: 1px solid var(--border);
 }
 
 .hero-glow {

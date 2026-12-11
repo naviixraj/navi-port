@@ -583,17 +583,32 @@
       });
     }
 
+    function stopAndResetVideo() {
+      if (!isVideoPlaying && aiVideo.paused && aiVideo.currentTime === 0) return;
+      isVideoPlaying = false;
+      aiVideo.pause();
+      aiVideo.currentTime = 0;
+      aiStage.classList.add('is-paused');
+    }
+
     aiVideo.addEventListener('play', () => {
       isVideoPlaying = true;
       aiStage.classList.remove('is-paused');
     });
 
     aiVideo.addEventListener('ended', () => {
-      isVideoPlaying = false;
-      aiVideo.pause();
-      aiVideo.currentTime = 0;
-      aiStage.classList.add('is-paused');
+      stopAndResetVideo();
     });
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (window.scrollY > 40) {
+          stopAndResetVideo();
+        }
+      },
+      { passive: true }
+    );
 
     aiVideo.addEventListener('mouseenter', () => {
       playVideoToEnd();

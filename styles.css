@@ -724,41 +724,6 @@ a {
   100% { background-position: 64px 64px, 64px 64px; }
 }
 
-/* Subtle Monochrome Architectural Sheen (No Circles, No Text) */
-.ai-hero-sheen {
-  position: absolute;
-  inset: -20% -10%;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ai-hero-sheen::before {
-  content: '';
-  position: absolute;
-  top: -15%;
-  bottom: -15%;
-  left: -30%;
-  width: 28%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 240, 220, 0.015) 35%,
-    rgba(255, 245, 232, 0.04) 50%,
-    rgba(255, 240, 220, 0.015) 65%,
-    transparent 100%
-  );
-  transform: skewX(-18deg);
-  animation: aiSheenGlide 18s ease-in-out infinite alternate;
-  will-change: transform, opacity;
-}
-
-@keyframes aiSheenGlide {
-  0%   { transform: translate3d(-10%, 0, 0) skewX(-18deg); opacity: 0.6; }
-  50%  { opacity: 1; }
-  100% { transform: translate3d(340%, 0, 0) skewX(-18deg); opacity: 0.65; }
-}
-
 .ai-hero-glow {
   position: absolute;
   inset: 0;

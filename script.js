@@ -607,7 +607,7 @@
     });
   }
 
-  // PAGE 1: Smooth 3D room parallax so the working area feels three-dimensional behind the presenter
+  // PAGE 1: Unified cursor-tracking 3D rig connecting the studio room and foreground presenter
   const aiHero = document.getElementById('hero');
   if (aiHero) {
     let targetX = 0;
@@ -619,7 +619,7 @@
       const rect = aiHero.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      targetX = -nx * 24;
+      targetX = -nx * 26;
       targetY = -ny * 14;
     });
 
@@ -633,10 +633,19 @@
       curY += (targetY - curY) * 0.06;
       const rx = (curY * 0.09).toFixed(3);
       const ry = (-curX * 0.08).toFixed(3);
+
+      // Background room (deeper plane)
       aiHero.style.setProperty('--room-x', `${curX.toFixed(2)}px`);
       aiHero.style.setProperty('--room-y', `${curY.toFixed(2)}px`);
       aiHero.style.setProperty('--room-rx', `${rx}deg`);
       aiHero.style.setProperty('--room-ry', `${ry}deg`);
+
+      // Foreground presenter (connected in same 3D space with natural foreground parallax)
+      aiHero.style.setProperty('--char-x', `${(curX * 0.45).toFixed(2)}px`);
+      aiHero.style.setProperty('--char-y', `${(curY * 0.32).toFixed(2)}px`);
+      aiHero.style.setProperty('--char-rx', `${(curY * 0.05).toFixed(3)}deg`);
+      aiHero.style.setProperty('--char-ry', `${(-curX * 0.05).toFixed(3)}deg`);
+
       window.requestAnimationFrame(animateRoomDepth);
     }
 

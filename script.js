@@ -1,4 +1,9 @@
 (() => {
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  window.scrollTo(0, 0);
+
   const SOURCE_CHARS = ['N', 'A', 'V', 'E', 'E', 'N', 'R', 'A', 'J'];
   const TARGET_CHARS = ['P', 'O', 'R', 'T', 'F', 'O', 'L', 'I', 'O'];
   const WORD_GAP_INDEX = 6; // Space before "RAJ"
@@ -161,6 +166,7 @@
 
   function finishLoader() {
     clearAllTimers();
+    window.scrollTo(0, 0);
     loaderEl.classList.add('is-exiting');
     appEl.classList.add('is-visible');
     document.body.classList.remove('is-loading');

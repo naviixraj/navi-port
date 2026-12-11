@@ -63,20 +63,7 @@
     <main>
       <!-- PAGE 1: Full-Screen Centered AI Presenter Hero -->
       <section id="hero" class="ai-hero">
-        <div class="ai-hero-workspace" aria-hidden="true"></div>
-        <div class="ai-room-lights" aria-hidden="true">
-          <span class="room-light-desk-cove"></span>
-          <span class="room-light-monitor"></span>
-          <span class="room-light-back-cove"></span>
-          <span class="room-light-right-slats"></span>
-          <span class="room-light-ceiling-spot-a"></span>
-          <span class="room-light-ceiling-spot-b"></span>
-          <span class="room-light-floor-bounce"></span>
-        </div>
-        <div class="ai-room-occlusion" aria-hidden="true"></div>
         <div class="ai-hero-lighting" aria-hidden="true"></div>
-        <div class="ai-hero-grid" aria-hidden="true"></div>
-        <div class="ai-hero-glow" aria-hidden="true"></div>
 
         <!-- Left Side Editorial Title + Horizontal Skill Tags -->
         <aside class="ai-left-bio">
@@ -90,29 +77,17 @@
           </ul>
         </aside>
 
-        <div class="container ai-hero-inner">
-          <!-- Center Transparent Character Video (Plays on hover, resets to start on leave) -->
+        <div class="ai-hero-inner">
+          <!-- Full-Scene Presenter Video (Plays on hover, resets to start on end/scroll) -->
           <div class="ai-stage is-paused" id="ai-stage">
             <div class="ai-character-wrap" id="ai-character-wrap">
-              <svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
-                <defs>
-                  <filter id="hd-sharpen" color-interpolation-filters="sRGB">
-                    <feConvolveMatrix
-                      order="3"
-                      kernelMatrix="0 -0.14 0 -0.14 1.56 -0.14 0 -0.14 0"
-                      preserveAlpha="true"
-                    />
-                  </filter>
-                </defs>
-              </svg>
               <video
                 id="ai-presenter-video"
                 class="ai-presenter-video"
-                src="navi-profile-alpha.webm"
+                src="navi%20profile.mp4"
                 playsinline
                 preload="auto"
               ></video>
-              <div class="ai-floor-shadow" aria-hidden="true"></div>
             </div>
           </div>
         </div>

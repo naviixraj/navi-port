@@ -535,30 +535,42 @@ a {
   pointer-events: none;
 }
 
-/* Left Side Big Modern Title + Horizontal Bullet Points */
+/* Left Side Editorial Title + Horizontal Skill Pills */
 .ai-left-bio {
   position: absolute;
   left: clamp(24px, 5vw, 64px);
   top: 52%;
   transform: translateY(-50%);
-  max-width: 440px;
+  max-width: 480px;
+  padding-left: 22px;
+  border-left: 2px solid rgba(244, 114, 182, 0.55);
   z-index: 4;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
+}
+
+.ai-bio-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: rgba(245, 236, 238, 0.62);
 }
 
 .ai-bio-title {
-  font-family: 'Space Grotesk', var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.35rem, 4.1vw, 3.6rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  font-family: 'Outfit', var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.2vw, 3.7rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
   color: #fafafa;
 }
 
 .ai-bio-title span {
-  color: #f472b6;
+  background: linear-gradient(120deg, #f9a8d4 0%, #f472b6 55%, #f5ecee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .ai-bio-bullets {
@@ -566,25 +578,31 @@ a {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 20px;
+  gap: 8px;
+  margin-top: 2px;
 }
 
 .ai-bio-bullets li {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: 'Outfit', var(--font-sans);
-  font-size: 0.92rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: rgba(245, 236, 238, 0.88);
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(250, 250, 250, 0.9);
   white-space: nowrap;
 }
 
 .ai-bio-bullets li::before {
   content: '';
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: #f472b6;
   flex-shrink: 0;

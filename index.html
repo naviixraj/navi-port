@@ -94,7 +94,12 @@
           <!-- Center Transparent Character Video (Plays on hover, resets to start on leave) -->
           <div class="ai-stage is-paused" id="ai-stage">
             <div id="ai-cursor-hint" class="ai-cursor-hint" aria-hidden="true">
-              <span class="ai-cursor-dot"></span>Click to play
+              <span class="ai-cursor-play" aria-hidden="true">
+                <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
+                  <path d="M1.2 0.8L7.2 4.5L1.2 8.2V0.8Z" fill="currentColor" />
+                </svg>
+              </span>
+              <span>Click to play</span>
             </div>
             <div class="ai-character-wrap" id="ai-character-wrap">
               <svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">

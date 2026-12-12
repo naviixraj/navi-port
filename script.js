@@ -563,20 +563,21 @@
     window.requestAnimationFrame(animateIdCard);
   }
 
-  // PAGE 1: Show cursor-following 'Click to play' pill on hover; play video + audio only on click
+  // PAGE 1: First time requires click (with cursor hint); second time onward plays on hover
   const aiStage = document.getElementById('ai-stage');
   const aiVideo = document.getElementById('ai-presenter-video');
   const aiCursorHint = document.getElementById('ai-cursor-hint');
 
   if (aiStage && aiVideo) {
     let isVideoPlaying = false;
+    let hasPlayedOnce = false;
 
     function hideCursorHint() {
       if (aiCursorHint) aiCursorHint.classList.remove('is-visible');
     }
 
     function updateCursorHint(e) {
-      if (!aiCursorHint || isVideoPlaying || !aiVideo.paused) {
+      if (!aiCursorHint || hasPlayedOnce || isVideoPlaying || !aiVideo.paused) {
         hideCursorHint();
         return;
       }
@@ -588,6 +589,7 @@
     function playVideoToEnd() {
       if (isVideoPlaying && !aiVideo.paused && !aiVideo.ended) return;
       isVideoPlaying = true;
+      hasPlayedOnce = true;
       hideCursorHint();
       aiStage.classList.remove('is-paused');
       aiVideo.volume = 1;
@@ -609,6 +611,7 @@
 
     aiVideo.addEventListener('play', () => {
       isVideoPlaying = true;
+      hasPlayedOnce = true;
       hideCursorHint();
       aiStage.classList.remove('is-paused');
     });
@@ -627,7 +630,13 @@
       { passive: true }
     );
 
-    aiVideo.addEventListener('mouseenter', updateCursorHint);
+    aiVideo.addEventListener('mouseenter', (e) => {
+      if (hasPlayedOnce) {
+        playVideoToEnd();
+      } else {
+        updateCursorHint(e);
+      }
+    });
     aiVideo.addEventListener('mousemove', updateCursorHint);
     aiVideo.addEventListener('mouseleave', hideCursorHint);
 

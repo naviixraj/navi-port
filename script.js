@@ -174,14 +174,11 @@
     const vid = document.getElementById('ai-presenter-video');
     const stage = document.getElementById('ai-stage');
     if (vid) {
+      vid.pause();
       vid.currentTime = 0;
       vid.volume = 1;
       vid.muted = false;
-      if (stage) stage.classList.remove('is-paused');
-      vid.play().catch(() => {
-        vid.muted = true;
-        vid.play().catch(() => {});
-      });
+      if (stage) stage.classList.add('is-paused');
     }
 
     schedule(() => {
@@ -566,41 +563,34 @@
     window.requestAnimationFrame(animateIdCard);
   }
 
-  // PAGE 1: Auto-play once after intro, then play-to-end on hover (never stops mid-speech)
+  // PAGE 1: Show cursor-following 'Click to play' pill on hover; play video + audio only on click
   const aiStage = document.getElementById('ai-stage');
   const aiVideo = document.getElementById('ai-presenter-video');
+  const aiCursorHint = document.getElementById('ai-cursor-hint');
 
   if (aiStage && aiVideo) {
     let isVideoPlaying = false;
-    let hasUserGesture = false;
 
-    function unlockAudio() {
-      hasUserGesture = true;
-      if (aiVideo.muted) {
-        aiVideo.muted = false;
-      }
-      if (!aiVideo.paused && aiVideo.muted) {
-        aiVideo.muted = false;
-      }
-      window.removeEventListener('pointerdown', unlockAudio);
-      window.removeEventListener('keydown', unlockAudio);
-      window.removeEventListener('touchstart', unlockAudio);
+    function hideCursorHint() {
+      if (aiCursorHint) aiCursorHint.classList.remove('is-visible');
     }
 
-    window.addEventListener('pointerdown', unlockAudio, { passive: true });
-    window.addEventListener('keydown', unlockAudio, { passive: true });
-    window.addEventListener('touchstart', unlockAudio, { passive: true });
-
-    function playVideoToEnd() {
-      aiVideo.volume = 1;
-      if (isVideoPlaying && !aiVideo.paused && !aiVideo.ended) {
-        if (hasUserGesture && aiVideo.muted) {
-          aiVideo.muted = false;
-        }
+    function updateCursorHint(e) {
+      if (!aiCursorHint || isVideoPlaying || !aiVideo.paused) {
+        hideCursorHint();
         return;
       }
+      aiCursorHint.style.setProperty('--hint-x', `${e.clientX}px`);
+      aiCursorHint.style.setProperty('--hint-y', `${e.clientY}px`);
+      aiCursorHint.classList.add('is-visible');
+    }
+
+    function playVideoToEnd() {
+      if (isVideoPlaying && !aiVideo.paused && !aiVideo.ended) return;
       isVideoPlaying = true;
+      hideCursorHint();
       aiStage.classList.remove('is-paused');
+      aiVideo.volume = 1;
       aiVideo.muted = false;
       aiVideo.play().catch(() => {
         aiVideo.muted = true;
@@ -609,6 +599,7 @@
     }
 
     function stopAndResetVideo() {
+      hideCursorHint();
       if (!isVideoPlaying && aiVideo.paused && aiVideo.currentTime === 0) return;
       isVideoPlaying = false;
       aiVideo.pause();
@@ -618,10 +609,8 @@
 
     aiVideo.addEventListener('play', () => {
       isVideoPlaying = true;
+      hideCursorHint();
       aiStage.classList.remove('is-paused');
-      if (hasUserGesture && aiVideo.muted) {
-        aiVideo.muted = false;
-      }
     });
 
     aiVideo.addEventListener('ended', () => {
@@ -638,14 +627,12 @@
       { passive: true }
     );
 
-    aiVideo.addEventListener('mouseenter', () => {
-      playVideoToEnd();
-    });
+    aiVideo.addEventListener('mouseenter', updateCursorHint);
+    aiVideo.addEventListener('mousemove', updateCursorHint);
+    aiVideo.addEventListener('mouseleave', hideCursorHint);
 
     aiVideo.addEventListener('click', () => {
-      hasUserGesture = true;
-      aiVideo.muted = false;
-      if (aiVideo.paused) {
+      if (aiVideo.paused || aiVideo.ended) {
         playVideoToEnd();
       }
     });

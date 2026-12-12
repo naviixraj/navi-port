@@ -862,6 +862,47 @@ a {
   justify-content: flex-end;
 }
 
+/* Cursor-Following Focus Hint Below Pointer on Presenter Hover */
+.ai-cursor-hint {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(11, 8, 7, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  font-family: 'Plus Jakarta Sans', var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fafafa;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--hint-x, -999px), var(--hint-y, -999px), 0) translate(-50%, 20px) scale(0.92);
+  transition: opacity 0.18s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.ai-cursor-hint.is-visible {
+  opacity: 1;
+  transform: translate3d(var(--hint-x, -999px), var(--hint-y, -999px), 0) translate(-50%, 20px) scale(1);
+}
+
+.ai-cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fafafa;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
 .ai-character-wrap {
   --char-offset-x: 6%;
   position: relative;

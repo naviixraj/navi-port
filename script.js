@@ -174,11 +174,25 @@
     const vid = document.getElementById('ai-presenter-video');
     const stage = document.getElementById('ai-stage');
     if (vid) {
-      vid.pause();
-      vid.currentTime = 0;
+      vid.dataset.isPriming = '1';
       vid.volume = 1;
-      vid.muted = false;
+      vid.muted = true;
+      vid.currentTime = 0.04;
       if (stage) stage.classList.add('is-paused');
+      const p = vid.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          vid.pause();
+          vid.currentTime = 0.04;
+          vid.muted = false;
+          delete vid.dataset.isPriming;
+        }).catch(() => {
+          vid.muted = false;
+          delete vid.dataset.isPriming;
+        });
+      } else {
+        delete vid.dataset.isPriming;
+      }
     }
 
     schedule(() => {
@@ -602,14 +616,15 @@
 
     function stopAndResetVideo() {
       hideCursorHint();
-      if (!isVideoPlaying && aiVideo.paused && aiVideo.currentTime === 0) return;
+      if (!isVideoPlaying && aiVideo.paused && aiVideo.currentTime <= 0.05) return;
       isVideoPlaying = false;
       aiVideo.pause();
-      aiVideo.currentTime = 0;
+      aiVideo.currentTime = 0.04;
       aiStage.classList.add('is-paused');
     }
 
     aiVideo.addEventListener('play', () => {
+      if (aiVideo.dataset.isPriming === '1') return;
       isVideoPlaying = true;
       hasPlayedOnce = true;
       hideCursorHint();

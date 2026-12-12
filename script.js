@@ -385,44 +385,7 @@
       state.vtz += (Math.abs(clampVx) + Math.abs(clampVy)) * 0.025 * strength;
     }
 
-    if (heroSection) {
-      heroSection.addEventListener('mousemove', (e) => {
-        const rect = heroSection.getBoundingClientRect();
-        targetMouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        targetMouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      });
-
-      heroSection.addEventListener('mouseleave', () => {
-        targetMouseX = 0;
-        targetMouseY = 0;
-        lastPtrX = null;
-        lastPtrY = null;
-      });
-    }
-
-    // Moving/whipping cursor over the rope or unfocused card shakes both gently
-    if (heroIdStage) {
-      heroIdStage.addEventListener('mousemove', (e) => {
-        if (lastPtrX !== null && lastPtrY !== null && !isDragging && !isCardFocused) {
-          const vx = e.clientX - lastPtrX;
-          const vy = e.clientY - lastPtrY;
-          const speed = Math.hypot(vx, vy);
-          if (speed > 3) {
-            const onRope = Boolean(e.target.closest('.id-rope-svg, .id-clasp'));
-            injectShakeImpulse(vx, vy, onRope ? 0.9 : 0.35);
-          }
-        }
-        lastPtrX = e.clientX;
-        lastPtrY = e.clientY;
-      });
-
-      heroIdStage.addEventListener('mouseleave', () => {
-        lastPtrX = null;
-        lastPtrY = null;
-      });
-    }
-
-    // Grab & drag the rope or card to shake manually
+    // Grab & drag the rope or card gently if clicked
     const grabTargets = [idRopeSvg, idCardHitarea].filter(Boolean);
     grabTargets.forEach((el) => {
       el.addEventListener('pointerdown', (e) => {
@@ -440,9 +403,9 @@
       if (!isDragging) return;
       const vx = lastPtrX !== null ? e.clientX - lastPtrX : 0;
       const vy = lastPtrY !== null ? e.clientY - lastPtrY : 0;
-      dragOffsetX = Math.max(-65, Math.min(65, e.clientX - dragStartX));
-      dragOffsetY = Math.max(-35, Math.min(45, e.clientY - dragStartY));
-      injectShakeImpulse(vx, vy, 0.95);
+      dragOffsetX = Math.max(-45, Math.min(45, e.clientX - dragStartX));
+      dragOffsetY = Math.max(-25, Math.min(30, e.clientY - dragStartY));
+      injectShakeImpulse(vx, vy, 0.5);
       lastPtrX = e.clientX;
       lastPtrY = e.clientY;
     });
@@ -477,8 +440,6 @@
       if (leaveTimer) window.clearTimeout(leaveTimer);
       leaveTimer = window.setTimeout(() => {
         isCardFocused = false;
-        targetMouseX = 0;
-        targetMouseY = 0;
         idCard3d.style.removeProperty('--glare-x');
         idCard3d.style.removeProperty('--glare-y');
         leaveTimer = null;
@@ -493,39 +454,35 @@
     }
 
     function animateIdCard() {
-      t += 0.018;
+      t += 0.015;
 
-      // Minimal, realistic pendulum micro-sway when hanging
-      const idleZ = Math.sin(t) * 0.45;
-      const idleY = Math.cos(t * 0.7) * 0.55;
-      const idleX = Math.sin(t * 1.3) * 0.35;
-      const idleTx = Math.sin(t) * 0.6;
-      const idleTy = Math.sin(t * 1.4) * 0.4;
-      const idleTz = Math.sin(t * 0.85) * 1.0;
+      // Ultra-minimal resting micro-sway; zero extra movement while focused
+      const idleZ = Math.sin(t) * 0.18;
+      const idleY = Math.cos(t * 0.7) * 0.25;
+      const idleX = Math.sin(t * 1.2) * 0.15;
 
-      const dragRz = isDragging ? dragOffsetX * 0.16 : 0;
-      const dragRx = isDragging ? -dragOffsetY * 0.12 : 0;
+      const dragRz = isDragging ? dragOffsetX * 0.12 : 0;
+      const dragRx = isDragging ? -dragOffsetY * 0.1 : 0;
 
-      // While focused, hold card steady (0 extra tilt/drift) and turn cleanly once to 180deg
-      const targetRx = (isCardFocused ? 0 : idleX - targetMouseY * 1.0) + dragRx;
-      const targetRy = isCardFocused ? 0 : idleY + targetMouseX * 1.2;
-      const targetRz = (isCardFocused ? 0 : idleZ + targetMouseX * 0.4) + dragRz;
-      const targetTx = (isCardFocused ? 0 : idleTx + targetMouseX * 0.8) + dragOffsetX * 0.25;
-      const targetTy = (isCardFocused ? 0 : idleTy + targetMouseY * 0.5) + dragOffsetY * 0.2;
-      const targetTz = isCardFocused ? 0 : (isDragging ? 6 : idleTz);
+      const targetRx = (isCardFocused ? 0 : idleX) + dragRx;
+      const targetRy = isCardFocused ? 0 : idleY;
+      const targetRz = (isCardFocused ? 0 : idleZ) + dragRz;
+      const targetTx = isDragging ? dragOffsetX * 0.2 : 0;
+      const targetTy = isDragging ? dragOffsetY * 0.15 : 0;
+      const targetTz = 0;
       const targetFlip = isCardFocused ? 180 : 0;
 
-      [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.08, 0.86);
-      [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.08, 0.86);
-      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.07, 0.87);
-      [state.r2x, state.vr2x] = stepSpring(state.r2x, state.vr2x, state.rx, 0.065, 0.86);
-      [state.r2z, state.vr2z] = stepSpring(state.r2z, state.vr2z, state.rz, 0.065, 0.87);
-      [state.r3x, state.vr3x] = stepSpring(state.r3x, state.vr3x, state.r2x, 0.055, 0.86);
-      [state.r3z, state.vr3z] = stepSpring(state.r3z, state.vr3z, state.r2z, 0.055, 0.87);
+      [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.075, 0.88);
+      [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.075, 0.88);
+      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.07, 0.88);
+      [state.r2x, state.vr2x] = stepSpring(state.r2x, state.vr2x, state.rx, 0.065, 0.88);
+      [state.r2z, state.vr2z] = stepSpring(state.r2z, state.vr2z, state.rz, 0.065, 0.88);
+      [state.r3x, state.vr3x] = stepSpring(state.r3x, state.vr3x, state.r2x, 0.055, 0.88);
+      [state.r3z, state.vr3z] = stepSpring(state.r3z, state.vr3z, state.r2z, 0.055, 0.88);
 
-      [state.tx, state.vtx] = stepSpring(state.tx, state.vtx, targetTx, 0.075, 0.86);
-      [state.ty, state.vty] = stepSpring(state.ty, state.vty, targetTy, 0.075, 0.86);
-      [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.08, 0.86);
+      [state.tx, state.vtx] = stepSpring(state.tx, state.vtx, targetTx, 0.075, 0.88);
+      [state.ty, state.vty] = stepSpring(state.ty, state.vty, targetTy, 0.075, 0.88);
+      [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.075, 0.88);
       [state.flip, state.vflip] = stepSpring(state.flip, state.vflip, targetFlip, 0.085, 0.88);
 
       // Entire rope + clasp + card rig moves in X, Y, Z in one shared 3D plane

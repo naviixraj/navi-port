@@ -571,9 +571,32 @@
 
   if (aiStage && aiVideo) {
     let isVideoPlaying = false;
+    let hasUserGesture = false;
+
+    function unlockAudio() {
+      hasUserGesture = true;
+      if (aiVideo.muted) {
+        aiVideo.muted = false;
+      }
+      if (!aiVideo.paused && aiVideo.muted) {
+        aiVideo.muted = false;
+      }
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+      window.removeEventListener('touchstart', unlockAudio);
+    }
+
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('keydown', unlockAudio, { passive: true });
+    window.addEventListener('touchstart', unlockAudio, { passive: true });
 
     function playVideoToEnd() {
-      if (isVideoPlaying && !aiVideo.paused && !aiVideo.ended) return;
+      if (isVideoPlaying && !aiVideo.paused && !aiVideo.ended) {
+        if (hasUserGesture && aiVideo.muted) {
+          aiVideo.muted = false;
+        }
+        return;
+      }
       isVideoPlaying = true;
       aiStage.classList.remove('is-paused');
       aiVideo.muted = false;
@@ -594,6 +617,9 @@
     aiVideo.addEventListener('play', () => {
       isVideoPlaying = true;
       aiStage.classList.remove('is-paused');
+      if (hasUserGesture && aiVideo.muted) {
+        aiVideo.muted = false;
+      }
     });
 
     aiVideo.addEventListener('ended', () => {
@@ -615,6 +641,7 @@
     });
 
     aiVideo.addEventListener('click', () => {
+      hasUserGesture = true;
       aiVideo.muted = false;
       if (aiVideo.paused) {
         playVideoToEnd();

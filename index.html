@@ -94,12 +94,77 @@
           <!-- Center Transparent Character Video (Plays on hover, resets to start on leave) -->
           <div class="ai-stage is-paused" id="ai-stage">
             <div id="ai-cursor-hint" class="ai-cursor-hint" aria-hidden="true">
-              <span class="ai-cursor-play" aria-hidden="true">
-                <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
-                  <path d="M1.2 0.8L7.2 4.5L1.2 8.2V0.8Z" fill="currentColor" />
-                </svg>
-              </span>
-              <span>Click to play</span>
+              <svg
+                class="ai-cursor-svg"
+                width="148"
+                height="62"
+                viewBox="0 0 220 92"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!-- Subtle floating + and o micro-accents -->
+                <path d="M52 10V16M49 13H55" stroke="#fafafa" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M168 12V18M165 15H171" stroke="#e8c59e" stroke-opacity="0.85" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M14 43V49M11 46H17" stroke="#e8c59e" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M204 56V62M201 59H207" stroke="#fafafa" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M158 76V82M155 79H161" stroke="#e8c59e" stroke-opacity="0.8" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="80" cy="14" r="3" stroke="#e8c59e" stroke-opacity="0.75" stroke-width="1.4" />
+                <circle cx="204" cy="34" r="3" stroke="#fafafa" stroke-opacity="0.68" stroke-width="1.4" />
+                <circle cx="17" cy="60" r="2.6" stroke="#fafafa" stroke-opacity="0.62" stroke-width="1.4" />
+                <circle cx="128" cy="79" r="3" stroke="#e8c59e" stroke-opacity="0.75" stroke-width="1.4" />
+
+                <!-- Pill background matching UI charcoal-espresso -->
+                <rect x="28" y="22" width="164" height="48" rx="24" fill="#181412" fill-opacity="0.94" />
+
+                <!-- Segmented outer architectural stroke -->
+                <path
+                  d="M156 18.5H52C36.8 18.5 24.5 30.8 24.5 46C24.5 61.2 36.8 73.5 52 73.5H104"
+                  stroke="#fafafa"
+                  stroke-opacity="0.88"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M114 73.5H168C183.2 73.5 195.5 61.2 195.5 46C195.5 31.8 184.7 20.1 170.8 18.6"
+                  stroke="#e8c59e"
+                  stroke-opacity="0.88"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+
+                <!-- Inner top-left curved highlight arc -->
+                <path
+                  d="M35 44C35 34.6 42.6 27 52 27"
+                  stroke="#e8c59e"
+                  stroke-opacity="0.65"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M35 49.5V52"
+                  stroke="#e8c59e"
+                  stroke-opacity="0.55"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+
+                <!-- Rounded Play Triangle -->
+                <path
+                  d="M58 35.8C58 34.2 59.8 33.2 61.2 34.1L76.6 44.3C77.8 45.1 77.8 46.9 76.6 47.7L61.2 57.9C59.8 58.8 58 57.8 58 56.2V35.8Z"
+                  fill="#fafafa"
+                />
+
+                <!-- PLAY label -->
+                <text
+                  x="96"
+                  y="53"
+                  fill="#fafafa"
+                  font-family="'Plus Jakarta Sans', 'Inter', sans-serif"
+                  font-size="20"
+                  font-weight="700"
+                  letter-spacing="5.5"
+                >PLAY</text>
+              </svg>
             </div>
             <div class="ai-character-wrap" id="ai-character-wrap">
               <svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">

@@ -175,6 +175,7 @@
     const stage = document.getElementById('ai-stage');
     if (vid) {
       vid.currentTime = 0;
+      vid.volume = 1;
       vid.muted = false;
       if (stage) stage.classList.remove('is-paused');
       vid.play().catch(() => {
@@ -591,6 +592,7 @@
     window.addEventListener('touchstart', unlockAudio, { passive: true });
 
     function playVideoToEnd() {
+      aiVideo.volume = 1;
       if (isVideoPlaying && !aiVideo.paused && !aiVideo.ended) {
         if (hasUserGesture && aiVideo.muted) {
           aiVideo.muted = false;

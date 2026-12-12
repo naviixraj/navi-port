@@ -1129,14 +1129,16 @@ a {
 /* Hero two-column grid with hanging 3D ID card */
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: start;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
   gap: 48px;
 }
 
 .hero-id-stage {
   position: relative;
   z-index: 2;
+  width: 100%;
+  align-self: start;
   display: flex;
   justify-content: center;
   min-height: 555px;

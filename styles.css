@@ -1269,6 +1269,7 @@ a {
   height: 100%;
   transform-origin: 50% 10px;
   transform-style: preserve-3d;
+  pointer-events: none;
   will-change: transform;
 }
 

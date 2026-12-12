@@ -454,7 +454,13 @@
       dragOffsetY = 0;
     });
 
+    let leaveTimer = null;
+
     idCardHitarea.addEventListener('mouseenter', () => {
+      if (leaveTimer) {
+        window.clearTimeout(leaveTimer);
+        leaveTimer = null;
+      }
       isCardFocused = true;
     });
 
@@ -462,19 +468,21 @@
       const rect = idCardHitarea.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width;
       const ny = (e.clientY - rect.top) / rect.height;
-      targetMouseX = (nx - 0.5) * 2;
-      targetMouseY = (ny - 0.5) * 2;
 
       idCard3d.style.setProperty('--glare-x', `${(100 - nx * 100).toFixed(1)}%`);
       idCard3d.style.setProperty('--glare-y', `${(ny * 100).toFixed(1)}%`);
     });
 
     idCardHitarea.addEventListener('mouseleave', () => {
-      isCardFocused = false;
-      targetMouseX = 0;
-      targetMouseY = 0;
-      idCard3d.style.removeProperty('--glare-x');
-      idCard3d.style.removeProperty('--glare-y');
+      if (leaveTimer) window.clearTimeout(leaveTimer);
+      leaveTimer = window.setTimeout(() => {
+        isCardFocused = false;
+        targetMouseX = 0;
+        targetMouseY = 0;
+        idCard3d.style.removeProperty('--glare-x');
+        idCard3d.style.removeProperty('--glare-y');
+        leaveTimer = null;
+      }, 75);
     });
 
     function stepSpring(pos, vel, target, stiffness, damping) {
@@ -488,22 +496,23 @@
       t += 0.018;
 
       // Minimal, realistic pendulum micro-sway when hanging
-      const idleZ = Math.sin(t) * 0.55;
-      const idleY = Math.cos(t * 0.7) * 0.7;
-      const idleX = Math.sin(t * 1.3) * 0.45;
-      const idleTx = Math.sin(t) * 0.8;
-      const idleTy = Math.sin(t * 1.4) * 0.5;
-      const idleTz = Math.sin(t * 0.85) * 1.5;
+      const idleZ = Math.sin(t) * 0.45;
+      const idleY = Math.cos(t * 0.7) * 0.55;
+      const idleX = Math.sin(t * 1.3) * 0.35;
+      const idleTx = Math.sin(t) * 0.6;
+      const idleTy = Math.sin(t * 1.4) * 0.4;
+      const idleTz = Math.sin(t * 0.85) * 1.0;
 
       const dragRz = isDragging ? dragOffsetX * 0.16 : 0;
       const dragRx = isDragging ? -dragOffsetY * 0.12 : 0;
 
-      const targetRx = (isCardFocused ? -targetMouseY * 1.6 : idleX - targetMouseY * 1.2) + dragRx;
-      const targetRy = isCardFocused ? targetMouseX * 2.0 : idleY + targetMouseX * 1.4;
-      const targetRz = (isCardFocused ? 0 : idleZ + targetMouseX * 0.5) + dragRz;
-      const targetTx = (isCardFocused ? 0 : idleTx + targetMouseX * 1.0) + dragOffsetX * 0.25;
-      const targetTy = (isCardFocused ? 0 : idleTy + targetMouseY * 0.7) + dragOffsetY * 0.2;
-      const targetTz = isCardFocused || isDragging ? 6 : idleTz;
+      // While focused, hold card steady (0 extra tilt/drift) and turn cleanly once to 180deg
+      const targetRx = (isCardFocused ? 0 : idleX - targetMouseY * 1.0) + dragRx;
+      const targetRy = isCardFocused ? 0 : idleY + targetMouseX * 1.2;
+      const targetRz = (isCardFocused ? 0 : idleZ + targetMouseX * 0.4) + dragRz;
+      const targetTx = (isCardFocused ? 0 : idleTx + targetMouseX * 0.8) + dragOffsetX * 0.25;
+      const targetTy = (isCardFocused ? 0 : idleTy + targetMouseY * 0.5) + dragOffsetY * 0.2;
+      const targetTz = isCardFocused ? 0 : (isDragging ? 6 : idleTz);
       const targetFlip = isCardFocused ? 180 : 0;
 
       [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.08, 0.86);

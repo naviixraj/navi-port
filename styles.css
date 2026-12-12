@@ -753,16 +753,16 @@ a {
 }
 
 .ai-bio-title {
-  font-family: 'Bricolage Grotesque', 'Outfit', sans-serif;
-  font-weight: 800;
-  font-size: clamp(3.15rem, 5.3vw, 4.7rem);
-  line-height: 0.96;
-  letter-spacing: -0.04em;
+  font-family: 'Unbounded', 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.65rem, 4.4vw, 3.85rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   color: #0b0807;
 }
 
 .ai-bio-title span {
-  font-weight: 600;
+  font-weight: 500;
   color: #0b0807;
 }
 
@@ -778,10 +778,10 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 16px;
-  font-family: 'Sora', 'Plus Jakarta Sans', var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 500;
-  letter-spacing: 0.015em;
+  font-family: 'Urbanist', 'Sora', var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: rgba(11, 8, 7, 0.86);
   white-space: nowrap;
 }

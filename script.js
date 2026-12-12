@@ -563,36 +563,44 @@
     window.requestAnimationFrame(animateIdCard);
   }
 
-  // PAGE 1: First time requires click (with cursor hint); second time onward plays on hover
+  // PAGE 1: Play automatically whenever hover crosses over the presenter (and unmute on any gesture)
   const aiStage = document.getElementById('ai-stage');
   const aiVideo = document.getElementById('ai-presenter-video');
   const aiCursorHint = document.getElementById('ai-cursor-hint');
 
   if (aiStage && aiVideo) {
     let isVideoPlaying = false;
-    let hasPlayedOnce = false;
+    let hasUserGesture = false;
+
+    function unlockAudio() {
+      hasUserGesture = true;
+      if (aiVideo.muted) {
+        aiVideo.muted = false;
+      }
+      window.removeEventListener('pointerdown', unlockAudio);
+      window.removeEventListener('keydown', unlockAudio);
+      window.removeEventListener('touchstart', unlockAudio);
+    }
+
+    window.addEventListener('pointerdown', unlockAudio, { passive: true });
+    window.addEventListener('keydown', unlockAudio, { passive: true });
+    window.addEventListener('touchstart', unlockAudio, { passive: true });
 
     function hideCursorHint() {
       if (aiCursorHint) aiCursorHint.classList.remove('is-visible');
     }
 
-    function updateCursorHint(e) {
-      if (!aiCursorHint || hasPlayedOnce || isVideoPlaying || !aiVideo.paused) {
-        hideCursorHint();
+    function playVideoToEnd() {
+      aiVideo.volume = 1;
+      if (isVideoPlaying && !aiVideo.paused && !aiVideo.ended) {
+        if (hasUserGesture && aiVideo.muted) {
+          aiVideo.muted = false;
+        }
         return;
       }
-      aiCursorHint.style.setProperty('--hint-x', `${e.clientX}px`);
-      aiCursorHint.style.setProperty('--hint-y', `${e.clientY}px`);
-      aiCursorHint.classList.add('is-visible');
-    }
-
-    function playVideoToEnd() {
-      if (isVideoPlaying && !aiVideo.paused && !aiVideo.ended) return;
       isVideoPlaying = true;
-      hasPlayedOnce = true;
       hideCursorHint();
       aiStage.classList.remove('is-paused');
-      aiVideo.volume = 1;
       aiVideo.muted = false;
       aiVideo.play().catch(() => {
         aiVideo.muted = true;
@@ -611,9 +619,11 @@
 
     aiVideo.addEventListener('play', () => {
       isVideoPlaying = true;
-      hasPlayedOnce = true;
       hideCursorHint();
       aiStage.classList.remove('is-paused');
+      if (hasUserGesture && aiVideo.muted) {
+        aiVideo.muted = false;
+      }
     });
 
     aiVideo.addEventListener('ended', () => {
@@ -630,17 +640,13 @@
       { passive: true }
     );
 
-    aiVideo.addEventListener('mouseenter', (e) => {
-      if (hasPlayedOnce) {
-        playVideoToEnd();
-      } else {
-        updateCursorHint(e);
-      }
+    aiVideo.addEventListener('mouseenter', () => {
+      playVideoToEnd();
     });
-    aiVideo.addEventListener('mousemove', updateCursorHint);
-    aiVideo.addEventListener('mouseleave', hideCursorHint);
 
     aiVideo.addEventListener('click', () => {
+      hasUserGesture = true;
+      aiVideo.muted = false;
       if (aiVideo.paused || aiVideo.ended) {
         playVideoToEnd();
       }

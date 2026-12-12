@@ -753,11 +753,11 @@ a {
 }
 
 .ai-bio-title {
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Bricolage Grotesque', 'Outfit', sans-serif;
   font-weight: 800;
-  font-size: clamp(3.1rem, 5.2vw, 4.6rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-size: clamp(3.15rem, 5.3vw, 4.7rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
   color: #0b0807;
 }
 
@@ -778,11 +778,11 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 16px;
-  font-family: 'Plus Jakarta Sans', var(--font-sans);
-  font-size: 0.94rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: rgba(11, 8, 7, 0.85);
+  font-family: 'Sora', 'Plus Jakarta Sans', var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: rgba(11, 8, 7, 0.86);
   white-space: nowrap;
 }
 

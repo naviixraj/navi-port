@@ -321,7 +321,8 @@
     });
   }
 
-  // Hanging 3D ID Card: Single clean 180deg turn on focus/hover and return to 0deg on mouseleave
+  // Hanging 3D ID Card: Gentle left-to-right sway at rest; single clean 180deg turn on focus
+  const idPendulum = document.getElementById('id-pendulum');
   const idCardHitarea = document.getElementById('id-card-hitarea');
   const idCard3d = document.getElementById('id-card-3d');
 
@@ -333,6 +334,7 @@
         window.clearTimeout(leaveTimer);
         leaveTimer = null;
       }
+      if (idPendulum) idPendulum.classList.add('is-focused');
       idCard3d.classList.add('is-flipped');
     });
 
@@ -347,6 +349,7 @@
     idCardHitarea.addEventListener('mouseleave', () => {
       if (leaveTimer) window.clearTimeout(leaveTimer);
       leaveTimer = window.setTimeout(() => {
+        if (idPendulum) idPendulum.classList.remove('is-focused');
         idCard3d.classList.remove('is-flipped');
         idCard3d.style.removeProperty('--glare-x');
         idCard3d.style.removeProperty('--glare-y');

@@ -1205,7 +1205,17 @@ a {
   align-items: center;
   transform-origin: top center;
   transform-style: preserve-3d;
+  animation: idGentleSway 5.2s ease-in-out infinite alternate;
   will-change: transform;
+}
+
+.id-pendulum.is-focused {
+  animation-play-state: paused;
+}
+
+@keyframes idGentleSway {
+  0%   { transform: rotateZ(-1.5deg); }
+  100% { transform: rotateZ(1.5deg); }
 }
 
 /* Seamless Continuous SVG Bezier Lanyard Rope */

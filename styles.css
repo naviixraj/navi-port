@@ -450,9 +450,10 @@ a {
 }
 
 .navbar.is-scrolled {
-  background: rgba(11, 8, 7, 0.88);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(11, 8, 7, 0.52);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .nav-links {

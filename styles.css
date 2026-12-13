@@ -1159,7 +1159,41 @@ a {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  gap: 12px;
+  gap: 10px;
+}
+
+.hero-details {
+  width: 100%;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(11, 8, 7, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: 'Urbanist', var(--font-sans);
+  font-size: 0.84rem;
+}
+
+.hero-detail-row dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8c5a32;
+  flex-shrink: 0;
+}
+
+.hero-detail-row dd {
+  font-weight: 500;
+  color: #0b0807;
+  text-align: right;
 }
 
 /* 3-column layout: left bio, dead-center hanging 3D ID card, balanced right space */

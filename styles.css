@@ -1073,20 +1073,25 @@ a {
 .hero-inner {
   position: relative;
   z-index: 1;
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 680px;
 }
 
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 14px;
+  gap: 8px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: #ffffff;
   border: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
-  margin-bottom: 28px;
+  margin-bottom: 16px;
 }
 
 .pulse-dot {
@@ -1100,10 +1105,10 @@ a {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.4rem, 5.8vw, 4.4rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin-bottom: 24px;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
 }
 
 .text-gradient {
@@ -1114,36 +1119,39 @@ a {
 }
 
 .hero-subtitle {
-  max-width: 580px;
-  font-size: 1.08rem;
+  max-width: 520px;
+  font-size: 0.92rem;
+  line-height: 1.6;
   color: var(--text-muted);
-  margin-bottom: 36px;
+  margin: 0 auto 24px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
 }
 
-/* Hero two-column grid with hanging 3D ID card */
+/* Centered hanging 3D ID card above compact editorial header & bio */
 .hero-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 48px;
+  text-align: center;
+  gap: 20px;
 }
 
 .hero-id-stage {
   position: relative;
   z-index: 2;
+  order: 1;
   width: 100%;
-  align-self: start;
   display: flex;
   justify-content: center;
-  min-height: 555px;
+  min-height: 505px;
   margin-top: -96px;
-  padding-bottom: 18px;
+  padding-bottom: 8px;
   perspective: 950px;
   transform-style: preserve-3d;
 }

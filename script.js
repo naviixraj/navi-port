@@ -321,102 +321,11 @@
     });
   }
 
-  // Hanging 3D ID Card + Seamless SVG Cubic-Bezier Rope: Real X, Y, Z shake & spring physics
-  const heroIdStage = document.getElementById('hero-id-stage');
-  const idPendulum = document.getElementById('id-pendulum');
-  const idRopeSvg = document.getElementById('id-rope-svg');
-  const idRopePaths = [
-    document.getElementById('id-rope-shadow'),
-    document.getElementById('id-rope-border'),
-    document.getElementById('id-rope-body'),
-    document.getElementById('id-rope-weave'),
-    document.getElementById('id-rope-stitch-l'),
-    document.getElementById('id-rope-stitch-r'),
-  ].filter(Boolean);
-  const idRopeEnd = document.getElementById('id-rope-end');
+  // Hanging 3D ID Card: Single clean 180deg turn on focus/hover and return to 0deg on mouseleave
   const idCardHitarea = document.getElementById('id-card-hitarea');
   const idCard3d = document.getElementById('id-card-3d');
-  const idHoloSeal = document.querySelector('.id-holo-seal');
-  const idWallShadow = document.getElementById('id-wall-shadow');
-  const idClasp = document.getElementById('id-clasp');
-  const heroSection = document.getElementById('identity');
 
-  if (idPendulum && idCardHitarea && idCard3d) {
-    let isCardFocused = false;
-    let isDragging = false;
-    let dragOffsetX = 0;
-    let dragOffsetY = 0;
-    let dragStartX = 0;
-    let dragStartY = 0;
-    let lastPtrX = null;
-    let lastPtrY = null;
-    let targetMouseX = 0; // -1..1
-    let targetMouseY = 0; // -1..1
-
-    // Spring state for X, Y, Z axes + lagged curve control points
-    const state = {
-      rx: 0, vrx: 0,
-      ry: 0, vry: 0,
-      rz: 0, vrz: 0,
-      r2x: 0, vr2x: 0,
-      r2z: 0, vr2z: 0,
-      r3x: 0, vr3x: 0,
-      r3z: 0, vr3z: 0,
-      tx: 0, vtx: 0,
-      ty: 0, vty: 0,
-      tz: 0, vtz: 0,
-      flip: 0, vflip: 0,
-    };
-
-    let t = 0;
-
-    function injectShakeImpulse(vx, vy, strength = 1) {
-      const clampVx = Math.max(-20, Math.min(20, vx));
-      const clampVy = Math.max(-20, Math.min(20, vy));
-      state.vrz += clampVx * 0.065 * strength;
-      state.vr2z += clampVx * 0.095 * strength;
-      state.vr3z += clampVx * 0.13 * strength;
-      state.vrx += -clampVy * 0.055 * strength;
-      state.vr2x += -clampVy * 0.08 * strength;
-      state.vr3x += -clampVy * 0.11 * strength;
-      state.vry += clampVx * 0.09 * strength;
-      state.vtx += clampVx * 0.055 * strength;
-      state.vty += clampVy * 0.03 * strength;
-      state.vtz += (Math.abs(clampVx) + Math.abs(clampVy)) * 0.025 * strength;
-    }
-
-    // Grab & drag the rope or card gently if clicked
-    const grabTargets = [idRopeSvg, idCardHitarea].filter(Boolean);
-    grabTargets.forEach((el) => {
-      el.addEventListener('pointerdown', (e) => {
-        isDragging = true;
-        dragStartX = e.clientX;
-        dragStartY = e.clientY;
-        dragOffsetX = 0;
-        dragOffsetY = 0;
-        lastPtrX = e.clientX;
-        lastPtrY = e.clientY;
-      });
-    });
-
-    window.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      const vx = lastPtrX !== null ? e.clientX - lastPtrX : 0;
-      const vy = lastPtrY !== null ? e.clientY - lastPtrY : 0;
-      dragOffsetX = Math.max(-45, Math.min(45, e.clientX - dragStartX));
-      dragOffsetY = Math.max(-25, Math.min(30, e.clientY - dragStartY));
-      injectShakeImpulse(vx, vy, 0.5);
-      lastPtrX = e.clientX;
-      lastPtrY = e.clientY;
-    });
-
-    window.addEventListener('pointerup', () => {
-      if (!isDragging) return;
-      isDragging = false;
-      dragOffsetX = 0;
-      dragOffsetY = 0;
-    });
-
+  if (idCardHitarea && idCard3d) {
     let leaveTimer = null;
 
     idCardHitarea.addEventListener('mouseenter', () => {
@@ -424,14 +333,13 @@
         window.clearTimeout(leaveTimer);
         leaveTimer = null;
       }
-      isCardFocused = true;
+      idCard3d.classList.add('is-flipped');
     });
 
     idCardHitarea.addEventListener('mousemove', (e) => {
       const rect = idCardHitarea.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width;
       const ny = (e.clientY - rect.top) / rect.height;
-
       idCard3d.style.setProperty('--glare-x', `${(100 - nx * 100).toFixed(1)}%`);
       idCard3d.style.setProperty('--glare-y', `${(ny * 100).toFixed(1)}%`);
     });
@@ -439,110 +347,12 @@
     idCardHitarea.addEventListener('mouseleave', () => {
       if (leaveTimer) window.clearTimeout(leaveTimer);
       leaveTimer = window.setTimeout(() => {
-        isCardFocused = false;
+        idCard3d.classList.remove('is-flipped');
         idCard3d.style.removeProperty('--glare-x');
         idCard3d.style.removeProperty('--glare-y');
         leaveTimer = null;
-      }, 75);
+      }, 60);
     });
-
-    function stepSpring(pos, vel, target, stiffness, damping) {
-      const force = (target - pos) * stiffness;
-      const nextVel = (vel + force) * damping;
-      const nextPos = pos + nextVel;
-      return [nextPos, nextVel];
-    }
-
-    function animateIdCard() {
-      t += 0.015;
-
-      // Ultra-minimal resting micro-sway; zero extra movement while focused
-      const idleZ = Math.sin(t) * 0.18;
-      const idleY = Math.cos(t * 0.7) * 0.25;
-      const idleX = Math.sin(t * 1.2) * 0.15;
-
-      const dragRz = isDragging ? dragOffsetX * 0.12 : 0;
-      const dragRx = isDragging ? -dragOffsetY * 0.1 : 0;
-
-      const targetRx = (isCardFocused ? 0 : idleX) + dragRx;
-      const targetRy = isCardFocused ? 0 : idleY;
-      const targetRz = (isCardFocused ? 0 : idleZ) + dragRz;
-      const targetTx = isDragging ? dragOffsetX * 0.2 : 0;
-      const targetTy = isDragging ? dragOffsetY * 0.15 : 0;
-      const targetTz = 0;
-      const targetFlip = isCardFocused ? 180 : 0;
-
-      [state.rx, state.vrx] = stepSpring(state.rx, state.vrx, targetRx, 0.075, 0.88);
-      [state.ry, state.vry] = stepSpring(state.ry, state.vry, targetRy, 0.075, 0.88);
-      [state.rz, state.vrz] = stepSpring(state.rz, state.vrz, targetRz, 0.07, 0.88);
-      [state.r2x, state.vr2x] = stepSpring(state.r2x, state.vr2x, state.rx, 0.065, 0.88);
-      [state.r2z, state.vr2z] = stepSpring(state.r2z, state.vr2z, state.rz, 0.065, 0.88);
-      [state.r3x, state.vr3x] = stepSpring(state.r3x, state.vr3x, state.r2x, 0.055, 0.88);
-      [state.r3z, state.vr3z] = stepSpring(state.r3z, state.vr3z, state.r2z, 0.055, 0.88);
-
-      [state.tx, state.vtx] = stepSpring(state.tx, state.vtx, targetTx, 0.075, 0.88);
-      [state.ty, state.vty] = stepSpring(state.ty, state.vty, targetTy, 0.075, 0.88);
-      [state.tz, state.vtz] = stepSpring(state.tz, state.vtz, targetTz, 0.075, 0.88);
-      [state.flip, state.vflip] = stepSpring(state.flip, state.vflip, targetFlip, 0.085, 0.88);
-
-      // Entire rope + clasp + card rig moves in X, Y, Z in one shared 3D plane
-      idPendulum.style.transform =
-        `translate3d(0px, 0px, ${state.tz.toFixed(2)}px) ` +
-        `rotateX(${(state.rx * 0.5).toFixed(2)}deg) ` +
-        `rotateZ(${(state.rz * 0.55).toFixed(2)}deg)`;
-
-      // Update shortened single dense SVG cubic-bezier rope curve across X and Y
-      const cx1 = 90 + state.rz * 1.1;
-      const cx2 = 90 + state.r2z * 1.9;
-      const endX = Math.max(62, Math.min(118, 90 + state.r3z * 2.5 + state.tx * 0.75));
-      const endY = Math.max(78, Math.min(92, 84 + state.ty * 0.75));
-      const d = `M 90 0 C ${cx1.toFixed(2)} 28, ${cx2.toFixed(2)} 56, ${endX.toFixed(2)} ${endY.toFixed(2)}`;
-
-      idRopePaths.forEach((p) => p.setAttribute('d', d));
-
-      if (idRopeSvg) {
-        idRopeSvg.style.transform = '';
-      }
-
-      // Lock clasp + card directly to the rope's bottom endpoint (endX, endY) and hinge X/Z as one unit
-      if (idRopeEnd) {
-        idRopeEnd.style.transform =
-          `translate3d(${(endX - 90).toFixed(2)}px, ${(endY - 84).toFixed(2)}px, 0px) ` +
-          `rotateX(${(state.rx * 0.45).toFixed(2)}deg) ` +
-          `rotateZ(${((state.r3z - state.rz) * 0.5).toFixed(2)}deg)`;
-      }
-
-      // Clasp stays permanently centered over the card eyelet
-      if (idClasp) {
-        idClasp.style.transform = '';
-      }
-
-      // Dynamic wall cast shadow shifts opposite to X/Y tilt and expands with +Z lift
-      if (idWallShadow) {
-        const shX = 12 - state.ry * 0.7 + (endX - 90) * 0.75;
-        const shY = 18 + state.rx * 0.7;
-        const shScale = 1 + state.tz * 0.003;
-        idWallShadow.style.transform = `translate3d(${shX.toFixed(2)}px, ${shY.toFixed(2)}px, -40px) scale(${shScale.toFixed(3)})`;
-      }
-
-      // Live 4D (X/Y/Z + Time) specular light reflection & holographic shimmer
-      if (!isCardFocused) {
-        const glareX = 50 - state.ry * 2.4 + Math.sin(t * 0.9) * 8;
-        const glareY = 30 + state.rx * 2.2 + Math.cos(t * 0.7) * 6;
-        idCard3d.style.setProperty('--glare-x', `${glareX.toFixed(1)}%`);
-        idCard3d.style.setProperty('--glare-y', `${glareY.toFixed(1)}%`);
-      }
-      if (idHoloSeal) {
-        idHoloSeal.style.filter = `hue-rotate(${(t * 28 + state.ry * 8 + state.rz * 6).toFixed(1)}deg)`;
-      }
-
-      // Card rotates strictly around its vertical Y axis through the eyelet so the connection never shifts
-      idCard3d.style.transform = `rotateY(${(state.flip + state.ry).toFixed(2)}deg)`;
-
-      window.requestAnimationFrame(animateIdCard);
-    }
-
-    window.requestAnimationFrame(animateIdCard);
   }
 
   // PAGE 1: First time shows PLAY badge and requires click; second time onward plays on hover/mousemove

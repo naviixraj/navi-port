@@ -1270,11 +1270,12 @@ a {
   transform-origin: 50% 10px;
   transform-style: preserve-3d;
   pointer-events: none;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
+.id-card-3d.is-flipped,
 .id-card-hitarea:focus-visible .id-card-3d {
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
   transform: rotateY(180deg);
 }
 

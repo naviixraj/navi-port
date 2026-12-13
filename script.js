@@ -794,8 +794,9 @@
         grid[next.c][next.r] = -1; // eaten
         eatenCount++;
         if (eatenEl) eatenEl.textContent = `${eatenCount}`;
-        if (snake.length < 18) {
-          // grow gently up to 18 segments
+        // Grow slowly: +1 segment every 3 commits eaten up to 36
+        if (eatenCount % 3 === 0 && snake.length < 36) {
+          // keep tail to grow by 1
         } else {
           snake.pop();
         }
@@ -852,11 +853,25 @@
           const val = grid[c][r];
           const x = PAD_X + c * (CELL + GAP);
           const y = PAD_Y + r * (CELL + GAP);
-          sCtx.fillStyle = val === -1 ? EATEN_COLOR : LEVEL_COLORS[commitsToLevel(val)];
-          drawRoundRect(sCtx, x, y, CELL, CELL, 3);
-          sCtx.strokeStyle = CELL_BORDER;
-          sCtx.lineWidth = 1;
-          sCtx.stroke();
+          const isSelected = targetOverride && targetOverride.c === c && targetOverride.r === r;
+
+          if (isSelected) {
+            sCtx.save();
+            sCtx.shadowColor = 'rgba(245, 158, 11, 0.7)';
+            sCtx.shadowBlur = 8;
+            sCtx.fillStyle = '#f59e0b';
+            drawRoundRect(sCtx, x, y, CELL, CELL, 3);
+            sCtx.restore();
+            sCtx.strokeStyle = '#fde68a';
+            sCtx.lineWidth = 1.5;
+            sCtx.stroke();
+          } else {
+            sCtx.fillStyle = val === -1 ? EATEN_COLOR : LEVEL_COLORS[commitsToLevel(val)];
+            drawRoundRect(sCtx, x, y, CELL, CELL, 3);
+            sCtx.strokeStyle = CELL_BORDER;
+            sCtx.lineWidth = 1;
+            sCtx.stroke();
+          }
         }
       }
 

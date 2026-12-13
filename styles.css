@@ -3032,3 +3032,104 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Classic Side-Margin Scroll Ornaments (Page 2 #identity onwards) */
+.ai-hero {
+  position: relative;
+  z-index: 2;
+}
+
+.identity-section,
+.section,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.classic-side-ornaments {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  overflow: hidden;
+}
+
+.classic-side-ornaments.is-active {
+  opacity: 1;
+}
+
+.side-rail {
+  position: absolute;
+  top: 108px;
+  bottom: 56px;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(232, 197, 158, 0.14) 14%,
+    rgba(232, 197, 158, 0.14) 86%,
+    transparent 100%
+  );
+}
+
+.side-rail-left {
+  left: 28px;
+}
+
+.side-rail-right {
+  right: 28px;
+}
+
+.side-rail-tick {
+  position: absolute;
+  left: -4px;
+  width: 9px;
+  height: 1px;
+  background: rgba(232, 197, 158, 0.34);
+}
+
+.side-tick-top {
+  top: 10%;
+}
+
+.side-tick-bottom {
+  bottom: 10%;
+}
+
+.side-rail-node {
+  position: absolute;
+  left: -3.5px;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(232, 197, 158, 0.62);
+  background: #0b0807;
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px rgba(232, 197, 158, 0.28);
+  will-change: transform;
+}
+
+.side-orb {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  will-change: transform;
+}
+
+.side-orb-left {
+  left: -175px;
+  top: 24%;
+}
+
+.side-orb-right {
+  right: -175px;
+  bottom: 16%;
+}
+
+@media (max-width: 1120px) {
+  .classic-side-ornaments {
+    display: none;
+  }
+}

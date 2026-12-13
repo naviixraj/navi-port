@@ -1500,6 +1500,75 @@
     });
   })();
 
+  // CLASSIC SIDE-MARGIN SCROLL MOTION (Active from Page 2 #identity onwards)
+  (function initClassicSideMotion() {
+    const container = document.getElementById('classic-side-ornaments');
+    const identitySection = document.getElementById('identity');
+    const orbLeft = document.getElementById('side-orb-left');
+    const orbRight = document.getElementById('side-orb-right');
+    const nodeLeft = document.getElementById('side-node-left');
+    const nodeRight = document.getElementById('side-node-right');
+
+    if (!container || !identitySection) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let currentProgress = 0;
+    let targetProgress = 0;
+    let rafActive = false;
+
+    function computeScrollTargets() {
+      const triggerY = Math.max(120, identitySection.offsetTop - window.innerHeight * 0.45);
+      const maxScroll = Math.max(triggerY + 1, document.documentElement.scrollHeight - window.innerHeight);
+      const y = window.scrollY;
+
+      if (y >= triggerY) {
+        container.classList.add('is-active');
+      } else {
+        container.classList.remove('is-active');
+      }
+
+      targetProgress = Math.max(0, Math.min(1, (y - triggerY) / (maxScroll - triggerY)));
+      if (!rafActive) {
+        rafActive = true;
+        window.requestAnimationFrame(render);
+      }
+    }
+
+    function render() {
+      currentProgress += (targetProgress - currentProgress) * 0.085;
+
+      const railTravel = Math.max(160, window.innerHeight - 200);
+      const yLeft = 24 + currentProgress * railTravel;
+      const yRight = 24 + (1 - currentProgress) * railTravel;
+
+      if (nodeLeft) {
+        nodeLeft.style.transform = `translate3d(0, ${yLeft.toFixed(1)}px, 0) rotate(45deg)`;
+      }
+      if (nodeRight) {
+        nodeRight.style.transform = `translate3d(0, ${yRight.toFixed(1)}px, 0) rotate(45deg)`;
+      }
+
+      const rotDeg = currentProgress * 110;
+      const driftY = (currentProgress - 0.5) * 90;
+      if (orbLeft) {
+        orbLeft.style.transform = `translate3d(0, ${driftY.toFixed(1)}px, 0) rotate(${rotDeg.toFixed(2)}deg)`;
+      }
+      if (orbRight) {
+        orbRight.style.transform = `translate3d(0, ${(-driftY).toFixed(1)}px, 0) rotate(${(-rotDeg * 1.15).toFixed(2)}deg)`;
+      }
+
+      if (Math.abs(targetProgress - currentProgress) > 0.0006) {
+        window.requestAnimationFrame(render);
+      } else {
+        rafActive = false;
+      }
+    }
+
+    window.addEventListener('scroll', computeScrollTargets, { passive: true });
+    window.addEventListener('resize', computeScrollTargets, { passive: true });
+    computeScrollTargets();
+  })();
+
   // Start on load
   runCinematicIntro();
 })();

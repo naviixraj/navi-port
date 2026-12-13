@@ -531,6 +531,68 @@
     }
   }
 
+  // PAGE 1 <-> PAGE 2: Auto-snap full-page transition on slight scroll between #hero and #identity
+  const heroSectionEl = document.getElementById('hero');
+  if (heroSectionEl && identitySection) {
+    let isPageSnapping = false;
+    let snapLockTimer = null;
+    let settleTimer = null;
+
+    function snapToY(targetY) {
+      isPageSnapping = true;
+      if (snapLockTimer) window.clearTimeout(snapLockTimer);
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      snapLockTimer = window.setTimeout(() => {
+        isPageSnapping = false;
+      }, 850);
+    }
+
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (document.body.classList.contains('is-loading')) return;
+        if (isPageSnapping) {
+          e.preventDefault();
+          return;
+        }
+
+        const page2Top = identitySection.offsetTop;
+        const y = window.scrollY;
+
+        // Scrolling down from Page 1 -> snap cleanly to full Page 2
+        if (e.deltaY > 6 && y < page2Top - 20) {
+          e.preventDefault();
+          snapToY(page2Top);
+          return;
+        }
+
+        // Scrolling up from top of Page 2 -> snap cleanly back to full Page 1
+        if (e.deltaY < -6 && y > 20 && y <= page2Top + 90) {
+          e.preventDefault();
+          snapToY(0);
+        }
+      },
+      { passive: false }
+    );
+
+    // Fallback for scrollbar/touch/keyboard: if user stops halfway between Page 1 & Page 2, snap to full page
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (isPageSnapping || document.body.classList.contains('is-loading')) return;
+        if (settleTimer) window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(() => {
+          const page2Top = identitySection.offsetTop;
+          const y = window.scrollY;
+          if (y > 24 && y < page2Top - 24) {
+            snapToY(y >= page2Top * 0.25 ? page2Top : 0);
+          }
+        }, 140);
+      },
+      { passive: true }
+    );
+  }
+
   // Start on load
   runCinematicIntro();
 })();

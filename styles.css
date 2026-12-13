@@ -1049,7 +1049,11 @@ a {
 }
 
 .identity-section {
-  min-height: calc(100vh - 68px);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 96px 0 36px;
   border-top: 1px solid var(--border);
 }
 

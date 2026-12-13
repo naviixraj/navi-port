@@ -628,12 +628,17 @@
 
     const COLS = 52;
     const ROWS = 7;
-    const LEVEL_COLORS = ['#f2eee9', '#e8d5c4', '#d9a574', '#9a673c', '#181412'];
-    const EATEN_COLOR = '#faf7f4';
+    // Exact colors from naviixraj README github-contribution-grid-snake-dark.svg
+    const LEVEL_COLORS = ['#161b22', '#01311f', '#034525', '#0f6d31', '#00c647'];
+    const EATEN_COLOR = '#161b22';
+    const CELL_BORDER = 'rgba(255, 255, 255, 0.04)';
+    const SNAKE_COLOR = '#a78bfa';
+    const SNAKE_HEAD_HIGHLIGHT = '#ddd6fe';
 
     // Build deterministic 52-week contribution matrix
     const baseGrid = [];
     const gridDates = [];
+    const colMonths = [];
     const today = new Date();
     const totalCells = COLS * ROWS;
 
@@ -651,6 +656,9 @@
         const d = new Date(today);
         d.setDate(today.getDate() - daysAgo);
         gridDates[c][r] = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        if (r === 0) {
+          colMonths[c] = d.toLocaleDateString('en-US', { month: 'short' });
+        }
 
         const n = seededNoise(idx + 17);
         const wave = Math.sin(c * 0.28) * 0.18 + (c > 36 ? 0.18 : 0);
@@ -788,8 +796,8 @@
     const sCtx = snakeCanvas.getContext('2d');
     const CELL = 14;
     const GAP = 4;
-    const PAD_X = 2;
-    const PAD_Y = 12;
+    const PAD_X = 34;
+    const PAD_Y = 26;
 
     function drawRoundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
@@ -800,6 +808,30 @@
     function drawSnakeScene() {
       sCtx.clearRect(0, 0, snakeCanvas.width, snakeCanvas.height);
 
+      // Month labels along top
+      sCtx.font = '500 10.5px "JetBrains Mono", monospace';
+      sCtx.fillStyle = '#8b949e';
+      sCtx.textAlign = 'left';
+      let lastMonth = '';
+      for (let c = 0; c < COLS; c++) {
+        const m = colMonths[c];
+        if (m && m !== lastMonth) {
+          if (c === 0 || c > 2) {
+            sCtx.fillText(m, PAD_X + c * (CELL + GAP), 14);
+          }
+          lastMonth = m;
+        }
+      }
+
+      // Day-of-week labels on left
+      sCtx.textAlign = 'right';
+      const dayLabels = { 1: 'Mon', 3: 'Wed', 5: 'Fri' };
+      Object.entries(dayLabels).forEach(([rowIdx, label]) => {
+        const y = PAD_Y + Number(rowIdx) * (CELL + GAP) + 10.5;
+        sCtx.fillText(label, PAD_X - 8, y);
+      });
+
+      // Contribution grid cells
       for (let c = 0; c < COLS; c++) {
         for (let r = 0; r < ROWS; r++) {
           const val = grid[c][r];
@@ -807,23 +839,34 @@
           const y = PAD_Y + r * (CELL + GAP);
           sCtx.fillStyle = val === -1 ? EATEN_COLOR : LEVEL_COLORS[commitsToLevel(val)];
           drawRoundRect(sCtx, x, y, CELL, CELL, 3);
+          sCtx.strokeStyle = CELL_BORDER;
+          sCtx.lineWidth = 1;
+          sCtx.stroke();
         }
       }
 
-      // Draw snake from tail to head
+      // Draw purple README snake (#a78bfa) from tail to head
       for (let i = snake.length - 1; i >= 0; i--) {
         const seg = snake[i];
         const x = PAD_X + seg.c * (CELL + GAP);
         const y = PAD_Y + seg.r * (CELL + GAP);
         const ratio = 1 - i / Math.max(snake.length, 1);
         if (i === 0) {
-          sCtx.fillStyle = '#181412';
+          sCtx.save();
+          sCtx.shadowColor = 'rgba(167, 139, 250, 0.55)';
+          sCtx.shadowBlur = 8;
+          sCtx.fillStyle = SNAKE_COLOR;
           drawRoundRect(sCtx, x - 1, y - 1, CELL + 2, CELL + 2, 4);
-          sCtx.fillStyle = '#e8c59e';
+          sCtx.restore();
+          sCtx.fillStyle = SNAKE_HEAD_HIGHLIGHT;
           drawRoundRect(sCtx, x + 4, y + 4, 6, 6, 3);
         } else {
-          sCtx.fillStyle = ratio > 0.5 ? '#8c5a32' : '#c89365';
-          drawRoundRect(sCtx, x + 1, y + 1, CELL - 2, CELL - 2, 3);
+          const inset = Math.round((1 - ratio) * 2.5);
+          sCtx.save();
+          sCtx.globalAlpha = 0.45 + ratio * 0.55;
+          sCtx.fillStyle = SNAKE_COLOR;
+          drawRoundRect(sCtx, x + inset, y + inset, CELL - inset * 2, CELL - inset * 2, 3);
+          sCtx.restore();
         }
       }
     }
@@ -905,6 +948,7 @@
 
     // 30-Day Commit Velocity Spline Chart
     const cCtx = commitCanvas.getContext('2d');
+    const graphSummaryEl = document.getElementById('git-graph-summary');
     const dailyData = [];
     for (let i = 29; i >= 0; i--) {
       const cellIdx = totalCells - 1 - i;
@@ -914,8 +958,16 @@
       d.setDate(today.getDate() - i);
       dailyData.push({
         label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        shortDay: d.getDate() === 1 ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : `${d.getDate()}`,
         count: baseGrid[c][r],
       });
+    }
+
+    const thirtyDayTotal = dailyData.reduce((acc, d) => acc + d.count, 0);
+    const thirtyDayPeak = Math.max(...dailyData.map((d) => d.count));
+    const thirtyDayAvg = (thirtyDayTotal / dailyData.length).toFixed(1);
+    if (graphSummaryEl) {
+      graphSummaryEl.textContent = `${thirtyDayTotal} commits · avg ${thirtyDayAvg}/day · Peak ${thirtyDayPeak}`;
     }
 
     let hoveredDayIdx = -1;
@@ -923,25 +975,34 @@
     function drawCommitGraph() {
       const w = commitCanvas.width;
       const h = commitCanvas.height;
-      const padL = 28;
-      const padR = 16;
-      const padT = 18;
-      const padB = 26;
+      const padL = 36;
+      const padR = 20;
+      const padT = 30;
+      const padB = 32;
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
-      const maxVal = Math.max(6, ...dailyData.map((d) => d.count));
+      const maxVal = Math.max(6, Math.ceil(thirtyDayPeak / 3) * 3);
 
       cCtx.clearRect(0, 0, w, h);
 
-      // Subtle horizontal gridlines
-      cCtx.strokeStyle = 'rgba(11, 8, 7, 0.07)';
-      cCtx.lineWidth = 1;
+      // Horizontal dashed gridlines + Y-axis labels (0, mid, max)
+      cCtx.font = '500 10.5px "JetBrains Mono", monospace';
+      cCtx.textAlign = 'right';
+      cCtx.textBaseline = 'middle';
       for (let g = 0; g <= 3; g++) {
         const gy = padT + (plotH * g) / 3;
+        const val = Math.round(maxVal - (maxVal * g) / 3);
+        cCtx.strokeStyle = g === 3 ? 'rgba(11, 8, 7, 0.18)' : 'rgba(11, 8, 7, 0.08)';
+        cCtx.lineWidth = 1;
+        cCtx.setLineDash(g === 3 ? [] : [3, 4]);
         cCtx.beginPath();
         cCtx.moveTo(padL, gy);
         cCtx.lineTo(w - padR, gy);
         cCtx.stroke();
+        cCtx.setLineDash([]);
+
+        cCtx.fillStyle = '#737373';
+        cCtx.fillText(`${val}`, padL - 8, gy);
       }
 
       const pts = dailyData.map((d, i) => ({
@@ -949,10 +1010,30 @@
         y: padT + plotH - (d.count / maxVal) * plotH,
       }));
 
+      // Vertical day guides & X-axis date labels
+      cCtx.textAlign = 'center';
+      cCtx.textBaseline = 'top';
+      pts.forEach((p, idx) => {
+        const isEdge = idx === 0 || idx === pts.length - 1;
+        const isTick = idx % 6 === 0 || dailyData[idx].shortDay.includes(' ');
+        if (isEdge || isTick) {
+          cCtx.strokeStyle = 'rgba(11, 8, 7, 0.05)';
+          cCtx.lineWidth = 1;
+          cCtx.beginPath();
+          cCtx.moveTo(p.x, padT);
+          cCtx.lineTo(p.x, padT + plotH);
+          cCtx.stroke();
+
+          cCtx.fillStyle = isEdge ? '#181412' : '#737373';
+          const text = isEdge ? dailyData[idx].label : dailyData[idx].shortDay;
+          cCtx.fillText(text, p.x, padT + plotH + 10);
+        }
+      });
+
       // Area gradient
       const areaGrad = cCtx.createLinearGradient(0, padT, 0, padT + plotH);
-      areaGrad.addColorStop(0, 'rgba(200, 147, 101, 0.34)');
-      areaGrad.addColorStop(1, 'rgba(200, 147, 101, 0.01)');
+      areaGrad.addColorStop(0, 'rgba(200, 147, 101, 0.36)');
+      areaGrad.addColorStop(1, 'rgba(200, 147, 101, 0.02)');
 
       cCtx.beginPath();
       cCtx.moveTo(pts[0].x, padT + plotH);
@@ -984,10 +1065,45 @@
       cCtx.lineWidth = 2.4;
       cCtx.stroke();
 
+      // Data point dots
+      let peakIdx = 0;
+      dailyData.forEach((d, idx) => {
+        if (d.count > dailyData[peakIdx].count) peakIdx = idx;
+      });
+
+      pts.forEach((p, idx) => {
+        const isPeak = idx === peakIdx;
+        cCtx.fillStyle = isPeak ? '#8c5a32' : '#fafafa';
+        cCtx.beginPath();
+        cCtx.arc(p.x, p.y, isPeak ? 4 : 2.6, 0, Math.PI * 2);
+        cCtx.fill();
+        cCtx.strokeStyle = '#8c5a32';
+        cCtx.lineWidth = 1.5;
+        cCtx.stroke();
+      });
+
+      // Peak callout pill
+      const peakPt = pts[peakIdx];
+      if (peakPt) {
+        const peakText = `Peak: ${dailyData[peakIdx].count}`;
+        cCtx.font = '600 10px "JetBrains Mono", monospace';
+        const pillW = cCtx.measureText(peakText).width + 14;
+        const pillH = 18;
+        const pillX = Math.max(padL, Math.min(w - padR - pillW, peakPt.x - pillW / 2));
+        const pillY = Math.max(4, peakPt.y - 24);
+
+        cCtx.fillStyle = '#181412';
+        drawRoundRect(cCtx, pillX, pillY, pillW, pillH, 9);
+        cCtx.fillStyle = '#e8c59e';
+        cCtx.textAlign = 'center';
+        cCtx.textBaseline = 'middle';
+        cCtx.fillText(peakText, pillX + pillW / 2, pillY + pillH / 2 + 0.5);
+      }
+
       // Hover crosshair + active dot
       if (hoveredDayIdx >= 0 && pts[hoveredDayIdx]) {
         const hp = pts[hoveredDayIdx];
-        cCtx.strokeStyle = 'rgba(24, 20, 18, 0.25)';
+        cCtx.strokeStyle = 'rgba(24, 20, 18, 0.28)';
         cCtx.setLineDash([3, 3]);
         cCtx.beginPath();
         cCtx.moveTo(hp.x, padT);
@@ -997,7 +1113,7 @@
 
         cCtx.fillStyle = '#181412';
         cCtx.beginPath();
-        cCtx.arc(hp.x, hp.y, 4.5, 0, Math.PI * 2);
+        cCtx.arc(hp.x, hp.y, 4.8, 0, Math.PI * 2);
         cCtx.fill();
         cCtx.strokeStyle = '#e8c59e';
         cCtx.lineWidth = 2;

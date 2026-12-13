@@ -750,8 +750,8 @@
               </div>
             </div>
 
-            <div class="git-canvas-wrap">
-              <canvas id="git-snake-canvas" width="936" height="148" aria-label="Interactive GitHub contribution snake grid"></canvas>
+            <div class="git-canvas-wrap git-snake-wrap">
+              <canvas id="git-snake-canvas" width="968" height="168" aria-label="Interactive GitHub contribution snake grid"></canvas>
               <div id="git-snake-tooltip" class="git-tooltip" aria-hidden="true"></div>
             </div>
           </div>
@@ -761,12 +761,12 @@
             <div class="git-panel git-graph-panel">
               <div class="git-panel-top">
                 <div class="git-panel-title-wrap">
-                  <span class="git-panel-badge">COMMIT VELOCITY // 30 DAYS</span>
-                  <span class="git-panel-sub">Hover the curve to inspect daily commit activity</span>
+                  <span class="git-panel-badge">COMMIT VELOCITY // LAST 30 DAYS</span>
+                  <span class="git-panel-sub" id="git-graph-summary">Daily commits · Hover any point to inspect</span>
                 </div>
               </div>
               <div class="git-canvas-wrap">
-                <canvas id="git-commit-canvas" width="640" height="190" aria-label="30-day Git commit activity graph"></canvas>
+                <canvas id="git-commit-canvas" width="660" height="220" aria-label="30-day Git commit activity graph"></canvas>
                 <div id="git-commit-tooltip" class="git-tooltip" aria-hidden="true"></div>
               </div>
             </div>

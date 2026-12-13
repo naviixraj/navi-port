@@ -2740,11 +2740,11 @@ a {
   border-radius: 2px;
 }
 
-.git-legend i[data-level="0"] { background: #f2eee9; }
-.git-legend i[data-level="1"] { background: #e8d5c4; }
-.git-legend i[data-level="2"] { background: #d9a574; }
-.git-legend i[data-level="3"] { background: #9a673c; }
-.git-legend i[data-level="4"] { background: #181412; }
+.git-legend i[data-level="0"] { background: #161b22; border: 1px solid rgba(255, 255, 255, 0.08); }
+.git-legend i[data-level="1"] { background: #01311f; }
+.git-legend i[data-level="2"] { background: #034525; }
+.git-legend i[data-level="3"] { background: #0f6d31; }
+.git-legend i[data-level="4"] { background: #00c647; }
 
 .git-btn {
   padding: 6px 12px;
@@ -2774,6 +2774,13 @@ a {
   position: relative;
   width: 100%;
   overflow-x: auto;
+}
+
+.git-snake-wrap {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 12px 14px;
 }
 
 #git-snake-canvas,

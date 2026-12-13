@@ -531,6 +531,83 @@
     }
   }
 
+  // Smooth inertial scrolling across the entire page (desktop wheel + navbar anchor links)
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReducedMotion) {
+    let targetScrollY = window.scrollY;
+    let currentScrollY = window.scrollY;
+    let scrollRaf = null;
+    const htmlEl = document.documentElement;
+
+    function getMaxScroll() {
+      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    }
+
+    function stepSmoothScroll() {
+      const diff = targetScrollY - currentScrollY;
+      if (Math.abs(diff) < 0.45) {
+        currentScrollY = targetScrollY;
+        window.scrollTo(0, currentScrollY);
+        htmlEl.style.scrollBehavior = '';
+        scrollRaf = null;
+        return;
+      }
+      currentScrollY += diff * 0.11;
+      window.scrollTo(0, currentScrollY);
+      scrollRaf = window.requestAnimationFrame(stepSmoothScroll);
+    }
+
+    function startSmoothScrollTo(nextY) {
+      targetScrollY = Math.max(0, Math.min(getMaxScroll(), nextY));
+      if (!scrollRaf) {
+        currentScrollY = window.scrollY;
+        htmlEl.style.scrollBehavior = 'auto';
+        scrollRaf = window.requestAnimationFrame(stepSmoothScroll);
+      }
+    }
+
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (document.body.classList.contains('is-loading') || e.ctrlKey) return;
+        e.preventDefault();
+        const delta = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaY;
+        if (!scrollRaf) {
+          targetScrollY = window.scrollY;
+          currentScrollY = window.scrollY;
+        }
+        startSmoothScrollTo(targetScrollY + delta * 0.95);
+      },
+      { passive: false }
+    );
+
+    // Keep state synced if user drags scrollbar or uses keyboard
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollRaf) {
+          currentScrollY = window.scrollY;
+          targetScrollY = window.scrollY;
+        }
+      },
+      { passive: true }
+    );
+
+    // Smoothly glide to section when clicking navbar/anchor links
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('href');
+        if (!id || id === '#') return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        startSmoothScrollTo(target.getBoundingClientRect().top + window.scrollY);
+      });
+    });
+  }
+
   // Start on load
   runCinematicIntro();
 })();

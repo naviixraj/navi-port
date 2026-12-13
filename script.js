@@ -690,6 +690,12 @@
 
     let yearlyTotalOverride = null;
     let activeStreakOverride = null;
+    let targetRepos = null;
+    let targetTotal = 0;
+    let targetStreak = 0;
+    let activityVisited = false;
+    let statsAnimatedOnce = false;
+    let initialSyncSettled = false;
 
     let snake = [
       { c: 4, r: 3 },
@@ -706,7 +712,7 @@
       return 4;
     }
 
-    function updateSummaryStats() {
+    function computeGridStats() {
       let yearlyTotal = 0;
       let curStreak = 0;
       let maxStreak = 0;
@@ -722,11 +728,58 @@
           }
         }
       }
-      const displayTotal = yearlyTotalOverride !== null ? yearlyTotalOverride : yearlyTotal;
-      const displayStreak = activeStreakOverride !== null ? activeStreakOverride : maxStreak;
-      if (totalEl) totalEl.textContent = `${displayTotal.toLocaleString()}`;
-      if (streakEl) streakEl.textContent = `${displayStreak}d`;
+      targetTotal = yearlyTotalOverride !== null ? yearlyTotalOverride : yearlyTotal;
+      targetStreak = activeStreakOverride !== null ? activeStreakOverride : maxStreak;
+    }
+
+    function renderStatValues() {
+      if (reposEl) reposEl.textContent = targetRepos !== null ? `${targetRepos}` : '12+';
+      if (totalEl) totalEl.textContent = `${targetTotal.toLocaleString()}`;
+      if (streakEl) streakEl.textContent = `${targetStreak}d`;
       if (eatenEl) eatenEl.textContent = `${eatenCount}`;
+    }
+
+    function animateStatCounter(el, toVal, suffix, useLocale, duration) {
+      if (!el) return;
+      const startTime = performance.now();
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(toVal * eased);
+        el.textContent = `${useLocale ? current.toLocaleString() : current}${suffix}`;
+        if (progress < 1) {
+          window.requestAnimationFrame(tick);
+        }
+      }
+      window.requestAnimationFrame(tick);
+    }
+
+    function maybeRunFirstVisitCountUp() {
+      if (statsAnimatedOnce) {
+        renderStatValues();
+        return;
+      }
+      if (!activityVisited || !initialSyncSettled) {
+        if (reposEl) reposEl.textContent = '0';
+        if (totalEl) totalEl.textContent = '0';
+        if (streakEl) streakEl.textContent = '0d';
+        return;
+      }
+      statsAnimatedOnce = true;
+      if (targetRepos !== null) {
+        animateStatCounter(reposEl, targetRepos, '', false, 900);
+      } else if (reposEl) {
+        reposEl.textContent = '12+';
+      }
+      animateStatCounter(totalEl, targetTotal, '', true, 1250);
+      animateStatCounter(streakEl, targetStreak, 'd', false, 950);
+    }
+
+    function updateSummaryStats() {
+      computeGridStats();
+      if (eatenEl) eatenEl.textContent = `${eatenCount}`;
+      maybeRunFirstVisitCountUp();
     }
 
     function findNearestCommitTarget(head) {
@@ -1273,10 +1326,8 @@
       const contrib = contribRes.status === 'fulfilled' ? contribRes.value : null;
       const events = eventsRes.status === 'fulfilled' ? eventsRes.value : null;
 
-      if (user && reposEl && typeof user.public_repos === 'number') {
-        reposEl.textContent = `${user.public_repos}`;
-      } else if (reposEl && reposEl.textContent === '—') {
-        reposEl.textContent = '12+';
+      if (user && typeof user.public_repos === 'number') {
+        targetRepos = user.public_repos;
       }
 
       // Build map of live PushEvent counts by local YYYY-MM-DD for instant updates
@@ -1332,11 +1383,13 @@
         }));
         activeStreakOverride = computeActiveStreak(mergedList);
 
-        updateSummaryStats();
         rebuildDailyData();
         drawSnakeScene();
         drawCommitGraph();
       }
+
+      initialSyncSettled = true;
+      updateSummaryStats();
 
       const syncTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
       if (Array.isArray(events) && events.length > 0) {
@@ -1350,6 +1403,25 @@
     }
 
     syncGitHubActivity();
+
+    // Animate Repositories, Yearly Contributions, and Active Streak from 0 on first visit only
+    const activitySection = document.getElementById('activity');
+    if (activitySection && 'IntersectionObserver' in window) {
+      const statsObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            activityVisited = true;
+            maybeRunFirstVisitCountUp();
+            statsObserver.disconnect();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      statsObserver.observe(activitySection);
+    } else {
+      activityVisited = true;
+      maybeRunFirstVisitCountUp();
+    }
 
     // Auto-sync every 60s and when returning to the browser tab
     window.setInterval(syncGitHubActivity, 60000);

@@ -2076,47 +2076,60 @@ a {
 
 /* Back Face Details */
 .id-magstripe {
-  margin-top: 28px;
+  position: relative;
+  z-index: 3;
+  margin-top: 26px;
   width: 100%;
-  height: 40px;
+  height: 36px;
   background: linear-gradient(180deg, #020203 0%, #27272a 50%, #020203 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .id-back-body {
+  position: relative;
+  z-index: 3;
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 16px 22px 16px;
+  padding: 14px 22px 14px;
 }
 
 .id-back-top {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   letter-spacing: 0.1em;
   color: #a1a1aa;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .id-back-year {
   color: #e8c59e;
 }
 
+.id-back-headline {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: #fafafa;
+  margin-bottom: 8px;
+}
+
 .id-back-bio {
-  font-size: 0.78rem;
-  line-height: 1.48;
-  color: #d4d4d8;
-  margin-bottom: 14px;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #a1a1aa;
+  margin-bottom: 11px;
 }
 
 .id-back-specs {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 11px 0;
+  gap: 6px;
+  padding: 9px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -2125,12 +2138,12 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
 }
 
 .id-spec-row span:first-child {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   letter-spacing: 0.08em;
   color: #71717a;
 }
@@ -2141,7 +2154,7 @@ a {
 }
 
 .id-spec-accent {
-  color: #f472b6 !important;
+  color: #e8c59e !important;
 }
 
 .id-back-bottom {

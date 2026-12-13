@@ -508,6 +508,29 @@
     syncNavbar();
   }
 
+  // PAGE 2: Drop hanging ID card smoothly from top when #identity comes into view
+  const identitySection = document.getElementById('identity');
+  const heroIdStage = document.getElementById('hero-id-stage');
+  if (identitySection && heroIdStage) {
+    if ('IntersectionObserver' in window) {
+      const idObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              heroIdStage.classList.add('is-inview');
+            } else if (window.scrollY < identitySection.offsetTop * 0.4) {
+              heroIdStage.classList.remove('is-inview');
+            }
+          });
+        },
+        { threshold: 0.16 }
+      );
+      idObserver.observe(identitySection);
+    } else {
+      heroIdStage.classList.add('is-inview');
+    }
+  }
+
   // Start on load
   runCinematicIntro();
 })();

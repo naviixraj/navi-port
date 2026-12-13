@@ -531,27 +531,66 @@
     }
   }
 
-  // PAGE 1 <-> PAGE 2: Auto-snap full-page transition on slight scroll between #hero and #identity
+  // PAGE 1 <-> PAGE 2: Butter-smooth custom rAF transition with zero jerk
   const heroSectionEl = document.getElementById('hero');
   if (heroSectionEl && identitySection) {
     let isPageSnapping = false;
-    let snapLockTimer = null;
+    let snapCooldownUntil = 0;
     let settleTimer = null;
+    let snapRafId = null;
 
-    function snapToY(targetY) {
-      isPageSnapping = true;
-      if (snapLockTimer) window.clearTimeout(snapLockTimer);
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-      snapLockTimer = window.setTimeout(() => {
+    function easeInOutQuint(x) {
+      return x < 0.5 ? 16 * x * x * x * x * x : 1 - Math.pow(-2 * x + 2, 5) / 2;
+    }
+
+    function snapToY(targetY, duration = 880) {
+      if (snapRafId) window.cancelAnimationFrame(snapRafId);
+      if (settleTimer) {
+        window.clearTimeout(settleTimer);
+        settleTimer = null;
+      }
+
+      const startY = window.scrollY;
+      const delta = targetY - startY;
+      if (Math.abs(delta) < 2) {
+        window.scrollTo(0, targetY);
         isPageSnapping = false;
-      }, 850);
+        return;
+      }
+
+      isPageSnapping = true;
+      const htmlEl = document.documentElement;
+      const prevScrollBehavior = htmlEl.style.scrollBehavior;
+      htmlEl.style.scrollBehavior = 'auto';
+
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const eased = easeInOutQuint(progress);
+        window.scrollTo(0, startY + delta * eased);
+
+        if (progress < 1) {
+          snapRafId = window.requestAnimationFrame(step);
+        } else {
+          snapRafId = null;
+          htmlEl.style.scrollBehavior = prevScrollBehavior;
+          isPageSnapping = false;
+          // Absorb trailing trackpad momentum so it never bounces back
+          snapCooldownUntil = performance.now() + 320;
+        }
+      }
+
+      snapRafId = window.requestAnimationFrame(step);
     }
 
     window.addEventListener(
       'wheel',
       (e) => {
         if (document.body.classList.contains('is-loading')) return;
-        if (isPageSnapping) {
+        const now = performance.now();
+        if (isPageSnapping || now < snapCooldownUntil) {
           e.preventDefault();
           return;
         }
@@ -559,35 +598,35 @@
         const page2Top = identitySection.offsetTop;
         const y = window.scrollY;
 
-        // Scrolling down from Page 1 -> snap cleanly to full Page 2
-        if (e.deltaY > 6 && y < page2Top - 20) {
+        // Scrolling down from Page 1 -> glide smoothly to full Page 2
+        if (e.deltaY > 4 && y < page2Top - 16) {
           e.preventDefault();
-          snapToY(page2Top);
+          snapToY(page2Top, 880);
           return;
         }
 
-        // Scrolling up from top of Page 2 -> snap cleanly back to full Page 1
-        if (e.deltaY < -6 && y > 20 && y <= page2Top + 90) {
+        // Scrolling up from top of Page 2 -> glide smoothly back to full Page 1
+        if (e.deltaY < -4 && y > 16 && y <= page2Top + 90) {
           e.preventDefault();
-          snapToY(0);
+          snapToY(0, 880);
         }
       },
       { passive: false }
     );
 
-    // Fallback for scrollbar/touch/keyboard: if user stops halfway between Page 1 & Page 2, snap to full page
+    // Fallback for scrollbar/touch/keyboard: if user stops halfway between Page 1 & Page 2, glide cleanly
     window.addEventListener(
       'scroll',
       () => {
-        if (isPageSnapping || document.body.classList.contains('is-loading')) return;
+        if (isPageSnapping || performance.now() < snapCooldownUntil || document.body.classList.contains('is-loading')) return;
         if (settleTimer) window.clearTimeout(settleTimer);
         settleTimer = window.setTimeout(() => {
           const page2Top = identitySection.offsetTop;
           const y = window.scrollY;
           if (y > 24 && y < page2Top - 24) {
-            snapToY(y >= page2Top * 0.25 ? page2Top : 0);
+            snapToY(y >= page2Top * 0.35 ? page2Top : 0, 720);
           }
-        }, 140);
+        }, 160);
       },
       { passive: true }
     );

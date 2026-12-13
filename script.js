@@ -508,7 +508,7 @@
     syncNavbar();
   }
 
-  // PAGE 2: Drop hanging ID card smoothly from top when #identity comes into view
+  // PAGE 2: Drop hanging ID card from top every time #identity occupies >= 3/4 of the screen
   const identitySection = document.getElementById('identity');
   const heroIdStage = document.getElementById('hero-id-stage');
   if (identitySection && heroIdStage) {
@@ -516,14 +516,14 @@
       const idObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
+            if (entry.intersectionRatio >= 0.75) {
               heroIdStage.classList.add('is-inview');
-            } else if (window.scrollY < identitySection.offsetTop * 0.35) {
+            } else if (entry.intersectionRatio <= 0.15) {
               heroIdStage.classList.remove('is-inview');
             }
           });
         },
-        { threshold: 0.52 }
+        { threshold: [0.15, 0.75] }
       );
       idObserver.observe(identitySection);
     } else {

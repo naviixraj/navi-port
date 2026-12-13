@@ -1314,9 +1314,9 @@ a {
   grid-column: 3;
   grid-row: 1;
   align-self: start;
-  justify-self: end;
+  justify-self: start;
   width: 100%;
-  max-width: 360px;
+  max-width: 350px;
   padding-top: 12px;
   display: flex;
   flex-direction: column;

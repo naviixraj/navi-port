@@ -683,6 +683,106 @@
           </div>
         </div>
       </section>
+
+      <!-- GitHub Activity: Interactive Contribution Snake & Commit Graph -->
+      <section id="activity" class="section activity-section">
+        <div class="container">
+          <div class="section-header activity-header">
+            <div>
+              <span class="section-eyebrow">03 / GIT ACTIVITY</span>
+              <h2 class="section-title">Contributions &amp; Commit Graph</h2>
+            </div>
+            <a
+              href="https://github.com/naviixraj"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="git-profile-link"
+            >
+              <span>@naviixraj</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Live Stats Strip -->
+          <div class="git-stats-bar reveal-item">
+            <div class="git-stat">
+              <span class="git-stat-label">REPOSITORIES</span>
+              <span class="git-stat-val" id="git-stat-repos">—</span>
+            </div>
+            <div class="git-stat">
+              <span class="git-stat-label">YEARLY CONTRIBUTIONS</span>
+              <span class="git-stat-val" id="git-stat-total">—</span>
+            </div>
+            <div class="git-stat">
+              <span class="git-stat-label">ACTIVE STREAK</span>
+              <span class="git-stat-val" id="git-stat-streak">—</span>
+            </div>
+            <div class="git-stat">
+              <span class="git-stat-label">SNAKE EATEN</span>
+              <span class="git-stat-val" id="git-stat-eaten">0</span>
+            </div>
+          </div>
+
+          <!-- Interactive Contribution Snake Panel -->
+          <div class="git-panel reveal-item">
+            <div class="git-panel-top">
+              <div class="git-panel-title-wrap">
+                <span class="git-panel-badge">INTERACTIVE SNAKE</span>
+                <span class="git-panel-sub">Hover any cell for details · Click a cell to steer the snake</span>
+              </div>
+
+              <div class="git-controls">
+                <div class="git-legend" aria-hidden="true">
+                  <span>Less</span>
+                  <i data-level="0"></i>
+                  <i data-level="1"></i>
+                  <i data-level="2"></i>
+                  <i data-level="3"></i>
+                  <i data-level="4"></i>
+                  <span>More</span>
+                </div>
+                <button type="button" id="snake-toggle-btn" class="git-btn is-active">Pause</button>
+                <button type="button" id="snake-speed-btn" class="git-btn">1×</button>
+                <button type="button" id="snake-reset-btn" class="git-btn">Reset</button>
+              </div>
+            </div>
+
+            <div class="git-canvas-wrap">
+              <canvas id="git-snake-canvas" width="936" height="148" aria-label="Interactive GitHub contribution snake grid"></canvas>
+              <div id="git-snake-tooltip" class="git-tooltip" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Commit Velocity Graph + Recent Commits Feed -->
+          <div class="git-bottom-grid reveal-item">
+            <div class="git-panel git-graph-panel">
+              <div class="git-panel-top">
+                <div class="git-panel-title-wrap">
+                  <span class="git-panel-badge">COMMIT VELOCITY // 30 DAYS</span>
+                  <span class="git-panel-sub">Hover the curve to inspect daily commit activity</span>
+                </div>
+              </div>
+              <div class="git-canvas-wrap">
+                <canvas id="git-commit-canvas" width="640" height="190" aria-label="30-day Git commit activity graph"></canvas>
+                <div id="git-commit-tooltip" class="git-tooltip" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="git-panel git-feed-panel">
+              <div class="git-panel-top">
+                <div class="git-panel-title-wrap">
+                  <span class="git-panel-badge">RECENT PUSHES</span>
+                  <span class="git-panel-sub" id="git-feed-status">Syncing @naviixraj…</span>
+                </div>
+              </div>
+              <ul id="git-recent-feed" class="git-feed-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer / Contact -->

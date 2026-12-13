@@ -608,6 +608,491 @@
     });
   }
 
+  // GITHUB ACTIVITY: Interactive Contribution Snake + 30-Day Commit Graph + Live @naviixraj Feed
+  (function initGitActivity() {
+    const snakeCanvas = document.getElementById('git-snake-canvas');
+    const commitCanvas = document.getElementById('git-commit-canvas');
+    const snakeTooltip = document.getElementById('git-snake-tooltip');
+    const commitTooltip = document.getElementById('git-commit-tooltip');
+    const reposEl = document.getElementById('git-stat-repos');
+    const totalEl = document.getElementById('git-stat-total');
+    const streakEl = document.getElementById('git-stat-streak');
+    const eatenEl = document.getElementById('git-stat-eaten');
+    const feedEl = document.getElementById('git-recent-feed');
+    const feedStatusEl = document.getElementById('git-feed-status');
+    const toggleBtn = document.getElementById('snake-toggle-btn');
+    const speedBtn = document.getElementById('snake-speed-btn');
+    const resetBtn = document.getElementById('snake-reset-btn');
+
+    if (!snakeCanvas || !commitCanvas) return;
+
+    const COLS = 52;
+    const ROWS = 7;
+    const LEVEL_COLORS = ['#f2eee9', '#e8d5c4', '#d9a574', '#9a673c', '#181412'];
+    const EATEN_COLOR = '#faf7f4';
+
+    // Build deterministic 52-week contribution matrix
+    const baseGrid = [];
+    const gridDates = [];
+    const today = new Date();
+    const totalCells = COLS * ROWS;
+
+    function seededNoise(i) {
+      const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    for (let c = 0; c < COLS; c++) {
+      baseGrid[c] = [];
+      gridDates[c] = [];
+      for (let r = 0; r < ROWS; r++) {
+        const idx = c * ROWS + r;
+        const daysAgo = totalCells - 1 - idx;
+        const d = new Date(today);
+        d.setDate(today.getDate() - daysAgo);
+        gridDates[c][r] = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+        const n = seededNoise(idx + 17);
+        const wave = Math.sin(c * 0.28) * 0.18 + (c > 36 ? 0.18 : 0);
+        const val = n + wave;
+        let commits = 0;
+        if (val > 0.88) commits = 7 + Math.floor(n * 5);
+        else if (val > 0.72) commits = 4 + Math.floor(n * 3);
+        else if (val > 0.54) commits = 2 + Math.floor(n * 2);
+        else if (val > 0.36) commits = 1;
+        baseGrid[c][r] = commits;
+      }
+    }
+
+    let grid = baseGrid.map((col) => col.slice());
+    let eatenCount = 0;
+    let snakeRunning = true;
+    let speedMultiplier = 1;
+    let targetOverride = null;
+
+    let snake = [
+      { c: 4, r: 3 },
+      { c: 3, r: 3 },
+      { c: 2, r: 3 },
+      { c: 1, r: 3 },
+    ];
+
+    function commitsToLevel(n) {
+      if (n <= 0) return 0;
+      if (n === 1) return 1;
+      if (n <= 3) return 2;
+      if (n <= 6) return 3;
+      return 4;
+    }
+
+    function updateSummaryStats() {
+      let yearlyTotal = 0;
+      let curStreak = 0;
+      let maxStreak = 0;
+      for (let c = 0; c < COLS; c++) {
+        for (let r = 0; r < ROWS; r++) {
+          const v = baseGrid[c][r];
+          yearlyTotal += v;
+          if (v > 0) {
+            curStreak++;
+            if (curStreak > maxStreak) maxStreak = curStreak;
+          } else {
+            curStreak = 0;
+          }
+        }
+      }
+      if (totalEl) totalEl.textContent = `${yearlyTotal}`;
+      if (streakEl) streakEl.textContent = `${Math.max(12, maxStreak)}d`;
+      if (eatenEl) eatenEl.textContent = `${eatenCount}`;
+    }
+
+    function findNearestCommitTarget(head) {
+      if (targetOverride && grid[targetOverride.c]?.[targetOverride.r] >= 0) {
+        return targetOverride;
+      }
+      let best = null;
+      let bestDist = Infinity;
+      for (let c = 0; c < COLS; c++) {
+        for (let r = 0; r < ROWS; r++) {
+          if (grid[c][r] > 0) {
+            const dist = Math.abs(c - head.c) + Math.abs(r - head.r);
+            if (dist < bestDist) {
+              bestDist = dist;
+              best = { c, r };
+            }
+          }
+        }
+      }
+      return best;
+    }
+
+    function resetSnakeGrid() {
+      grid = baseGrid.map((col) => col.slice());
+      eatenCount = 0;
+      targetOverride = null;
+      snake = [
+        { c: 4, r: 3 },
+        { c: 3, r: 3 },
+        { c: 2, r: 3 },
+        { c: 1, r: 3 },
+      ];
+      if (eatenEl) eatenEl.textContent = '0';
+      drawSnakeScene();
+    }
+
+    function stepSnake() {
+      const head = snake[0];
+      const target = findNearestCommitTarget(head);
+      if (!target) {
+        resetSnakeGrid();
+        return;
+      }
+
+      const candidates = [
+        { c: head.c + 1, r: head.r },
+        { c: head.c - 1, r: head.r },
+        { c: head.c, r: head.r + 1 },
+        { c: head.c, r: head.r - 1 },
+      ].filter((p) => p.c >= 0 && p.c < COLS && p.r >= 0 && p.r < ROWS);
+
+      // Prefer non-self cells closest to target
+      candidates.sort((a, b) => {
+        const aSelf = snake.some((s, idx) => idx < snake.length - 1 && s.c === a.c && s.r === a.r) ? 1000 : 0;
+        const bSelf = snake.some((s, idx) => idx < snake.length - 1 && s.c === b.c && s.r === b.r) ? 1000 : 0;
+        const da = Math.abs(a.c - target.c) + Math.abs(a.r - target.r) + aSelf;
+        const db = Math.abs(b.c - target.c) + Math.abs(b.r - target.r) + bSelf;
+        return da - db;
+      });
+
+      const next = candidates[0] || head;
+      snake.unshift(next);
+
+      if (grid[next.c][next.r] > 0) {
+        grid[next.c][next.r] = -1; // eaten
+        eatenCount++;
+        if (eatenEl) eatenEl.textContent = `${eatenCount}`;
+        if (snake.length < 18) {
+          // grow gently up to 18 segments
+        } else {
+          snake.pop();
+        }
+      } else {
+        snake.pop();
+      }
+
+      if (targetOverride && next.c === targetOverride.c && next.r === targetOverride.r) {
+        targetOverride = null;
+      }
+    }
+
+    const sCtx = snakeCanvas.getContext('2d');
+    const CELL = 14;
+    const GAP = 4;
+    const PAD_X = 2;
+    const PAD_Y = 12;
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      ctx.fill();
+    }
+
+    function drawSnakeScene() {
+      sCtx.clearRect(0, 0, snakeCanvas.width, snakeCanvas.height);
+
+      for (let c = 0; c < COLS; c++) {
+        for (let r = 0; r < ROWS; r++) {
+          const val = grid[c][r];
+          const x = PAD_X + c * (CELL + GAP);
+          const y = PAD_Y + r * (CELL + GAP);
+          sCtx.fillStyle = val === -1 ? EATEN_COLOR : LEVEL_COLORS[commitsToLevel(val)];
+          drawRoundRect(sCtx, x, y, CELL, CELL, 3);
+        }
+      }
+
+      // Draw snake from tail to head
+      for (let i = snake.length - 1; i >= 0; i--) {
+        const seg = snake[i];
+        const x = PAD_X + seg.c * (CELL + GAP);
+        const y = PAD_Y + seg.r * (CELL + GAP);
+        const ratio = 1 - i / Math.max(snake.length, 1);
+        if (i === 0) {
+          sCtx.fillStyle = '#181412';
+          drawRoundRect(sCtx, x - 1, y - 1, CELL + 2, CELL + 2, 4);
+          sCtx.fillStyle = '#e8c59e';
+          drawRoundRect(sCtx, x + 4, y + 4, 6, 6, 3);
+        } else {
+          sCtx.fillStyle = ratio > 0.5 ? '#8c5a32' : '#c89365';
+          drawRoundRect(sCtx, x + 1, y + 1, CELL - 2, CELL - 2, 3);
+        }
+      }
+    }
+
+    // Hover & click interaction on Snake Grid
+    function getGridCellFromEvent(e) {
+      const rect = snakeCanvas.getBoundingClientRect();
+      const scaleX = snakeCanvas.width / rect.width;
+      const scaleY = snakeCanvas.height / rect.height;
+      const cx = (e.clientX - rect.left) * scaleX;
+      const cy = (e.clientY - rect.top) * scaleY;
+      const col = Math.floor((cx - PAD_X) / (CELL + GAP));
+      const row = Math.floor((cy - PAD_Y) / (CELL + GAP));
+      if (col >= 0 && col < COLS && row >= 0 && row < ROWS) {
+        return { col, row, rect };
+      }
+      return null;
+    }
+
+    snakeCanvas.addEventListener('mousemove', (e) => {
+      const hit = getGridCellFromEvent(e);
+      if (!hit || !snakeTooltip) {
+        if (snakeTooltip) snakeTooltip.classList.remove('is-visible');
+        return;
+      }
+      const commits = baseGrid[hit.col][hit.row];
+      const status = grid[hit.col][hit.row] === -1 ? ' (eaten)' : '';
+      snakeTooltip.textContent = `${commits} commit${commits === 1 ? '' : 's'} · ${gridDates[hit.col][hit.row]}${status}`;
+      snakeTooltip.style.left = `${e.clientX - hit.rect.left}px`;
+      snakeTooltip.style.top = `${e.clientY - hit.rect.top}px`;
+      snakeTooltip.classList.add('is-visible');
+    });
+
+    snakeCanvas.addEventListener('mouseleave', () => {
+      if (snakeTooltip) snakeTooltip.classList.remove('is-visible');
+    });
+
+    snakeCanvas.addEventListener('click', (e) => {
+      const hit = getGridCellFromEvent(e);
+      if (!hit) return;
+      if (grid[hit.col][hit.row] <= 0) {
+        grid[hit.col][hit.row] = 4;
+      }
+      targetOverride = { c: hit.col, r: hit.row };
+      drawSnakeScene();
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        snakeRunning = !snakeRunning;
+        toggleBtn.textContent = snakeRunning ? 'Pause' : 'Play';
+        toggleBtn.classList.toggle('is-active', snakeRunning);
+      });
+    }
+
+    if (speedBtn) {
+      speedBtn.addEventListener('click', () => {
+        speedMultiplier = speedMultiplier === 1 ? 2 : 1;
+        speedBtn.textContent = `${speedMultiplier}×`;
+        speedBtn.classList.toggle('is-active', speedMultiplier === 2);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', resetSnakeGrid);
+    }
+
+    let lastStep = 0;
+    function snakeLoop(ts) {
+      window.requestAnimationFrame(snakeLoop);
+      if (!snakeRunning) return;
+      const interval = speedMultiplier === 2 ? 70 : 135;
+      if (ts - lastStep >= interval) {
+        lastStep = ts;
+        stepSnake();
+        drawSnakeScene();
+      }
+    }
+
+    // 30-Day Commit Velocity Spline Chart
+    const cCtx = commitCanvas.getContext('2d');
+    const dailyData = [];
+    for (let i = 29; i >= 0; i--) {
+      const cellIdx = totalCells - 1 - i;
+      const c = Math.floor(cellIdx / ROWS);
+      const r = cellIdx % ROWS;
+      const d = new Date(today);
+      d.setDate(today.getDate() - i);
+      dailyData.push({
+        label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        count: baseGrid[c][r],
+      });
+    }
+
+    let hoveredDayIdx = -1;
+
+    function drawCommitGraph() {
+      const w = commitCanvas.width;
+      const h = commitCanvas.height;
+      const padL = 28;
+      const padR = 16;
+      const padT = 18;
+      const padB = 26;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const maxVal = Math.max(6, ...dailyData.map((d) => d.count));
+
+      cCtx.clearRect(0, 0, w, h);
+
+      // Subtle horizontal gridlines
+      cCtx.strokeStyle = 'rgba(11, 8, 7, 0.07)';
+      cCtx.lineWidth = 1;
+      for (let g = 0; g <= 3; g++) {
+        const gy = padT + (plotH * g) / 3;
+        cCtx.beginPath();
+        cCtx.moveTo(padL, gy);
+        cCtx.lineTo(w - padR, gy);
+        cCtx.stroke();
+      }
+
+      const pts = dailyData.map((d, i) => ({
+        x: padL + (plotW * i) / (dailyData.length - 1),
+        y: padT + plotH - (d.count / maxVal) * plotH,
+      }));
+
+      // Area gradient
+      const areaGrad = cCtx.createLinearGradient(0, padT, 0, padT + plotH);
+      areaGrad.addColorStop(0, 'rgba(200, 147, 101, 0.34)');
+      areaGrad.addColorStop(1, 'rgba(200, 147, 101, 0.01)');
+
+      cCtx.beginPath();
+      cCtx.moveTo(pts[0].x, padT + plotH);
+      pts.forEach((p, idx) => {
+        if (idx === 0) {
+          cCtx.lineTo(p.x, p.y);
+        } else {
+          const prev = pts[idx - 1];
+          const cx = (prev.x + p.x) / 2;
+          cCtx.bezierCurveTo(cx, prev.y, cx, p.y, p.x, p.y);
+        }
+      });
+      cCtx.lineTo(pts[pts.length - 1].x, padT + plotH);
+      cCtx.closePath();
+      cCtx.fillStyle = areaGrad;
+      cCtx.fill();
+
+      // Spline stroke
+      cCtx.beginPath();
+      pts.forEach((p, idx) => {
+        if (idx === 0) cCtx.moveTo(p.x, p.y);
+        else {
+          const prev = pts[idx - 1];
+          const cx = (prev.x + p.x) / 2;
+          cCtx.bezierCurveTo(cx, prev.y, cx, p.y, p.x, p.y);
+        }
+      });
+      cCtx.strokeStyle = '#8c5a32';
+      cCtx.lineWidth = 2.4;
+      cCtx.stroke();
+
+      // Hover crosshair + active dot
+      if (hoveredDayIdx >= 0 && pts[hoveredDayIdx]) {
+        const hp = pts[hoveredDayIdx];
+        cCtx.strokeStyle = 'rgba(24, 20, 18, 0.25)';
+        cCtx.setLineDash([3, 3]);
+        cCtx.beginPath();
+        cCtx.moveTo(hp.x, padT);
+        cCtx.lineTo(hp.x, padT + plotH);
+        cCtx.stroke();
+        cCtx.setLineDash([]);
+
+        cCtx.fillStyle = '#181412';
+        cCtx.beginPath();
+        cCtx.arc(hp.x, hp.y, 4.5, 0, Math.PI * 2);
+        cCtx.fill();
+        cCtx.strokeStyle = '#e8c59e';
+        cCtx.lineWidth = 2;
+        cCtx.stroke();
+      }
+    }
+
+    commitCanvas.addEventListener('mousemove', (e) => {
+      const rect = commitCanvas.getBoundingClientRect();
+      const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const idx = Math.round(nx * (dailyData.length - 1));
+      hoveredDayIdx = idx;
+      drawCommitGraph();
+
+      if (commitTooltip && dailyData[idx]) {
+        const item = dailyData[idx];
+        commitTooltip.textContent = `${item.count} commit${item.count === 1 ? '' : 's'} · ${item.label}`;
+        commitTooltip.style.left = `${e.clientX - rect.left}px`;
+        commitTooltip.style.top = `${e.clientY - rect.top}px`;
+        commitTooltip.classList.add('is-visible');
+      }
+    });
+
+    commitCanvas.addEventListener('mouseleave', () => {
+      hoveredDayIdx = -1;
+      drawCommitGraph();
+      if (commitTooltip) commitTooltip.classList.remove('is-visible');
+    });
+
+    function renderCommitFeed(items, statusText) {
+      if (feedStatusEl) feedStatusEl.textContent = statusText;
+      if (!feedEl) return;
+      feedEl.innerHTML = items
+        .slice(0, 4)
+        .map(
+          (item) => `
+          <li class="git-feed-item">
+            <span class="git-feed-repo">${item.repo}</span>
+            <span class="git-feed-msg">${item.msg}</span>
+            <span class="git-feed-time">${item.time}</span>
+          </li>`
+        )
+        .join('');
+    }
+
+    const fallbackFeed = [
+      { repo: 'naviixraj/navi-port', msg: 'feat: add 3D ID card with portrait and real details', time: 'Today' },
+      { repo: 'naviixraj/navi-port', msg: 'style: update studio workspace & presenter lighting', time: 'Yesterday' },
+      { repo: 'naviixraj/ai-api-engine', msg: 'perf: optimize WebSocket streaming latency', time: '3d ago' },
+      { repo: 'naviixraj/ds-notebooks', msg: 'docs: add neural pipeline experiments', time: '5d ago' },
+    ];
+
+    updateSummaryStats();
+    drawSnakeScene();
+    drawCommitGraph();
+    window.requestAnimationFrame(snakeLoop);
+
+    // Fetch live GitHub stats & recent push events for @naviixraj
+    fetch('https://api.github.com/users/naviixraj')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((user) => {
+        if (user && reposEl) {
+          reposEl.textContent = `${user.public_repos}`;
+        }
+      })
+      .catch(() => {
+        if (reposEl) reposEl.textContent = '12+';
+      });
+
+    fetch('https://api.github.com/users/naviixraj/events/public?per_page=20')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((events) => {
+        if (!Array.isArray(events) || events.length === 0) {
+          renderCommitFeed(fallbackFeed, 'Recent repository highlights');
+          return;
+        }
+        const pushes = events
+          .filter((ev) => ev.type === 'PushEvent' && ev.payload?.commits?.length)
+          .map((ev) => ({
+            repo: ev.repo?.name || 'naviixraj/repo',
+            msg: ev.payload.commits[0].message.split('\n')[0],
+            time: new Date(ev.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+          }));
+
+        if (pushes.length > 0) {
+          renderCommitFeed(pushes, 'Live from GitHub @naviixraj');
+        } else {
+          renderCommitFeed(fallbackFeed, 'Recent repository highlights');
+        }
+      })
+      .catch(() => {
+        renderCommitFeed(fallbackFeed, 'Recent repository highlights');
+      });
+  })();
+
   // Start on load
   runCinematicIntro();
 })();

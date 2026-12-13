@@ -782,43 +782,61 @@
       maybeRunFirstVisitCountUp();
     }
 
-    function findNearestCommitTarget(head) {
-      if (targetOverride && grid[targetOverride.c]?.[targetOverride.r] >= 0) {
+    let autoTarget = null;
+
+    function pickCommitTarget(head) {
+      if (targetOverride && grid[targetOverride.c]?.[targetOverride.r] > 0) {
         return targetOverride;
       }
-      let best = null;
-      let bestDist = Infinity;
+      if (autoTarget && grid[autoTarget.c]?.[autoTarget.r] > 0) {
+        return autoTarget;
+      }
+
+      const available = [];
       for (let c = 0; c < COLS; c++) {
         for (let r = 0; r < ROWS; r++) {
           if (grid[c][r] > 0) {
-            const dist = Math.abs(c - head.c) + Math.abs(r - head.r);
-            if (dist < bestDist) {
-              bestDist = dist;
-              best = { c, r };
-            }
+            available.push({ c, r, dist: Math.abs(c - head.c) + Math.abs(r - head.r) });
           }
         }
       }
-      return best;
+      if (available.length === 0) return null;
+
+      // 30% chance to roam to any random commit on the board; otherwise pick randomly from top 6 nearest
+      if (Math.random() < 0.3) {
+        autoTarget = available[Math.floor(Math.random() * available.length)];
+      } else {
+        available.sort((a, b) => a.dist - b.dist);
+        const poolSize = Math.min(6, available.length);
+        autoTarget = available[Math.floor(Math.random() * poolSize)];
+      }
+      return autoTarget;
+    }
+
+    function createRandomSnake() {
+      const startC = 3 + Math.floor(Math.random() * (COLS - 6));
+      const startR = Math.floor(Math.random() * ROWS);
+      return [
+        { c: startC, r: startR },
+        { c: startC - 1, r: startR },
+        { c: startC - 2, r: startR },
+        { c: startC - 3, r: startR },
+      ];
     }
 
     function resetSnakeGrid() {
       grid = baseGrid.map((col) => col.slice());
       eatenCount = 0;
       targetOverride = null;
-      snake = [
-        { c: 4, r: 3 },
-        { c: 3, r: 3 },
-        { c: 2, r: 3 },
-        { c: 1, r: 3 },
-      ];
+      autoTarget = null;
+      snake = createRandomSnake();
       if (eatenEl) eatenEl.textContent = '0';
       drawSnakeScene();
     }
 
     function stepSnake() {
       const head = snake[0];
-      const target = findNearestCommitTarget(head);
+      const target = pickCommitTarget(head);
       if (!target) {
         resetSnakeGrid();
         return;
@@ -831,16 +849,24 @@
         { c: head.c, r: head.r - 1 },
       ].filter((p) => p.c >= 0 && p.c < COLS && p.r >= 0 && p.r < ROWS);
 
-      // Prefer non-self cells closest to target
-      candidates.sort((a, b) => {
-        const aSelf = snake.some((s, idx) => idx < snake.length - 1 && s.c === a.c && s.r === a.r) ? 1000 : 0;
-        const bSelf = snake.some((s, idx) => idx < snake.length - 1 && s.c === b.c && s.r === b.r) ? 1000 : 0;
-        const da = Math.abs(a.c - target.c) + Math.abs(a.r - target.r) + aSelf;
-        const db = Math.abs(b.c - target.c) + Math.abs(b.r - target.r) + bSelf;
-        return da - db;
-      });
+      const safeCandidates = candidates.filter(
+        (p) => !snake.some((s, idx) => idx < snake.length - 1 && s.c === p.c && s.r === p.r)
+      );
+      const pool = safeCandidates.length > 0 ? safeCandidates : candidates;
 
-      const next = candidates[0] || head;
+      // Add random tie-break & slight organic wander when not manually steered
+      let next;
+      if (!targetOverride && pool.length > 1 && Math.random() < 0.22) {
+        next = pool[Math.floor(Math.random() * pool.length)];
+      } else {
+        pool.sort((a, b) => {
+          const da = Math.abs(a.c - target.c) + Math.abs(a.r - target.r) + Math.random() * 0.9;
+          const db = Math.abs(b.c - target.c) + Math.abs(b.r - target.r) + Math.random() * 0.9;
+          return da - db;
+        });
+        next = pool[0] || head;
+      }
+
       snake.unshift(next);
 
       if (grid[next.c][next.r] > 0) {
@@ -852,6 +878,9 @@
           // keep tail to grow by 1
         } else {
           snake.pop();
+        }
+        if (autoTarget && next.c === autoTarget.c && next.r === autoTarget.r) {
+          autoTarget = null;
         }
       } else {
         snake.pop();

@@ -647,15 +647,24 @@
       return x - Math.floor(x);
     }
 
+    function toLocalIsoDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
     for (let c = 0; c < COLS; c++) {
       baseGrid[c] = [];
       gridDates[c] = [];
+      gridIsoDates[c] = [];
       for (let r = 0; r < ROWS; r++) {
         const idx = c * ROWS + r;
         const daysAgo = totalCells - 1 - idx;
         const d = new Date(today);
         d.setDate(today.getDate() - daysAgo);
         gridDates[c][r] = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        gridIsoDates[c][r] = toLocalIsoDate(d);
         if (r === 0) {
           colMonths[c] = d.toLocaleDateString('en-US', { month: 'short' });
         }
@@ -677,6 +686,10 @@
     let snakeRunning = true;
     let speedMultiplier = 1;
     let targetOverride = null;
+
+    let yearlyTotalOverride = null;
+    let activeStreakOverride = null;
+    const gridIsoDates = [];
 
     let snake = [
       { c: 4, r: 3 },
@@ -709,8 +722,10 @@
           }
         }
       }
-      if (totalEl) totalEl.textContent = `${yearlyTotal}`;
-      if (streakEl) streakEl.textContent = `${Math.max(12, maxStreak)}d`;
+      const displayTotal = yearlyTotalOverride !== null ? yearlyTotalOverride : yearlyTotal;
+      const displayStreak = activeStreakOverride !== null ? activeStreakOverride : maxStreak;
+      if (totalEl) totalEl.textContent = `${displayTotal.toLocaleString()}`;
+      if (streakEl) streakEl.textContent = `${displayStreak}d`;
       if (eatenEl) eatenEl.textContent = `${eatenCount}`;
     }
 
@@ -949,26 +964,36 @@
     // 30-Day Commit Velocity Spline Chart
     const cCtx = commitCanvas.getContext('2d');
     const graphSummaryEl = document.getElementById('git-graph-summary');
-    const dailyData = [];
-    for (let i = 29; i >= 0; i--) {
-      const cellIdx = totalCells - 1 - i;
-      const c = Math.floor(cellIdx / ROWS);
-      const r = cellIdx % ROWS;
-      const d = new Date(today);
-      d.setDate(today.getDate() - i);
-      dailyData.push({
-        label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-        shortDay: d.getDate() === 1 ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : `${d.getDate()}`,
-        count: baseGrid[c][r],
-      });
+    let dailyData = [];
+    let thirtyDayTotal = 0;
+    let thirtyDayPeak = 0;
+    let thirtyDayAvg = '0.0';
+
+    function rebuildDailyData() {
+      const now = new Date();
+      dailyData = [];
+      for (let i = 29; i >= 0; i--) {
+        const cellIdx = totalCells - 1 - i;
+        const c = Math.floor(cellIdx / ROWS);
+        const r = cellIdx % ROWS;
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        dailyData.push({
+          label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+          shortDay: d.getDate() === 1 ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : `${d.getDate()}`,
+          count: baseGrid[c][r],
+        });
+      }
+
+      thirtyDayTotal = dailyData.reduce((acc, d) => acc + d.count, 0);
+      thirtyDayPeak = Math.max(0, ...dailyData.map((d) => d.count));
+      thirtyDayAvg = (thirtyDayTotal / Math.max(dailyData.length, 1)).toFixed(1);
+      if (graphSummaryEl) {
+        graphSummaryEl.textContent = `${thirtyDayTotal} commits · avg ${thirtyDayAvg}/day · Peak ${thirtyDayPeak}`;
+      }
     }
 
-    const thirtyDayTotal = dailyData.reduce((acc, d) => acc + d.count, 0);
-    const thirtyDayPeak = Math.max(...dailyData.map((d) => d.count));
-    const thirtyDayAvg = (thirtyDayTotal / dailyData.length).toFixed(1);
-    if (graphSummaryEl) {
-      graphSummaryEl.textContent = `${thirtyDayTotal} commits · avg ${thirtyDayAvg}/day · Peak ${thirtyDayPeak}`;
-    }
+    rebuildDailyData();
 
     let hoveredDayIdx = -1;
 
@@ -1171,42 +1196,152 @@
     drawCommitGraph();
     window.requestAnimationFrame(snakeLoop);
 
-    // Fetch live GitHub stats & recent push events for @naviixraj
-    fetch('https://api.github.com/users/naviixraj')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((user) => {
-        if (user && reposEl) {
-          reposEl.textContent = `${user.public_repos}`;
-        }
-      })
-      .catch(() => {
-        if (reposEl) reposEl.textContent = '12+';
-      });
+    let lastSyncAt = 0;
 
-    fetch('https://api.github.com/users/naviixraj/events/public?per_page=20')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((events) => {
-        if (!Array.isArray(events) || events.length === 0) {
-          renderCommitFeed(fallbackFeed, 'Recent repository highlights');
+    function computeActiveStreak(contributions) {
+      if (!Array.isArray(contributions) || contributions.length === 0) return 0;
+      let streak = 0;
+      // Start from today, or yesterday if today has 0 commits so far
+      let idx = contributions.length - 1;
+      if (contributions[idx]?.count === 0 && idx > 0) {
+        idx--;
+      }
+      while (idx >= 0 && contributions[idx]?.count > 0) {
+        streak++;
+        idx--;
+      }
+      return streak;
+    }
+
+    function formatFeedEvents(events) {
+      const items = [];
+      for (const ev of events) {
+        const repo = ev.repo?.name || 'naviixraj/repo';
+        const time = new Date(ev.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        if (ev.type === 'PushEvent') {
+          const commitCount = ev.payload?.commits?.length || ev.payload?.size || 1;
+          const branch = (ev.payload?.ref || 'refs/heads/main').replace('refs/heads/', '');
+          const msg = ev.payload?.commits?.[0]?.message
+            ? ev.payload.commits[0].message.split('\n')[0]
+            : `Pushed ${commitCount} commit${commitCount === 1 ? '' : 's'} to ${branch}`;
+          items.push({ repo, msg, time });
+        } else if (ev.type === 'CreateEvent') {
+          items.push({
+            repo,
+            msg: `Created ${ev.payload?.ref_type || 'branch'}${ev.payload?.ref ? ` ${ev.payload.ref}` : ''}`,
+            time,
+          });
+        } else if (ev.type === 'PullRequestEvent') {
+          items.push({
+            repo,
+            msg: `${ev.payload?.action || 'Updated'} PR #${ev.payload?.number || ''}`.trim(),
+            time,
+          });
+        }
+        if (items.length >= 4) break;
+      }
+      return items;
+    }
+
+    async function syncGitHubActivity() {
+      const nowMs = Date.now();
+      lastSyncAt = nowMs;
+
+      const [userRes, contribRes, eventsRes] = await Promise.allSettled([
+        fetch('https://api.github.com/users/naviixraj', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
+        fetch('https://github-contributions-api.jogruber.de/v4/naviixraj?y=last', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
+        fetch('https://api.github.com/users/naviixraj/events/public?per_page=30', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)),
+      ]);
+
+      const user = userRes.status === 'fulfilled' ? userRes.value : null;
+      const contrib = contribRes.status === 'fulfilled' ? contribRes.value : null;
+      const events = eventsRes.status === 'fulfilled' ? eventsRes.value : null;
+
+      if (user && reposEl && typeof user.public_repos === 'number') {
+        reposEl.textContent = `${user.public_repos}`;
+      } else if (reposEl && reposEl.textContent === '—') {
+        reposEl.textContent = '12+';
+      }
+
+      // Build map of live PushEvent counts by local YYYY-MM-DD for instant updates
+      const eventCommitsByDate = {};
+      if (Array.isArray(events)) {
+        for (const ev of events) {
+          if (ev.type === 'PushEvent' && ev.created_at) {
+            const iso = toLocalIsoDate(new Date(ev.created_at));
+            const count = ev.payload?.commits?.length || ev.payload?.size || 1;
+            eventCommitsByDate[iso] = (eventCommitsByDate[iso] || 0) + count;
+          }
+        }
+      }
+
+      // Hydrate 52x7 grid & yearly stats from GitHub contributions calendar
+      if (contrib && Array.isArray(contrib.contributions) && contrib.contributions.length > 0) {
+        const contribByDate = new Map();
+        contrib.contributions.forEach((entry) => {
+          contribByDate.set(entry.date, entry.count);
+        });
+
+        let extraTodayCommits = 0;
+        const todayIso = toLocalIsoDate(new Date());
+        const calToday = contribByDate.get(todayIso) || 0;
+        const evtToday = eventCommitsByDate[todayIso] || 0;
+        if (evtToday > calToday) {
+          extraTodayCommits = evtToday - calToday;
+        }
+
+        // Align last 364 days onto the 52x7 snake grid and preserve any eaten cells
+        for (let c = 0; c < COLS; c++) {
+          for (let r = 0; r < ROWS; r++) {
+            const iso = gridIsoDates[c][r];
+            const calVal = contribByDate.get(iso) ?? 0;
+            const evtVal = eventCommitsByDate[iso] ?? 0;
+            const merged = Math.max(calVal, evtVal);
+            baseGrid[c][r] = merged;
+            if (grid[c][r] !== -1) {
+              grid[c][r] = merged;
+            }
+          }
+        }
+
+        const baseYearTotal = typeof contrib.total?.lastYear === 'number'
+          ? contrib.total.lastYear
+          : contrib.contributions.reduce((s, e) => s + (e.count || 0), 0);
+        yearlyTotalOverride = baseYearTotal + extraTodayCommits;
+
+        // If today has live events, ensure streak includes today
+        const mergedList = contrib.contributions.map((e) => ({
+          date: e.date,
+          count: Math.max(e.count || 0, eventCommitsByDate[e.date] || 0),
+        }));
+        activeStreakOverride = computeActiveStreak(mergedList);
+
+        updateSummaryStats();
+        rebuildDailyData();
+        drawSnakeScene();
+        drawCommitGraph();
+      }
+
+      const syncTime = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      if (Array.isArray(events) && events.length > 0) {
+        const items = formatFeedEvents(events);
+        if (items.length > 0) {
+          renderCommitFeed(items, `Live @naviixraj · Synced ${syncTime}`);
           return;
         }
-        const pushes = events
-          .filter((ev) => ev.type === 'PushEvent' && ev.payload?.commits?.length)
-          .map((ev) => ({
-            repo: ev.repo?.name || 'naviixraj/repo',
-            msg: ev.payload.commits[0].message.split('\n')[0],
-            time: new Date(ev.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-          }));
+      }
+      renderCommitFeed(fallbackFeed, 'Recent repository highlights');
+    }
 
-        if (pushes.length > 0) {
-          renderCommitFeed(pushes, 'Live from GitHub @naviixraj');
-        } else {
-          renderCommitFeed(fallbackFeed, 'Recent repository highlights');
-        }
-      })
-      .catch(() => {
-        renderCommitFeed(fallbackFeed, 'Recent repository highlights');
-      });
+    syncGitHubActivity();
+
+    // Auto-sync every 60s and when returning to the browser tab
+    window.setInterval(syncGitHubActivity, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastSyncAt > 15000) {
+        syncGitHubActivity();
+      }
+    });
   })();
 
   // Start on load

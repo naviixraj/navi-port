@@ -638,6 +638,7 @@
     // Build deterministic 52-week contribution matrix
     const baseGrid = [];
     const gridDates = [];
+    const gridIsoDates = [];
     const colMonths = [];
     const today = new Date();
     const totalCells = COLS * ROWS;
@@ -689,7 +690,6 @@
 
     let yearlyTotalOverride = null;
     let activeStreakOverride = null;
-    const gridIsoDates = [];
 
     let snake = [
       { c: 4, r: 3 },

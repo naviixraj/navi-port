@@ -3068,18 +3068,18 @@ a {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(232, 197, 158, 0.14) 14%,
-    rgba(232, 197, 158, 0.14) 86%,
+    rgba(232, 197, 158, 0.28) 14%,
+    rgba(232, 197, 158, 0.28) 86%,
     transparent 100%
   );
 }
 
 .side-rail-left {
-  left: 28px;
+  left: 30px;
 }
 
 .side-rail-right {
-  right: 28px;
+  right: 30px;
 }
 
 .side-rail-tick {
@@ -3087,7 +3087,7 @@ a {
   left: -4px;
   width: 9px;
   height: 1px;
-  background: rgba(232, 197, 158, 0.34);
+  background: rgba(232, 197, 158, 0.55);
 }
 
 .side-tick-top {
@@ -3100,14 +3100,14 @@ a {
 
 .side-rail-node {
   position: absolute;
-  left: -3.5px;
+  left: -4.5px;
   top: 0;
-  width: 8px;
-  height: 8px;
-  border: 1px solid rgba(232, 197, 158, 0.62);
-  background: #0b0807;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid rgba(232, 197, 158, 0.9);
+  background: #1c1613;
   transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(232, 197, 158, 0.28);
+  box-shadow: 0 0 16px rgba(232, 197, 158, 0.45);
   will-change: transform;
 }
 
@@ -3119,13 +3119,13 @@ a {
 }
 
 .side-orb-left {
-  left: -175px;
-  top: 24%;
+  left: -135px;
+  top: 22%;
 }
 
 .side-orb-right {
-  right: -175px;
-  bottom: 16%;
+  right: -135px;
+  bottom: 14%;
 }
 
 @media (max-width: 1120px) {

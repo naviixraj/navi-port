@@ -1157,43 +1157,89 @@ a {
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-start;
-  gap: 10px;
+  gap: 8px;
 }
 
-.hero-details {
-  width: 100%;
-  margin-top: 26px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(11, 8, 7, 0.12);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.hero-detail-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
+.hero-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid rgba(11, 8, 7, 0.18);
   font-family: 'Urbanist', var(--font-sans);
-  font-size: 0.84rem;
-}
-
-.hero-detail-row dt {
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8c5a32;
-  flex-shrink: 0;
+  color: #0b0807;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.hero-detail-row dd {
-  font-weight: 500;
-  color: #0b0807;
-  text-align: right;
+.hero-action-btn:hover {
+  transform: translateY(-2px);
+  background: #f7f2ed;
+  border-color: rgba(200, 147, 101, 0.55);
+  color: #8c5a32;
+}
+
+.hero-action-btn.is-primary {
+  background: #181412;
+  border-color: #181412;
+  color: #ffffff;
+}
+
+.hero-action-btn.is-primary:hover {
+  background: #8c5a32;
+  border-color: #8c5a32;
+  color: #ffffff;
+}
+
+/* Bottom Scrolling About-Me Ticker on #identity */
+.identity-marquee {
+  position: relative;
+  width: 100%;
+  margin-top: 36px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(11, 8, 7, 0.08);
+  border-bottom: 1px solid rgba(11, 8, 7, 0.08);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.identity-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  animation: identityTicker 34s linear infinite;
+  will-change: transform;
+}
+
+.identity-marquee-track span {
+  font-family: 'Urbanist', var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(11, 8, 7, 0.62);
+  white-space: nowrap;
+}
+
+.identity-marquee-track .im-dot {
+  color: #8c5a32;
+  font-size: 0.7rem;
+}
+
+@keyframes identityTicker {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 /* 3-column layout: left bio, dead-center hanging 3D ID card, top-aligned right QUICK FACTS */

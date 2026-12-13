@@ -1449,6 +1449,14 @@
     }
 
     panels.forEach((panel) => {
+      panel.addEventListener('mouseenter', () => {
+        activatePanel(panel);
+      });
+
+      panel.addEventListener('focus', () => {
+        activatePanel(panel);
+      });
+
       panel.addEventListener('click', (e) => {
         if (e.target.closest('a')) return;
         activatePanel(panel);

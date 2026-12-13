@@ -1184,13 +1184,37 @@ a {
   perspective: 950px;
   transform-style: preserve-3d;
   opacity: 0;
-  transform: translate3d(0, -180px, 0);
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+  transform: translate3d(0, -460px, 0);
 }
 
 .hero-id-stage.is-inview {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+  animation: idCardDropIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes idCardDropIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -460px, 0) rotateX(14deg) rotateZ(-4deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 1;
+    transform: translate3d(0, 26px, 0) rotateX(-5deg) rotateZ(2.5deg);
+  }
+  74% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) rotateX(2.5deg) rotateZ(-1.2deg);
+  }
+  88% {
+    opacity: 1;
+    transform: translate3d(0, 3px, 0) rotateX(-1deg) rotateZ(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg);
+  }
 }
 
 @media (max-width: 960px) {

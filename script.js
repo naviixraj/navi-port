@@ -518,12 +518,12 @@
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               heroIdStage.classList.add('is-inview');
-            } else if (window.scrollY < identitySection.offsetTop * 0.4) {
+            } else if (window.scrollY < identitySection.offsetTop * 0.35) {
               heroIdStage.classList.remove('is-inview');
             }
           });
         },
-        { threshold: 0.16 }
+        { threshold: 0.52 }
       );
       idObserver.observe(identitySection);
     } else {

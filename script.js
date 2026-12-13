@@ -918,10 +918,13 @@
 
     snakeCanvas.addEventListener('mousemove', (e) => {
       const hit = getGridCellFromEvent(e);
-      if (!hit || !snakeTooltip) {
+      if (!hit) {
+        snakeCanvas.style.cursor = 'default';
         if (snakeTooltip) snakeTooltip.classList.remove('is-visible');
         return;
       }
+      snakeCanvas.style.cursor = grid[hit.col][hit.row] > 0 ? 'pointer' : 'default';
+      if (!snakeTooltip) return;
       const commits = baseGrid[hit.col][hit.row];
       const status = grid[hit.col][hit.row] === -1 ? ' (eaten)' : '';
       snakeTooltip.textContent = `${commits} commit${commits === 1 ? '' : 's'} · ${gridDates[hit.col][hit.row]}${status}`;
@@ -931,15 +934,13 @@
     });
 
     snakeCanvas.addEventListener('mouseleave', () => {
+      snakeCanvas.style.cursor = 'default';
       if (snakeTooltip) snakeTooltip.classList.remove('is-visible');
     });
 
     snakeCanvas.addEventListener('click', (e) => {
       const hit = getGridCellFromEvent(e);
-      if (!hit) return;
-      if (grid[hit.col][hit.row] <= 0) {
-        grid[hit.col][hit.row] = 4;
-      }
+      if (!hit || grid[hit.col][hit.row] <= 0) return;
       targetOverride = { c: hit.col, r: hit.row };
       drawSnakeScene();
     });

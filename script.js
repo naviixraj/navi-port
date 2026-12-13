@@ -1086,7 +1086,7 @@
       for (let g = 0; g <= 3; g++) {
         const gy = padT + (plotH * g) / 3;
         const val = Math.round(maxVal - (maxVal * g) / 3);
-        cCtx.strokeStyle = g === 3 ? 'rgba(11, 8, 7, 0.18)' : 'rgba(11, 8, 7, 0.08)';
+        cCtx.strokeStyle = g === 3 ? 'rgba(255, 255, 255, 0.16)' : 'rgba(255, 255, 255, 0.08)';
         cCtx.lineWidth = 1;
         cCtx.setLineDash(g === 3 ? [] : [3, 4]);
         cCtx.beginPath();
@@ -1095,7 +1095,7 @@
         cCtx.stroke();
         cCtx.setLineDash([]);
 
-        cCtx.fillStyle = '#737373';
+        cCtx.fillStyle = '#a8a29e';
         cCtx.fillText(`${val}`, padL - 8, gy);
       }
 
@@ -1111,14 +1111,14 @@
         const isEdge = idx === 0 || idx === pts.length - 1;
         const isTick = idx % 6 === 0 || dailyData[idx].shortDay.includes(' ');
         if (isEdge || isTick) {
-          cCtx.strokeStyle = 'rgba(11, 8, 7, 0.05)';
+          cCtx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
           cCtx.lineWidth = 1;
           cCtx.beginPath();
           cCtx.moveTo(p.x, padT);
           cCtx.lineTo(p.x, padT + plotH);
           cCtx.stroke();
 
-          cCtx.fillStyle = isEdge ? '#181412' : '#737373';
+          cCtx.fillStyle = isEdge ? '#f5f2ef' : '#a8a29e';
           const text = isEdge ? dailyData[idx].label : dailyData[idx].shortDay;
           cCtx.fillText(text, p.x, padT + plotH + 10);
         }
@@ -1126,8 +1126,8 @@
 
       // Area gradient
       const areaGrad = cCtx.createLinearGradient(0, padT, 0, padT + plotH);
-      areaGrad.addColorStop(0, 'rgba(200, 147, 101, 0.36)');
-      areaGrad.addColorStop(1, 'rgba(200, 147, 101, 0.02)');
+      areaGrad.addColorStop(0, 'rgba(232, 197, 158, 0.34)');
+      areaGrad.addColorStop(1, 'rgba(232, 197, 158, 0.02)');
 
       cCtx.beginPath();
       cCtx.moveTo(pts[0].x, padT + plotH);
@@ -1155,7 +1155,7 @@
           cCtx.bezierCurveTo(cx, prev.y, cx, p.y, p.x, p.y);
         }
       });
-      cCtx.strokeStyle = '#8c5a32';
+      cCtx.strokeStyle = '#e8c59e';
       cCtx.lineWidth = 2.4;
       cCtx.stroke();
 
@@ -1167,11 +1167,11 @@
 
       pts.forEach((p, idx) => {
         const isPeak = idx === peakIdx;
-        cCtx.fillStyle = isPeak ? '#8c5a32' : '#fafafa';
+        cCtx.fillStyle = isPeak ? '#e8c59e' : '#14100e';
         cCtx.beginPath();
         cCtx.arc(p.x, p.y, isPeak ? 4 : 2.6, 0, Math.PI * 2);
         cCtx.fill();
-        cCtx.strokeStyle = '#8c5a32';
+        cCtx.strokeStyle = '#e8c59e';
         cCtx.lineWidth = 1.5;
         cCtx.stroke();
       });
@@ -1186,9 +1186,9 @@
         const pillX = Math.max(padL, Math.min(w - padR - pillW, peakPt.x - pillW / 2));
         const pillY = Math.max(4, peakPt.y - 24);
 
-        cCtx.fillStyle = '#181412';
-        drawRoundRect(cCtx, pillX, pillY, pillW, pillH, 9);
         cCtx.fillStyle = '#e8c59e';
+        drawRoundRect(cCtx, pillX, pillY, pillW, pillH, 9);
+        cCtx.fillStyle = '#0b0807';
         cCtx.textAlign = 'center';
         cCtx.textBaseline = 'middle';
         cCtx.fillText(peakText, pillX + pillW / 2, pillY + pillH / 2 + 0.5);
@@ -1197,7 +1197,7 @@
       // Hover crosshair + active dot
       if (hoveredDayIdx >= 0 && pts[hoveredDayIdx]) {
         const hp = pts[hoveredDayIdx];
-        cCtx.strokeStyle = 'rgba(24, 20, 18, 0.28)';
+        cCtx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
         cCtx.setLineDash([3, 3]);
         cCtx.beginPath();
         cCtx.moveTo(hp.x, padT);
@@ -1205,11 +1205,11 @@
         cCtx.stroke();
         cCtx.setLineDash([]);
 
-        cCtx.fillStyle = '#181412';
+        cCtx.fillStyle = '#e8c59e';
         cCtx.beginPath();
         cCtx.arc(hp.x, hp.y, 4.8, 0, Math.PI * 2);
         cCtx.fill();
-        cCtx.strokeStyle = '#e8c59e';
+        cCtx.strokeStyle = '#0b0807';
         cCtx.lineWidth = 2;
         cCtx.stroke();
       }

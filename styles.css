@@ -2,15 +2,15 @@
    DESIGN TOKENS & RESET
    ========================================================= */
 :root {
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --surface-hover: #f4f4f5;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-bright: rgba(0, 0, 0, 0.22);
-  --text: #09090b;
-  --text-muted: #52525b;
-  --accent-cyan: #09090b;
-  --accent-gold: #52525b;
+  --bg: #0b0807;
+  --surface: #14100e;
+  --surface-hover: #1c1613;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-bright: rgba(255, 255, 255, 0.2);
+  --text: #f5f2ef;
+  --text-muted: #a8a29e;
+  --accent-cyan: #e8c59e;
+  --accent-gold: #c89365;
   --font-display: 'Space Grotesk', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -1091,7 +1091,7 @@ a {
   gap: 8px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   font-family: 'Urbanist', var(--font-sans);
   font-size: 0.76rem;
@@ -1140,11 +1140,11 @@ a {
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.01em;
-  color: #0b0807;
+  color: #f5f2ef;
 }
 
 .text-gradient {
-  background: linear-gradient(120deg, #0b0807 20%, #8c5a32 72%, #c89365 100%);
+  background: linear-gradient(120deg, #fafafa 18%, #e8c59e 68%, #c89365 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1173,12 +1173,12 @@ a {
   gap: 7px;
   padding: 9px 14px;
   border-radius: 9px;
-  background: #ffffff;
-  border: 1px solid rgba(11, 8, 7, 0.18);
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   font-family: 'Urbanist', var(--font-sans);
   font-size: 0.82rem;
   font-weight: 600;
-  color: #0b0807;
+  color: #f5f2ef;
   cursor: pointer;
   white-space: nowrap;
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -1186,21 +1186,21 @@ a {
 
 .hero-action-btn:hover {
   transform: translateY(-2px);
-  background: #f7f2ed;
-  border-color: rgba(200, 147, 101, 0.55);
-  color: #8c5a32;
+  background: var(--surface-hover);
+  border-color: rgba(232, 197, 158, 0.55);
+  color: #e8c59e;
 }
 
 .hero-action-btn.is-primary {
-  background: #181412;
-  border-color: #181412;
-  color: #ffffff;
+  background: #e8c59e;
+  border-color: #e8c59e;
+  color: #0b0807;
 }
 
 .hero-action-btn.is-primary:hover {
-  background: #8c5a32;
-  border-color: #8c5a32;
-  color: #ffffff;
+  background: #c89365;
+  border-color: #c89365;
+  color: #0b0807;
 }
 
 /* Bottom Scrolling About-Me Ticker on #identity */
@@ -1209,8 +1209,8 @@ a {
   width: 100%;
   margin-top: 36px;
   padding: 14px 0;
-  border-top: 1px solid rgba(11, 8, 7, 0.08);
-  border-bottom: 1px solid rgba(11, 8, 7, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
@@ -1233,12 +1233,12 @@ a {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(11, 8, 7, 0.62);
+  color: rgba(245, 242, 239, 0.65);
   white-space: nowrap;
 }
 
 .identity-marquee-track .im-dot {
-  color: #8c5a32;
+  color: #e8c59e;
   font-size: 0.7rem;
 }
 
@@ -1380,9 +1380,9 @@ a {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #8c5a32;
+  color: #e8c59e;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(11, 8, 7, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   margin-bottom: 12px;
 }
 
@@ -1399,7 +1399,7 @@ a {
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(11, 8, 7, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: 'Urbanist', var(--font-sans);
   font-size: 0.88rem;
 }
@@ -1412,7 +1412,7 @@ a {
 
 .facts-row dd {
   font-weight: 600;
-  color: #0b0807;
+  color: #f5f2ef;
   text-align: right;
 }
 
@@ -2275,24 +2275,24 @@ a {
 }
 
 .btn-primary {
-  background: #181412;
-  color: #ffffff;
+  background: #e8c59e;
+  color: #0b0807;
 }
 
 .btn-primary:hover {
-  background: #8c5a32;
+  background: #c89365;
   transform: translateY(-2px);
 }
 
 .btn-ghost {
-  background: #ffffff;
+  background: var(--surface);
   border-color: var(--border-bright);
   color: var(--text);
 }
 
 .btn-ghost:hover {
-  background: #f7f2ed;
-  border-color: rgba(200, 147, 101, 0.45);
+  background: var(--surface-hover);
+  border-color: rgba(232, 197, 158, 0.45);
   transform: translateY(-2px);
 }
 
@@ -2311,7 +2311,7 @@ a {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.16em;
-  color: #db2777;
+  color: #e8c59e;
   margin-bottom: 8px;
 }
 
@@ -2346,17 +2346,17 @@ a {
 }
 
 .project-panel:not(.is-open):hover {
-  border-color: rgba(140, 90, 50, 0.45);
-  background: #fdfbf9;
-  box-shadow: 0 10px 24px -12px rgba(24, 20, 18, 0.12);
+  border-color: rgba(232, 197, 158, 0.45);
+  background: #1a1411;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45);
 }
 
 .project-panel.is-open {
   flex: 4.5;
   cursor: default;
-  background: linear-gradient(145deg, #ffffff 0%, #faf6f2 100%);
-  border-color: rgba(140, 90, 50, 0.32);
-  box-shadow: 0 18px 40px -16px rgba(24, 20, 18, 0.14);
+  background: linear-gradient(145deg, #181310 0%, #100c0a 100%);
+  border-color: rgba(232, 197, 158, 0.28);
+  box-shadow: 0 22px 46px -16px rgba(0, 0, 0, 0.65);
 }
 
 .project-panel-collapsed {
@@ -2381,7 +2381,7 @@ a {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #8c5a32;
+  color: #e8c59e;
 }
 
 .panel-vert-title {
@@ -2391,7 +2391,7 @@ a {
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #181412;
+  color: #f5f2ef;
   white-space: nowrap;
 }
 
@@ -2405,14 +2405,14 @@ a {
   justify-content: center;
   font-family: var(--font-mono);
   font-size: 0.9rem;
-  color: #8c5a32;
+  color: #e8c59e;
   transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
 .project-panel:not(.is-open):hover .panel-plus {
-  background: #181412;
-  border-color: #181412;
-  color: #e8c59e;
+  background: #e8c59e;
+  border-color: #e8c59e;
+  color: #0b0807;
   transform: rotate(90deg);
 }
 
@@ -2486,13 +2486,13 @@ a {
 
 .bento-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(140, 90, 50, 0.35);
-  box-shadow: 0 12px 30px rgba(24, 20, 18, 0.07);
+  border-color: rgba(232, 197, 158, 0.35);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
 .bento-featured {
   grid-column: span 12;
-  background: linear-gradient(145deg, #ffffff 0%, #faf6f2 100%);
+  background: linear-gradient(145deg, #181310 0%, #100c0a 100%);
 }
 
 .bento-wide {
@@ -2517,7 +2517,7 @@ a {
 .card-tag {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  color: #8c5a32;
+  color: #e8c59e;
 }
 
 .card-year {
@@ -2559,7 +2559,7 @@ a {
   font-size: 0.72rem;
   padding: 4px 10px;
   border-radius: 6px;
-  background: rgba(0, 0, 0, 0.035);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border);
   color: var(--text-muted);
 }
@@ -2567,7 +2567,7 @@ a {
 .card-link {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: #8c5a32;
+  color: #e8c59e;
 }
 
 .metrics-row {
@@ -2621,7 +2621,7 @@ a {
 
 .stack-col li::before {
   content: '▹ ';
-  color: #db2777;
+  color: #e8c59e;
 }
 
 /* Footer */
@@ -2666,7 +2666,7 @@ a {
 }
 
 .social-links a:hover {
-  color: #db2777;
+  color: #e8c59e;
 }
 
 .footer-bottom {
@@ -2790,19 +2790,19 @@ a {
   gap: 6px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border-bright);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
-  color: #0b0807;
+  color: #f5f2ef;
   transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .git-profile-link:hover {
   transform: translateY(-2px);
-  border-color: #8c5a32;
-  color: #8c5a32;
+  border-color: #e8c59e;
+  color: #e8c59e;
 }
 
 .git-stats-bar {
@@ -2815,7 +2815,7 @@ a {
 .git-stat {
   padding: 16px 18px;
   border-radius: 14px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -2833,13 +2833,13 @@ a {
   font-family: 'Urbanist', var(--font-display);
   font-size: 1.45rem;
   font-weight: 700;
-  color: #0b0807;
+  color: #f5f2ef;
 }
 
 .git-panel {
   padding: 20px 22px;
   border-radius: 16px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   margin-bottom: 18px;
 }
@@ -2864,7 +2864,7 @@ a {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: #8c5a32;
+  color: #e8c59e;
 }
 
 .git-panel-sub {
@@ -2906,25 +2906,25 @@ a {
 .git-btn {
   padding: 6px 12px;
   border-radius: 8px;
-  background: #fafafa;
+  background: var(--surface-hover);
   border: 1px solid var(--border-bright);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
-  color: #0b0807;
+  color: #f5f2ef;
   cursor: pointer;
   transition: all 0.18s ease;
 }
 
 .git-btn:hover {
-  border-color: #8c5a32;
-  color: #8c5a32;
+  border-color: #e8c59e;
+  color: #e8c59e;
 }
 
 .git-btn.is-active {
-  background: #181412;
-  border-color: #181412;
-  color: #ffffff;
+  background: #e8c59e;
+  border-color: #e8c59e;
+  color: #0b0807;
 }
 
 .git-canvas-wrap {
@@ -2994,7 +2994,7 @@ a {
   flex-direction: column;
   gap: 2px;
   padding-bottom: 10px;
-  border-bottom: 1px solid rgba(11, 8, 7, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .git-feed-item:last-child {
@@ -3006,14 +3006,14 @@ a {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 600;
-  color: #8c5a32;
+  color: #e8c59e;
 }
 
 .git-feed-msg {
   font-family: 'Urbanist', var(--font-sans);
   font-size: 0.86rem;
   font-weight: 500;
-  color: #0b0807;
+  color: #f5f2ef;
   line-height: 1.35;
 }
 

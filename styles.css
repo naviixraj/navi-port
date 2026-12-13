@@ -1366,11 +1366,15 @@ a {
 }
 
 .facts-quote {
-  font-family: 'Syne', 'Unbounded', sans-serif;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
   font-weight: 700;
-  font-size: clamp(1.38rem, 2vw, 1.85rem);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.05rem, 1.32vw, 1.24rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  align-self: center;
+  white-space: nowrap;
   margin: 0;
 }
 

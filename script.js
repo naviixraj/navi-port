@@ -768,12 +768,12 @@
       }
       statsAnimatedOnce = true;
       if (targetRepos !== null) {
-        animateStatCounter(reposEl, targetRepos, '', false, 900);
+        animateStatCounter(reposEl, targetRepos, '', false, 2200);
       } else if (reposEl) {
         reposEl.textContent = '12+';
       }
-      animateStatCounter(totalEl, targetTotal, '', true, 1250);
-      animateStatCounter(streakEl, targetStreak, 'd', false, 950);
+      animateStatCounter(totalEl, targetTotal, '', true, 2800);
+      animateStatCounter(streakEl, targetStreak, 'd', false, 2200);
     }
 
     function updateSummaryStats() {

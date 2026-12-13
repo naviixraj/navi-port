@@ -1647,18 +1647,18 @@ a {
   overflow: hidden;
   pointer-events: none;
   box-shadow:
-    0 36px 70px -14px rgba(9, 9, 12, 0.48),
-    0 16px 34px -10px rgba(200, 147, 101, 0.18),
-    inset 0 1px 1px rgba(255, 255, 255, 0.28),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.55);
+    0 32px 64px -14px rgba(9, 9, 12, 0.45),
+    0 14px 28px -10px rgba(140, 90, 50, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.6);
 }
 
 .id-face-bg-front {
   background:
-    radial-gradient(circle at 86% 14%, rgba(232, 197, 158, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 20% 85%, rgba(200, 147, 101, 0.1) 0%, transparent 50%),
-    linear-gradient(155deg, #211a16 0%, #14100e 58%, #0b0807 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+    radial-gradient(circle at 86% 14%, rgba(200, 147, 101, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(140, 90, 50, 0.06) 0%, transparent 50%),
+    linear-gradient(155deg, #171311 0%, #0e0b0a 58%, #070605 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .id-left-spine {
@@ -1667,8 +1667,8 @@ a {
   bottom: 0;
   left: 0;
   width: 20px;
-  background: linear-gradient(180deg, #d9a574 0%, #9a673c 55%, #4a2e18 100%);
-  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(180deg, #9a6f48 0%, #634227 55%, #2d1c0f 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1680,8 +1680,8 @@ a {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fde68a;
-  box-shadow: 0 0 8px rgba(253, 230, 138, 0.85);
+  background: #e8c59e;
+  box-shadow: 0 0 6px rgba(232, 197, 158, 0.55);
 }
 
 .id-spine-text {
@@ -1690,14 +1690,14 @@ a {
   font-family: var(--font-mono);
   font-size: 0.5rem;
   letter-spacing: 0.22em;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .id-face-bg-back {
   background:
-    radial-gradient(circle at 18% 88%, rgba(200, 147, 101, 0.18) 0%, transparent 48%),
-    linear-gradient(155deg, #1c1613 0%, #0b0807 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+    radial-gradient(circle at 18% 88%, rgba(200, 147, 101, 0.08) 0%, transparent 48%),
+    linear-gradient(155deg, #14110f 0%, #070605 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Front Midnight Navy & Rose-Crimson Split Face */
@@ -1787,10 +1787,10 @@ a {
   inset: 0;
   background: linear-gradient(
     125deg,
-    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 0%,
     transparent 35%,
     transparent 65%,
-    rgba(232, 197, 158, 0.09) 100%
+    rgba(200, 147, 101, 0.04) 100%
   );
   pointer-events: none;
   z-index: 4;
@@ -1801,8 +1801,8 @@ a {
   inset: 0;
   background: radial-gradient(
     circle at var(--glare-x, 30%) var(--glare-y, 20%),
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(232, 197, 158, 0.12) 34%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(232, 197, 158, 0.05) 34%,
     transparent 62%
   );
   pointer-events: none;
@@ -1811,7 +1811,7 @@ a {
 }
 
 .id-glare-dark {
-  opacity: 0.7;
+  opacity: 0.45;
 }
 
 /* Front Header Band */

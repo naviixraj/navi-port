@@ -1432,6 +1432,37 @@
     });
   })();
 
+  // PROJECTS ACCORDION: Expand clicked box in-place and close previously opened one
+  (function initProjectsAccordion() {
+    const accordion = document.getElementById('projects-accordion');
+    if (!accordion) return;
+    const panels = Array.from(accordion.querySelectorAll('.project-panel'));
+    if (!panels.length) return;
+
+    function activatePanel(target) {
+      if (target.classList.contains('is-open')) return;
+      panels.forEach((panel) => {
+        const isTarget = panel === target;
+        panel.classList.toggle('is-open', isTarget);
+        panel.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
+      });
+    }
+
+    panels.forEach((panel) => {
+      panel.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        activatePanel(panel);
+      });
+
+      panel.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activatePanel(panel);
+        }
+      });
+    });
+  })();
+
   // Start on load
   runCinematicIntro();
 })();

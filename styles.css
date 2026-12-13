@@ -2773,7 +2773,7 @@ a {
 .git-canvas-wrap {
   position: relative;
   width: 100%;
-  overflow-x: auto;
+  overflow: visible;
 }
 
 .git-snake-wrap {
@@ -2797,16 +2797,18 @@ a {
   top: 0;
   padding: 6px 10px;
   border-radius: 8px;
-  background: rgba(24, 20, 18, 0.94);
+  background: rgba(24, 20, 18, 0.96);
+  border: 1px solid rgba(232, 197, 158, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   color: #fafafa;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, -115%);
+  transform: translate(-50%, 16px);
   transition: opacity 0.12s ease;
-  z-index: 10;
+  z-index: 25;
 }
 
 .git-tooltip.is-visible {

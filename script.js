@@ -1511,6 +1511,21 @@
     const bgGrid = document.getElementById('bg-architect-grid');
     const glowLeft = document.getElementById('bg-glow-left');
     const glowRight = document.getElementById('bg-glow-right');
+    const bgVideo = document.getElementById('bgSpaceVideo');
+
+    let bgVideoDuration = 30;
+    let bgSmoothTime = 0;
+    let lastSeekDispatch = 0;
+
+    if (bgVideo) {
+      bgVideo.pause();
+      bgVideo.addEventListener('loadedmetadata', () => {
+        if (bgVideo.duration && Number.isFinite(bgVideo.duration)) {
+          bgVideoDuration = bgVideo.duration;
+        }
+        bgVideo.pause();
+      });
+    }
 
     if (!container || !identitySection) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1538,7 +1553,7 @@
     }
 
     function render() {
-      currentProgress += (targetProgress - currentProgress) * 0.085;
+      currentProgress += (targetProgress - currentProgress) * 0.12;
 
       const railTravel = Math.max(160, window.innerHeight - 200);
       const yLeft = 24 + currentProgress * railTravel;
@@ -1570,7 +1585,18 @@
         glowRight.style.transform = `translate3d(${(-currentProgress * 45).toFixed(1)}px, ${(-currentProgress * 120).toFixed(1)}px, 0)`;
       }
 
-      if (Math.abs(targetProgress - currentProgress) > 0.0006) {
+      // Sync 30s background video forward & backward with scroll speed
+      if (bgVideo && bgVideo.readyState >= 1) {
+        const targetVideoTime = currentProgress * bgVideoDuration;
+        bgSmoothTime += (targetVideoTime - bgSmoothTime) * 0.25;
+        const nowMs = performance.now();
+        if ((!bgVideo.seeking || nowMs - lastSeekDispatch > 140) && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.02) {
+          bgVideo.currentTime = Math.max(0, Math.min(bgVideoDuration, bgSmoothTime));
+          lastSeekDispatch = nowMs;
+        }
+      }
+
+      if (Math.abs(targetProgress - currentProgress) > 0.0005) {
         window.requestAnimationFrame(render);
       } else {
         rafActive = false;
@@ -1677,7 +1703,10 @@
 
       // 3. Scrub video playback (or starfield warp fallback) to match scroll position
       if (hasVideo && video && video.duration) {
-        video.currentTime = progress * video.duration;
+        const nextTime = progress * video.duration;
+        if (!video.seeking && Math.abs(video.currentTime - nextTime) > 0.02) {
+          video.currentTime = nextTime;
+        }
       } else {
         drawStarfield(progress);
       }

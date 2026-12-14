@@ -478,8 +478,8 @@ a {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 1px;
-  background: #fafafa;
+  height: 1.5px;
+  background: linear-gradient(90deg, #e8c59e 0%, #818cf8 100%);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1160,7 +1160,7 @@ a {
 }
 
 .text-gradient {
-  background: linear-gradient(120deg, #fafafa 18%, #e8c59e 68%, #c89365 100%);
+  background: linear-gradient(120deg, #f8fafc 10%, #e8c59e 54%, #a5b4fc 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2392,12 +2392,25 @@ a {
   pointer-events: none;
 }
 
+.project-panel:nth-child(1) { --panel-accent: #e8c59e; }
+.project-panel:nth-child(2) { --panel-accent: #818cf8; }
+.project-panel:nth-child(3) { --panel-accent: #a78bfa; }
+.project-panel:nth-child(4) { --panel-accent: #34d399; }
+
+.project-panel.is-open {
+  border-color: color-mix(in srgb, var(--panel-accent, #e8c59e) 36%, transparent);
+}
+
+.project-panel.is-open .card-link {
+  color: var(--panel-accent, #e8c59e);
+}
+
 .panel-num {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #e8c59e;
+  color: var(--panel-accent, #e8c59e);
 }
 
 .panel-vert-title {
@@ -2407,7 +2420,7 @@ a {
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #f5f2ef;
+  color: #f4f6ff;
   white-space: nowrap;
 }
 
@@ -2421,14 +2434,14 @@ a {
   justify-content: center;
   font-family: var(--font-mono);
   font-size: 0.9rem;
-  color: #e8c59e;
-  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+  color: var(--panel-accent, #e8c59e);
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .project-panel:not(.is-open):hover .panel-plus {
-  background: #e8c59e;
-  border-color: #e8c59e;
-  color: #0b0807;
+  background: var(--panel-accent, #e8c59e);
+  border-color: var(--panel-accent, #e8c59e);
+  color: #04060d;
   transform: rotate(90deg);
 }
 
@@ -2596,7 +2609,10 @@ a {
   font-family: var(--font-display);
   font-size: 1.7rem;
   font-weight: 800;
-  color: var(--text);
+  background: linear-gradient(135deg, #f8fafc 10%, #e8c59e 65%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .metric-label {
@@ -2617,7 +2633,13 @@ a {
   border-radius: 16px;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 2px solid var(--stack-accent, #e8c59e);
+  contain: layout style paint;
 }
+
+.stack-col:nth-child(1) { --stack-accent: #818cf8; }
+.stack-col:nth-child(2) { --stack-accent: #e8c59e; }
+.stack-col:nth-child(3) { --stack-accent: #34d399; }
 
 .stack-col h3 {
   font-family: var(--font-display);
@@ -2637,7 +2659,7 @@ a {
 
 .stack-col li::before {
   content: '▹ ';
-  color: #e8c59e;
+  color: var(--stack-accent, #e8c59e);
 }
 
 /* Footer */
@@ -2850,8 +2872,12 @@ a {
   font-family: 'Urbanist', var(--font-display);
   font-size: 1.45rem;
   font-weight: 700;
-  color: #f5f2ef;
+  color: #f4f6ff;
 }
+
+#git-stat-total { color: #34d399; }
+#git-stat-streak { color: #e8c59e; }
+#git-stat-eaten { color: #a78bfa; }
 
 .git-panel {
   padding: 20px 22px;
@@ -2882,7 +2908,7 @@ a {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: #e8c59e;
+  color: #a5b4fc;
 }
 
 .git-panel-sub {

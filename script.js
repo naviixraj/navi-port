@@ -1515,7 +1515,7 @@
     const centerFlowerImg = document.getElementById('center-flower-img');
 
     function updateCenterFlower(p) {
-      if (!centerFlowerStage || !centerFlowerImg) return;
+      if (!centerFlowerStage) return;
       const clamped = Math.max(0, Math.min(1, p));
       // Smooth ease-out so the center blossom emerges early and petals/leaves complete by final page
       const eased = 1 - Math.pow(1 - clamped, 1.5);
@@ -1523,9 +1523,9 @@
       const outerR = Math.min(115, eased * 105 + 8).toFixed(1);
       const maskVal = `radial-gradient(circle at 50% 52%, rgba(0,0,0,1) ${innerR}%, rgba(0,0,0,0) ${outerR}%)`;
 
-      centerFlowerImg.style.webkitMaskImage = maskVal;
-      centerFlowerImg.style.maskImage = maskVal;
-      centerFlowerImg.style.opacity = `${(0.06 + eased * 0.24).toFixed(3)}`;
+      centerFlowerStage.style.webkitMaskImage = maskVal;
+      centerFlowerStage.style.maskImage = maskVal;
+      centerFlowerStage.style.opacity = `${(0.08 + eased * 0.32).toFixed(3)}`;
 
       const scale = (0.76 + eased * 0.24).toFixed(3);
       const rot = ((1 - eased) * -4).toFixed(2);

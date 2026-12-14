@@ -3104,17 +3104,30 @@ a {
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  will-change: transform, opacity;
+  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: transform, opacity, mask-image, -webkit-mask-image;
 }
 
 .center-flower-img {
   display: block;
   width: 100%;
   height: auto;
-  filter: invert(1) sepia(0.36) saturate(1.18) brightness(0.95) contrast(1.14);
-  mix-blend-mode: screen;
-  opacity: 0;
-  will-change: transform, opacity, mask-image, -webkit-mask-image;
+  filter: invert(1) brightness(1.04) contrast(1.2);
+}
+
+.center-flower-tint {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(circle at 30% 52%, rgba(244, 154, 140, 0.95) 0%, transparent 42%),
+    radial-gradient(circle at 52% 48%, rgba(246, 196, 120, 0.92) 0%, transparent 40%),
+    radial-gradient(circle at 64% 66%, rgba(235, 138, 158, 0.94) 0%, transparent 38%),
+    radial-gradient(circle at 22% 24%, rgba(126, 200, 158, 0.92) 0%, transparent 32%),
+    radial-gradient(circle at 66% 24%, rgba(126, 200, 158, 0.92) 0%, transparent 32%),
+    radial-gradient(circle at 82% 72%, rgba(126, 200, 158, 0.9) 0%, transparent 34%),
+    linear-gradient(135deg, #f3b58c 0%, #e8969e 52%, #9ad1aa 100%);
 }
 
 .side-rail {

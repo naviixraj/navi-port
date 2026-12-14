@@ -3170,9 +3170,26 @@ a {
   bottom: 14%;
 }
 
+.side-flower {
+  position: absolute;
+  bottom: 20px;
+  width: 116px;
+  height: 348px;
+  filter: drop-shadow(0 0 12px rgba(232, 197, 158, 0.14));
+}
+
+.side-flower-left {
+  left: 38px;
+}
+
+.side-flower-right {
+  right: 38px;
+}
+
 @media (max-width: 1120px) {
   .side-rail,
-  .side-orb {
+  .side-orb,
+  .side-flower {
     display: none;
   }
 }

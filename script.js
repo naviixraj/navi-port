@@ -1512,6 +1512,107 @@
     const glowLeft = document.getElementById('bg-glow-left');
     const glowRight = document.getElementById('bg-glow-right');
     const filigreeSvg = document.getElementById('bg-filigree-svg');
+    const flowerSvgs = [
+      document.getElementById('flower-cycle-left'),
+      document.getElementById('flower-cycle-right'),
+    ].filter(Boolean);
+
+    const flowerParts = flowerSvgs.map((svg) => {
+      const stem = svg.querySelector('.fl-stem');
+      const stemLen = stem ? stem.getTotalLength() : 300;
+      if (stem) {
+        stem.style.strokeDasharray = `${stemLen}`;
+        stem.style.strokeDashoffset = `${stemLen}`;
+      }
+      return {
+        seed: svg.querySelector('.fl-seed'),
+        stem,
+        stemLen,
+        leaf1: svg.querySelector('.fl-leaf-1'),
+        leaf2: svg.querySelector('.fl-leaf-2'),
+        leaf3: svg.querySelector('.fl-leaf-3'),
+        bloom: svg.querySelector('.fl-bloom'),
+        outerL: svg.querySelector('.fl-petal-outer-l'),
+        outerR: svg.querySelector('.fl-petal-outer-r'),
+        midL: svg.querySelector('.fl-petal-mid-l'),
+        midR: svg.querySelector('.fl-petal-mid-r'),
+        center: svg.querySelector('.fl-petal-center'),
+        core: svg.querySelector('.fl-core'),
+      };
+    });
+
+    function clamp01(v) {
+      return Math.max(0, Math.min(1, v));
+    }
+
+    function segProgress(p, start, end) {
+      return clamp01((p - start) / Math.max(0.0001, end - start));
+    }
+
+    function updateFlowerCycle(p) {
+      flowerParts.forEach((fp) => {
+        // 1. Seed sprouts at the ground (0.00 -> 0.14)
+        const seedGrow = segProgress(p, 0.0, 0.14);
+        if (fp.seed) {
+          const s = 0.55 + seedGrow * 0.55;
+          fp.seed.style.opacity = `${0.35 + seedGrow * 0.65}`;
+          fp.seed.style.transform = `scale(${s.toFixed(3)})`;
+          fp.seed.style.transformOrigin = '70px 396px';
+        }
+
+        // 2. Stem rises smoothly from ground to top (0.08 -> 0.68)
+        const stemGrow = segProgress(p, 0.08, 0.68);
+        if (fp.stem) {
+          fp.stem.style.strokeDashoffset = `${(fp.stemLen * (1 - stemGrow)).toFixed(2)}`;
+        }
+
+        // 3. Leaves unfurl sequentially as the stem passes each node
+        const l1 = segProgress(p, 0.22, 0.42);
+        if (fp.leaf1) {
+          fp.leaf1.style.opacity = `${l1}`;
+          fp.leaf1.style.transform = `scale(${(0.2 + l1 * 0.8).toFixed(3)}) rotate(${((1 - l1) * -18).toFixed(2)}deg)`;
+        }
+        const l2 = segProgress(p, 0.36, 0.56);
+        if (fp.leaf2) {
+          fp.leaf2.style.opacity = `${l2}`;
+          fp.leaf2.style.transform = `scale(${(0.2 + l2 * 0.8).toFixed(3)}) rotate(${((1 - l2) * 18).toFixed(2)}deg)`;
+        }
+        const l3 = segProgress(p, 0.50, 0.70);
+        if (fp.leaf3) {
+          fp.leaf3.style.opacity = `${l3}`;
+          fp.leaf3.style.transform = `scale(${(0.2 + l3 * 0.8).toFixed(3)}) rotate(${((1 - l3) * -15).toFixed(2)}deg)`;
+        }
+
+        // 4. Bud forms & petals open into full bloom at the final page (0.64 -> 1.00)
+        const budAppear = segProgress(p, 0.64, 0.78);
+        const bloomOpen = segProgress(p, 0.72, 1.0);
+        if (fp.bloom) {
+          fp.bloom.style.opacity = `${budAppear}`;
+          fp.bloom.style.transform = `scale(${(0.25 + budAppear * 0.75).toFixed(3)})`;
+        }
+        if (fp.outerL) {
+          fp.outerL.style.transform = `rotate(${((1 - bloomOpen) * 28).toFixed(2)}deg)`;
+        }
+        if (fp.outerR) {
+          fp.outerR.style.transform = `rotate(${((1 - bloomOpen) * -28).toFixed(2)}deg)`;
+        }
+        if (fp.midL) {
+          fp.midL.style.transform = `rotate(${((1 - bloomOpen) * 14).toFixed(2)}deg)`;
+        }
+        if (fp.midR) {
+          fp.midR.style.transform = `rotate(${((1 - bloomOpen) * -14).toFixed(2)}deg)`;
+        }
+        if (fp.center) {
+          fp.center.style.transform = `scaleY(${(0.7 + bloomOpen * 0.3).toFixed(3)})`;
+        }
+        if (fp.core) {
+          const coreProg = segProgress(p, 0.84, 1.0);
+          fp.core.style.opacity = `${coreProg}`;
+          fp.core.style.transform = `scale(${(0.4 + coreProg * 0.6).toFixed(3)})`;
+          fp.core.style.transformOrigin = '70px 72px';
+        }
+      });
+    }
 
     if (!container || !identitySection) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1574,12 +1675,16 @@
         filigreeSvg.style.transform = `translate3d(0, ${((0.5 - currentProgress) * 64).toFixed(1)}px, 0)`;
       }
 
+      updateFlowerCycle(currentProgress);
+
       if (Math.abs(targetProgress - currentProgress) > 0.0006) {
         window.requestAnimationFrame(render);
       } else {
         rafActive = false;
       }
     }
+
+    updateFlowerCycle(0);
 
     window.addEventListener('scroll', computeScrollTargets, { passive: true });
     window.addEventListener('resize', computeScrollTargets, { passive: true });

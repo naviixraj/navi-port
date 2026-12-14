@@ -1049,13 +1049,32 @@ a {
   overflow: hidden;
 }
 
+.ai-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 230px;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 8, 7, 0) 0%,
+    rgba(11, 8, 7, 0.38) 42%,
+    rgba(11, 8, 7, 0.82) 76%,
+    #0b0807 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
 .identity-section {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 96px 0 36px;
-  border-top: 1px solid var(--border);
+  border-top: none;
+  background: linear-gradient(180deg, #0b0807 0%, transparent 180px);
 }
 
 .hero-glow {
@@ -2298,7 +2317,7 @@ a {
 /* Sections */
 .section {
   padding: 72px 0;
-  border-top: 1px solid var(--border);
+  border-top: none;
 }
 
 .section-header {

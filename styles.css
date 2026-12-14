@@ -2,15 +2,15 @@
    DESIGN TOKENS & RESET
    ========================================================= */
 :root {
-  --bg: #04060d;
-  --surface: rgba(11, 15, 28, 0.62);
-  --surface-hover: rgba(18, 24, 44, 0.76);
-  --border: rgba(180, 200, 255, 0.11);
-  --border-bright: rgba(205, 220, 255, 0.24);
-  --text: #f4f6ff;
-  --text-muted: #9aa5c4;
-  --accent-cyan: #e8c59e;
-  --accent-gold: #8fa8ff;
+  --bg: #06070c;
+  --surface: rgba(14, 15, 20, 0.72);
+  --surface-hover: rgba(22, 23, 30, 0.84);
+  --border: rgba(243, 240, 236, 0.1);
+  --border-bright: rgba(243, 240, 236, 0.22);
+  --text: #f3f0ec;
+  --text-muted: #9c968f;
+  --accent-cyan: #d6b38c;
+  --accent-gold: #b88c5e;
   --font-display: 'Space Grotesk', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -478,8 +478,8 @@ a {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 1.5px;
-  background: linear-gradient(90deg, #e8c59e 0%, #818cf8 100%);
+  height: 1px;
+  background: #d6b38c;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -790,12 +790,8 @@ a {
 
 .ai-bio-title span {
   font-weight: 500;
-  background: linear-gradient(120deg, #f8fafc 10%, #e8c59e 56%, #a5b4fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: none;
-  filter: drop-shadow(0 4px 18px rgba(4, 6, 13, 0.55));
+  color: #d6b38c;
+  text-shadow: 0 4px 20px rgba(4, 6, 13, 0.65);
 }
 
 .ai-bio-bullets {
@@ -1167,7 +1163,7 @@ a {
 }
 
 .text-gradient {
-  background: linear-gradient(120deg, #f8fafc 10%, #e8c59e 54%, #a5b4fc 100%);
+  background: linear-gradient(120deg, #f3f0ec 25%, #d6b38c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -2399,17 +2395,16 @@ a {
   pointer-events: none;
 }
 
-.project-panel:nth-child(1) { --panel-accent: #e8c59e; }
-.project-panel:nth-child(2) { --panel-accent: #818cf8; }
-.project-panel:nth-child(3) { --panel-accent: #a78bfa; }
-.project-panel:nth-child(4) { --panel-accent: #34d399; }
+.project-panel {
+  --panel-accent: #d6b38c;
+}
 
 .project-panel.is-open {
-  border-color: color-mix(in srgb, var(--panel-accent, #e8c59e) 36%, transparent);
+  border-color: rgba(214, 179, 140, 0.34);
 }
 
 .project-panel.is-open .card-link {
-  color: var(--panel-accent, #e8c59e);
+  color: #d6b38c;
 }
 
 .panel-num {
@@ -2417,7 +2412,7 @@ a {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--panel-accent, #e8c59e);
+  color: #d6b38c;
 }
 
 .panel-vert-title {
@@ -2427,7 +2422,7 @@ a {
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #f4f6ff;
+  color: #f3f0ec;
   white-space: nowrap;
 }
 
@@ -2441,14 +2436,14 @@ a {
   justify-content: center;
   font-family: var(--font-mono);
   font-size: 0.9rem;
-  color: var(--panel-accent, #e8c59e);
+  color: #d6b38c;
   transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 .project-panel:not(.is-open):hover .panel-plus {
-  background: var(--panel-accent, #e8c59e);
-  border-color: var(--panel-accent, #e8c59e);
-  color: #04060d;
+  background: #d6b38c;
+  border-color: #d6b38c;
+  color: #06070c;
   transform: rotate(90deg);
 }
 
@@ -2616,10 +2611,7 @@ a {
   font-family: var(--font-display);
   font-size: 1.7rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #f8fafc 10%, #e8c59e 65%, #a5b4fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #f3f0ec;
 }
 
 .metric-label {
@@ -2640,13 +2632,8 @@ a {
   border-radius: 16px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 2px solid var(--stack-accent, #e8c59e);
   contain: layout style paint;
 }
-
-.stack-col:nth-child(1) { --stack-accent: #818cf8; }
-.stack-col:nth-child(2) { --stack-accent: #e8c59e; }
-.stack-col:nth-child(3) { --stack-accent: #34d399; }
 
 .stack-col h3 {
   font-family: var(--font-display);
@@ -2666,7 +2653,7 @@ a {
 
 .stack-col li::before {
   content: '▹ ';
-  color: var(--stack-accent, #e8c59e);
+  color: #d6b38c;
 }
 
 /* Footer */
@@ -2879,12 +2866,8 @@ a {
   font-family: 'Urbanist', var(--font-display);
   font-size: 1.45rem;
   font-weight: 700;
-  color: #f4f6ff;
+  color: #f3f0ec;
 }
-
-#git-stat-total { color: #34d399; }
-#git-stat-streak { color: #e8c59e; }
-#git-stat-eaten { color: #a78bfa; }
 
 .git-panel {
   padding: 20px 22px;
@@ -2915,7 +2898,7 @@ a {
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: #a5b4fc;
+  color: #d6b38c;
 }
 
 .git-panel-sub {
@@ -3156,13 +3139,13 @@ a {
 .bg-glow-left {
   left: -220px;
   top: 6%;
-  background: radial-gradient(circle, rgba(110, 140, 255, 0.11) 0%, rgba(70, 95, 200, 0.035) 44%, transparent 70%);
+  background: radial-gradient(circle, rgba(214, 179, 140, 0.1) 0%, rgba(160, 120, 80, 0.035) 44%, transparent 70%);
 }
 
 .bg-glow-right {
   right: -220px;
   bottom: 4%;
-  background: radial-gradient(circle, rgba(232, 197, 158, 0.09) 0%, rgba(140, 110, 180, 0.03) 44%, transparent 70%);
+  background: radial-gradient(circle, rgba(214, 179, 140, 0.08) 0%, rgba(140, 105, 70, 0.03) 44%, transparent 70%);
 }
 
 .side-rail {

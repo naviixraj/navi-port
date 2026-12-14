@@ -1511,110 +1511,6 @@
     const bgGrid = document.getElementById('bg-architect-grid');
     const glowLeft = document.getElementById('bg-glow-left');
     const glowRight = document.getElementById('bg-glow-right');
-    const filigreeSvg = document.getElementById('bg-filigree-svg');
-    const monumentSvgs = [
-      document.getElementById('arch-monument-left'),
-      document.getElementById('arch-monument-right'),
-    ].filter(Boolean);
-
-    const monumentParts = monumentSvgs.map((svg) => {
-      const main = svg.querySelector('.am-pillar-main');
-      const fluteL = svg.querySelector('.am-pillar-flute-l');
-      const fluteR = svg.querySelector('.am-pillar-flute-r');
-      const mainLen = main ? main.getTotalLength() : 290;
-      const fluteLen = fluteL ? fluteL.getTotalLength() : 265;
-      if (main) {
-        main.style.strokeDasharray = `${mainLen}`;
-        main.style.strokeDashoffset = `${mainLen}`;
-      }
-      [fluteL, fluteR].forEach((fl) => {
-        if (fl) {
-          fl.style.strokeDasharray = `${fluteLen}`;
-          fl.style.strokeDashoffset = `${fluteLen}`;
-        }
-      });
-      return {
-        plinth: svg.querySelector('.am-plinth'),
-        main,
-        mainLen,
-        fluteL,
-        fluteR,
-        fluteLen,
-        tier1: svg.querySelector('.am-tier-1'),
-        tier2: svg.querySelector('.am-tier-2'),
-        tier3: svg.querySelector('.am-tier-3'),
-        crown: svg.querySelector('.am-crown'),
-        crownRing: svg.querySelector('.am-crown-ring'),
-        crownCore: svg.querySelector('.am-crown-core'),
-      };
-    });
-
-    function clamp01(v) {
-      return Math.max(0, Math.min(1, v));
-    }
-
-    function segProgress(p, start, end) {
-      return clamp01((p - start) / Math.max(0.0001, end - start));
-    }
-
-    function updateMonumentCycle(p) {
-      monumentParts.forEach((mp) => {
-        // 1. Foundation plinth rises at the base (0.00 -> 0.14)
-        const plinthGrow = segProgress(p, 0.0, 0.14);
-        if (mp.plinth) {
-          mp.plinth.style.opacity = `${0.35 + plinthGrow * 0.65}`;
-          mp.plinth.style.transform = `scaleX(${(0.55 + plinthGrow * 0.45).toFixed(3)})`;
-          mp.plinth.style.transformOrigin = '70px 388px';
-        }
-
-        // 2. Central drafting pillar & flutes draw upward (0.08 -> 0.68)
-        const pillarGrow = segProgress(p, 0.08, 0.68);
-        if (mp.main) {
-          mp.main.style.strokeDashoffset = `${(mp.mainLen * (1 - pillarGrow)).toFixed(2)}`;
-        }
-        const fluteGrow = segProgress(p, 0.16, 0.72);
-        [mp.fluteL, mp.fluteR].forEach((fl) => {
-          if (fl) {
-            fl.style.strokeDashoffset = `${(mp.fluteLen * (1 - fluteGrow)).toFixed(2)}`;
-          }
-        });
-
-        // 3. Stepped architectural brackets unfold sequentially
-        const t1 = segProgress(p, 0.22, 0.42);
-        if (mp.tier1) {
-          mp.tier1.style.opacity = `${t1}`;
-          mp.tier1.style.transform = `scale(${(0.3 + t1 * 0.7).toFixed(3)})`;
-        }
-        const t2 = segProgress(p, 0.36, 0.56);
-        if (mp.tier2) {
-          mp.tier2.style.opacity = `${t2}`;
-          mp.tier2.style.transform = `scale(${(0.3 + t2 * 0.7).toFixed(3)})`;
-        }
-        const t3 = segProgress(p, 0.50, 0.70);
-        if (mp.tier3) {
-          mp.tier3.style.opacity = `${t3}`;
-          mp.tier3.style.transform = `scale(${(0.3 + t3 * 0.7).toFixed(3)})`;
-        }
-
-        // 4. Geometric apex diamond & halo ring assemble at final page (0.64 -> 1.00)
-        const crownAppear = segProgress(p, 0.64, 0.88);
-        const crownLock = segProgress(p, 0.74, 1.0);
-        if (mp.crown) {
-          mp.crown.style.opacity = `${crownAppear}`;
-          mp.crown.style.transform = `scale(${(0.35 + crownAppear * 0.65).toFixed(3)}) rotate(${((1 - crownLock) * 25).toFixed(2)}deg)`;
-        }
-        if (mp.crownRing) {
-          mp.crownRing.style.transform = `rotate(${(crownLock * 90).toFixed(2)}deg)`;
-          mp.crownRing.style.transformOrigin = '70px 68px';
-        }
-        if (mp.crownCore) {
-          const coreProg = segProgress(p, 0.85, 1.0);
-          mp.crownCore.style.opacity = `${coreProg}`;
-          mp.crownCore.style.transform = `scale(${(0.4 + coreProg * 0.6).toFixed(3)})`;
-          mp.crownCore.style.transformOrigin = '70px 68px';
-        }
-      });
-    }
 
     if (!container || !identitySection) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1673,11 +1569,6 @@
       if (glowRight) {
         glowRight.style.transform = `translate3d(${(-currentProgress * 45).toFixed(1)}px, ${(-currentProgress * 120).toFixed(1)}px, 0)`;
       }
-      if (filigreeSvg) {
-        filigreeSvg.style.transform = `translate3d(0, ${((0.5 - currentProgress) * 64).toFixed(1)}px, 0)`;
-      }
-
-      updateMonumentCycle(currentProgress);
 
       if (Math.abs(targetProgress - currentProgress) > 0.0006) {
         window.requestAnimationFrame(render);
@@ -1685,8 +1576,6 @@
         rafActive = false;
       }
     }
-
-    updateMonumentCycle(0);
 
     window.addEventListener('scroll', computeScrollTargets, { passive: true });
     window.addEventListener('resize', computeScrollTargets, { passive: true });

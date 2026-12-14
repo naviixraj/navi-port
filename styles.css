@@ -3067,7 +3067,7 @@ a {
   object-fit: cover;
   opacity: 0.78;
   filter: brightness(1.08) saturate(1.15) contrast(1.1);
-  transform: translateZ(0);
+  transform: scale(1.04) translateZ(0);
   will-change: transform;
   pointer-events: none;
 }

@@ -1475,6 +1475,8 @@
     let targetProgress = 0;
     let rafActive = false;
     let lastFrameTime = 0;
+    let lastScrollEventAt = 0;
+    let idleOrbAngle = 0;
     let cachedTriggerY = 120;
     let cachedMaxScroll = 1000;
 
@@ -1483,15 +1485,7 @@
       cachedMaxScroll = Math.max(cachedTriggerY + 1, document.documentElement.scrollHeight - window.innerHeight);
     }
 
-    function computeScrollTargets() {
-      const y = window.scrollY;
-      if (y >= cachedTriggerY) {
-        container.classList.add('is-active');
-      } else {
-        container.classList.remove('is-active');
-      }
-
-      targetProgress = Math.max(0, Math.min(1, (y - cachedTriggerY) / (cachedMaxScroll - cachedTriggerY)));
+    function ensureRaf() {
       if (!rafActive) {
         rafActive = true;
         lastFrameTime = 0;
@@ -1499,12 +1493,32 @@
       }
     }
 
+    function computeScrollTargets() {
+      const y = window.scrollY;
+      lastScrollEventAt = performance.now();
+
+      if (y >= cachedTriggerY) {
+        container.classList.add('is-active');
+      } else {
+        container.classList.remove('is-active');
+      }
+
+      targetProgress = Math.max(0, Math.min(1, (y - cachedTriggerY) / (cachedMaxScroll - cachedTriggerY)));
+      ensureRaf();
+    }
+
     function render(now) {
       const dt = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 1 / 60;
       lastFrameTime = now;
 
+      const isActive = container.classList.contains('is-active');
       const alpha = 1 - Math.exp(-11 * dt);
       currentProgress += (targetProgress - currentProgress) * alpha;
+
+      // Gentle continuous planetary revolution while user reads
+      if (isActive) {
+        idleOrbAngle = (idleOrbAngle + dt * 4.5) % 360;
+      }
 
       const railTravel = Math.max(160, window.innerHeight - 200);
       const yLeft = 24 + currentProgress * railTravel;
@@ -1517,8 +1531,8 @@
         nodeRight.style.transform = `translate3d(0, ${yRight.toFixed(1)}px, 0) rotate(45deg)`;
       }
 
-      const rotDeg = currentProgress * 110;
-      const driftY = (currentProgress - 0.5) * 90;
+      const rotDeg = currentProgress * 110 + idleOrbAngle;
+      const driftY = (currentProgress - 0.5) * 90 + Math.sin(now * 0.00045) * 10;
       if (orbLeft) {
         orbLeft.style.transform = `translate3d(0, ${driftY.toFixed(1)}px, 0) rotate(${rotDeg.toFixed(2)}deg)`;
       }
@@ -1529,27 +1543,50 @@
       if (bgGrid) {
         bgGrid.style.transform = `translate3d(0, ${(-currentProgress * 72).toFixed(1)}px, 0)`;
       }
+      const breatheX = Math.sin(now * 0.00038) * 18;
+      const breatheY = Math.cos(now * 0.00032) * 14;
       if (glowLeft) {
-        glowLeft.style.transform = `translate3d(${(currentProgress * 45).toFixed(1)}px, ${(currentProgress * 120).toFixed(1)}px, 0)`;
+        glowLeft.style.transform = `translate3d(${(currentProgress * 45 + breatheX).toFixed(1)}px, ${(currentProgress * 120 + breatheY).toFixed(1)}px, 0)`;
       }
       if (glowRight) {
-        glowRight.style.transform = `translate3d(${(-currentProgress * 45).toFixed(1)}px, ${(-currentProgress * 120).toFixed(1)}px, 0)`;
+        glowRight.style.transform = `translate3d(${(-currentProgress * 45 - breatheX).toFixed(1)}px, ${(-currentProgress * 120 - breatheY).toFixed(1)}px, 0)`;
       }
 
-      // Sync 30s all-intra fastdecode background video smoothly on both fast & slow scrolls
+      const isActivelyScrolling =
+        now - lastScrollEventAt < 220 || Math.abs(targetProgress - currentProgress) > 0.0012;
+
       if (bgVideo && bgVideo.readyState >= 1) {
-        if (!bgVideo.paused) bgVideo.pause();
-        const targetVideoTime = currentProgress * bgVideoDuration;
-        const videoAlpha = 1 - Math.exp(-12 * dt);
-        bgSmoothTime += (targetVideoTime - bgSmoothTime) * videoAlpha;
-        const seekReady = !bgVideo.seeking || now - lastSeekDispatch > 45;
-        if (seekReady && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.015) {
-          bgVideo.currentTime = Math.max(0, Math.min(bgVideoDuration, bgSmoothTime));
-          lastSeekDispatch = now;
+        // Subtle slow orbital camera drift on the space backdrop
+        const vidSwayX = Math.sin(now * 0.00028) * 10;
+        const vidSwayY = Math.cos(now * 0.00022) * 8;
+        bgVideo.style.transform = `scale(1.04) translate3d(${vidSwayX.toFixed(1)}px, ${vidSwayY.toFixed(1)}px, 0)`;
+
+        if (!isActive) {
+          if (!bgVideo.paused) bgVideo.pause();
+        } else if (isActivelyScrolling) {
+          // Scroll-driven scrubbing (forward & backward)
+          if (!bgVideo.paused) bgVideo.pause();
+          const targetVideoTime = currentProgress * bgVideoDuration;
+          const videoAlpha = 1 - Math.exp(-12 * dt);
+          bgSmoothTime += (targetVideoTime - bgSmoothTime) * videoAlpha;
+          const seekReady = !bgVideo.seeking || now - lastSeekDispatch > 45;
+          if (seekReady && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.015) {
+            bgVideo.currentTime = Math.max(0, Math.min(bgVideoDuration, bgSmoothTime));
+            lastSeekDispatch = now;
+          }
+        } else {
+          // Paused reading: serene 0.28x slow-motion cosmic revolution
+          if (Math.abs(bgVideo.playbackRate - 0.28) > 0.02) {
+            bgVideo.playbackRate = 0.28;
+          }
+          if (bgVideo.paused) {
+            bgVideo.play().catch(() => {});
+          }
+          bgSmoothTime = bgVideo.currentTime;
         }
       }
 
-      if (Math.abs(targetProgress - currentProgress) > 0.0003 || Math.abs(currentProgress * bgVideoDuration - bgSmoothTime) > 0.015) {
+      if (isActive || Math.abs(targetProgress - currentProgress) > 0.0003) {
         window.requestAnimationFrame(render);
       } else {
         rafActive = false;

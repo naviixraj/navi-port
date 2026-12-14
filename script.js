@@ -535,85 +535,17 @@
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!prefersReducedMotion) {
-    let targetScrollY = window.scrollY;
-    let currentScrollY = window.scrollY;
-    let scrollRaf = null;
-    const htmlEl = document.documentElement;
-
-    function getMaxScroll() {
-      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    }
-
-    let lastScrollFrame = 0;
-
-    function stepSmoothScroll(now) {
-      const dt = lastScrollFrame ? Math.min(0.05, (now - lastScrollFrame) / 1000) : 1 / 60;
-      lastScrollFrame = now;
-      const diff = targetScrollY - currentScrollY;
-      if (Math.abs(diff) < 0.35) {
-        currentScrollY = targetScrollY;
-        window.scrollTo({ top: currentScrollY, behavior: 'instant' });
-        htmlEl.style.scrollBehavior = '';
-        scrollRaf = null;
-        lastScrollFrame = 0;
-        return;
-      }
-      const alpha = 1 - Math.exp(-9.5 * dt);
-      currentScrollY += diff * alpha;
-      window.scrollTo({ top: currentScrollY, behavior: 'instant' });
-      scrollRaf = window.requestAnimationFrame(stepSmoothScroll);
-    }
-
-    function startSmoothScrollTo(nextY) {
-      targetScrollY = Math.max(0, Math.min(getMaxScroll(), nextY));
-      if (!scrollRaf) {
-        currentScrollY = window.scrollY;
-        lastScrollFrame = 0;
-        htmlEl.style.scrollBehavior = 'auto';
-        scrollRaf = window.requestAnimationFrame(stepSmoothScroll);
-      }
-    }
-
-    window.addEventListener(
-      'wheel',
-      (e) => {
-        if (document.body.classList.contains('is-loading') || e.ctrlKey) return;
-        e.preventDefault();
-        const delta = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaY;
-        if (!scrollRaf) {
-          targetScrollY = window.scrollY;
-          currentScrollY = window.scrollY;
-        }
-        startSmoothScrollTo(targetScrollY + delta * 0.95);
-      },
-      { passive: false }
-    );
-
-    // Keep state synced if user drags scrollbar or uses keyboard
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!scrollRaf) {
-          currentScrollY = window.scrollY;
-          targetScrollY = window.scrollY;
-        }
-      },
-      { passive: true }
-    );
-
-    // Smoothly glide to section when clicking navbar/anchor links
-    document.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const id = link.getAttribute('href');
-        if (!id || id === '#') return;
-        const target = document.querySelector(id);
-        if (!target) return;
-        e.preventDefault();
-        startSmoothScrollTo(target.getBoundingClientRect().top + window.scrollY);
-      });
+  // Use native GPU-composited scrolling (never hijack wheel) + smooth anchor links
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
     });
-  }
+  });
 
   // GITHUB ACTIVITY: Interactive Contribution Snake + 30-Day Commit Graph + Live @naviixraj Feed
   (function initGitActivity() {
@@ -1523,6 +1455,8 @@
     let bgVideoDuration = 30;
     let bgSmoothTime = 0;
     let lastSeekDispatch = 0;
+    let smoothRate = 1;
+    let lastForwardAt = 0;
 
     if (bgVideo) {
       bgVideo.pause();
@@ -1605,27 +1539,30 @@
         const targetVideoTime = currentProgress * bgVideoDuration;
         const speedSecPerSec = (deltaProg * bgVideoDuration) / Math.max(dt, 0.008);
 
-        if (speedSecPerSec > 0.08) {
-          // Forward scroll: hardware-decoded play() with scroll-matched playbackRate
-          const rate = Math.max(0.5, Math.min(3.5, speedSecPerSec));
-          if (Math.abs(bgVideo.playbackRate - rate) > 0.08) {
-            bgVideo.playbackRate = rate;
+        if (speedSecPerSec > 0.04) {
+          lastForwardAt = now;
+          const desiredRate = Math.max(0.55, Math.min(2.8, speedSecPerSec));
+          smoothRate += (desiredRate - smoothRate) * 0.18;
+          if (Math.abs(bgVideo.playbackRate - smoothRate) > 0.05) {
+            bgVideo.playbackRate = smoothRate;
           }
           if (bgVideo.paused && bgVideo.currentTime < bgVideoDuration - 0.05) {
             bgVideo.play().catch(() => {});
           }
-          // Gentle drift correction only if far out of sync
-          if (Math.abs(bgVideo.currentTime - targetVideoTime) > 1.2 && !bgVideo.seeking) {
+          if (Math.abs(bgVideo.currentTime - targetVideoTime) > 1.8 && !bgVideo.seeking) {
             bgVideo.currentTime = targetVideoTime;
           }
-        } else if (speedSecPerSec < -0.08) {
-          // Backward scroll: pause forward play and smoothly step backward
+        } else if (speedSecPerSec < -0.04) {
           if (!bgVideo.paused) bgVideo.pause();
-          bgSmoothTime += (targetVideoTime - bgSmoothTime) * 0.28;
-          if ((!bgVideo.seeking || now - lastSeekDispatch > 110) && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.03) {
+          bgSmoothTime += (targetVideoTime - bgSmoothTime) * 0.25;
+          if (now - lastSeekDispatch > 90 && !bgVideo.seeking && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.035) {
             bgVideo.currentTime = Math.max(0, Math.min(bgVideoDuration, bgSmoothTime));
             lastSeekDispatch = now;
           }
+        } else if (now - lastForwardAt < 140) {
+          // Gently coast down before pausing so wheel ticks stay seamless
+          smoothRate += (0.5 - smoothRate) * 0.2;
+          bgVideo.playbackRate = Math.max(0.5, smoothRate);
         } else {
           if (!bgVideo.paused) bgVideo.pause();
           bgSmoothTime = bgVideo.currentTime;

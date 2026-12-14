@@ -3170,7 +3170,7 @@ a {
   bottom: 14%;
 }
 
-.side-flower {
+.side-monument {
   position: absolute;
   bottom: 20px;
   width: 116px;
@@ -3178,18 +3178,18 @@ a {
   filter: drop-shadow(0 0 12px rgba(232, 197, 158, 0.14));
 }
 
-.side-flower-left {
+.side-monument-left {
   left: 38px;
 }
 
-.side-flower-right {
+.side-monument-right {
   right: 38px;
 }
 
 @media (max-width: 1120px) {
   .side-rail,
   .side-orb,
-  .side-flower {
+  .side-monument {
     display: none;
   }
 }

@@ -1512,32 +1512,40 @@
     const glowLeft = document.getElementById('bg-glow-left');
     const glowRight = document.getElementById('bg-glow-right');
     const filigreeSvg = document.getElementById('bg-filigree-svg');
-    const flowerSvgs = [
-      document.getElementById('flower-cycle-left'),
-      document.getElementById('flower-cycle-right'),
+    const monumentSvgs = [
+      document.getElementById('arch-monument-left'),
+      document.getElementById('arch-monument-right'),
     ].filter(Boolean);
 
-    const flowerParts = flowerSvgs.map((svg) => {
-      const stem = svg.querySelector('.fl-stem');
-      const stemLen = stem ? stem.getTotalLength() : 300;
-      if (stem) {
-        stem.style.strokeDasharray = `${stemLen}`;
-        stem.style.strokeDashoffset = `${stemLen}`;
+    const monumentParts = monumentSvgs.map((svg) => {
+      const main = svg.querySelector('.am-pillar-main');
+      const fluteL = svg.querySelector('.am-pillar-flute-l');
+      const fluteR = svg.querySelector('.am-pillar-flute-r');
+      const mainLen = main ? main.getTotalLength() : 290;
+      const fluteLen = fluteL ? fluteL.getTotalLength() : 265;
+      if (main) {
+        main.style.strokeDasharray = `${mainLen}`;
+        main.style.strokeDashoffset = `${mainLen}`;
       }
+      [fluteL, fluteR].forEach((fl) => {
+        if (fl) {
+          fl.style.strokeDasharray = `${fluteLen}`;
+          fl.style.strokeDashoffset = `${fluteLen}`;
+        }
+      });
       return {
-        seed: svg.querySelector('.fl-seed'),
-        stem,
-        stemLen,
-        leaf1: svg.querySelector('.fl-leaf-1'),
-        leaf2: svg.querySelector('.fl-leaf-2'),
-        leaf3: svg.querySelector('.fl-leaf-3'),
-        bloom: svg.querySelector('.fl-bloom'),
-        outerL: svg.querySelector('.fl-petal-outer-l'),
-        outerR: svg.querySelector('.fl-petal-outer-r'),
-        midL: svg.querySelector('.fl-petal-mid-l'),
-        midR: svg.querySelector('.fl-petal-mid-r'),
-        center: svg.querySelector('.fl-petal-center'),
-        core: svg.querySelector('.fl-core'),
+        plinth: svg.querySelector('.am-plinth'),
+        main,
+        mainLen,
+        fluteL,
+        fluteR,
+        fluteLen,
+        tier1: svg.querySelector('.am-tier-1'),
+        tier2: svg.querySelector('.am-tier-2'),
+        tier3: svg.querySelector('.am-tier-3'),
+        crown: svg.querySelector('.am-crown'),
+        crownRing: svg.querySelector('.am-crown-ring'),
+        crownCore: svg.querySelector('.am-crown-core'),
       };
     });
 
@@ -1549,67 +1557,61 @@
       return clamp01((p - start) / Math.max(0.0001, end - start));
     }
 
-    function updateFlowerCycle(p) {
-      flowerParts.forEach((fp) => {
-        // 1. Seed sprouts at the ground (0.00 -> 0.14)
-        const seedGrow = segProgress(p, 0.0, 0.14);
-        if (fp.seed) {
-          const s = 0.55 + seedGrow * 0.55;
-          fp.seed.style.opacity = `${0.35 + seedGrow * 0.65}`;
-          fp.seed.style.transform = `scale(${s.toFixed(3)})`;
-          fp.seed.style.transformOrigin = '70px 396px';
+    function updateMonumentCycle(p) {
+      monumentParts.forEach((mp) => {
+        // 1. Foundation plinth rises at the base (0.00 -> 0.14)
+        const plinthGrow = segProgress(p, 0.0, 0.14);
+        if (mp.plinth) {
+          mp.plinth.style.opacity = `${0.35 + plinthGrow * 0.65}`;
+          mp.plinth.style.transform = `scaleX(${(0.55 + plinthGrow * 0.45).toFixed(3)})`;
+          mp.plinth.style.transformOrigin = '70px 388px';
         }
 
-        // 2. Stem rises smoothly from ground to top (0.08 -> 0.68)
-        const stemGrow = segProgress(p, 0.08, 0.68);
-        if (fp.stem) {
-          fp.stem.style.strokeDashoffset = `${(fp.stemLen * (1 - stemGrow)).toFixed(2)}`;
+        // 2. Central drafting pillar & flutes draw upward (0.08 -> 0.68)
+        const pillarGrow = segProgress(p, 0.08, 0.68);
+        if (mp.main) {
+          mp.main.style.strokeDashoffset = `${(mp.mainLen * (1 - pillarGrow)).toFixed(2)}`;
+        }
+        const fluteGrow = segProgress(p, 0.16, 0.72);
+        [mp.fluteL, mp.fluteR].forEach((fl) => {
+          if (fl) {
+            fl.style.strokeDashoffset = `${(mp.fluteLen * (1 - fluteGrow)).toFixed(2)}`;
+          }
+        });
+
+        // 3. Stepped architectural brackets unfold sequentially
+        const t1 = segProgress(p, 0.22, 0.42);
+        if (mp.tier1) {
+          mp.tier1.style.opacity = `${t1}`;
+          mp.tier1.style.transform = `scale(${(0.3 + t1 * 0.7).toFixed(3)})`;
+        }
+        const t2 = segProgress(p, 0.36, 0.56);
+        if (mp.tier2) {
+          mp.tier2.style.opacity = `${t2}`;
+          mp.tier2.style.transform = `scale(${(0.3 + t2 * 0.7).toFixed(3)})`;
+        }
+        const t3 = segProgress(p, 0.50, 0.70);
+        if (mp.tier3) {
+          mp.tier3.style.opacity = `${t3}`;
+          mp.tier3.style.transform = `scale(${(0.3 + t3 * 0.7).toFixed(3)})`;
         }
 
-        // 3. Leaves unfurl sequentially as the stem passes each node
-        const l1 = segProgress(p, 0.22, 0.42);
-        if (fp.leaf1) {
-          fp.leaf1.style.opacity = `${l1}`;
-          fp.leaf1.style.transform = `scale(${(0.2 + l1 * 0.8).toFixed(3)}) rotate(${((1 - l1) * -18).toFixed(2)}deg)`;
+        // 4. Geometric apex diamond & halo ring assemble at final page (0.64 -> 1.00)
+        const crownAppear = segProgress(p, 0.64, 0.88);
+        const crownLock = segProgress(p, 0.74, 1.0);
+        if (mp.crown) {
+          mp.crown.style.opacity = `${crownAppear}`;
+          mp.crown.style.transform = `scale(${(0.35 + crownAppear * 0.65).toFixed(3)}) rotate(${((1 - crownLock) * 25).toFixed(2)}deg)`;
         }
-        const l2 = segProgress(p, 0.36, 0.56);
-        if (fp.leaf2) {
-          fp.leaf2.style.opacity = `${l2}`;
-          fp.leaf2.style.transform = `scale(${(0.2 + l2 * 0.8).toFixed(3)}) rotate(${((1 - l2) * 18).toFixed(2)}deg)`;
+        if (mp.crownRing) {
+          mp.crownRing.style.transform = `rotate(${(crownLock * 90).toFixed(2)}deg)`;
+          mp.crownRing.style.transformOrigin = '70px 68px';
         }
-        const l3 = segProgress(p, 0.50, 0.70);
-        if (fp.leaf3) {
-          fp.leaf3.style.opacity = `${l3}`;
-          fp.leaf3.style.transform = `scale(${(0.2 + l3 * 0.8).toFixed(3)}) rotate(${((1 - l3) * -15).toFixed(2)}deg)`;
-        }
-
-        // 4. Bud forms & petals open into full bloom at the final page (0.64 -> 1.00)
-        const budAppear = segProgress(p, 0.64, 0.78);
-        const bloomOpen = segProgress(p, 0.72, 1.0);
-        if (fp.bloom) {
-          fp.bloom.style.opacity = `${budAppear}`;
-          fp.bloom.style.transform = `scale(${(0.25 + budAppear * 0.75).toFixed(3)})`;
-        }
-        if (fp.outerL) {
-          fp.outerL.style.transform = `rotate(${((1 - bloomOpen) * 28).toFixed(2)}deg)`;
-        }
-        if (fp.outerR) {
-          fp.outerR.style.transform = `rotate(${((1 - bloomOpen) * -28).toFixed(2)}deg)`;
-        }
-        if (fp.midL) {
-          fp.midL.style.transform = `rotate(${((1 - bloomOpen) * 14).toFixed(2)}deg)`;
-        }
-        if (fp.midR) {
-          fp.midR.style.transform = `rotate(${((1 - bloomOpen) * -14).toFixed(2)}deg)`;
-        }
-        if (fp.center) {
-          fp.center.style.transform = `scaleY(${(0.7 + bloomOpen * 0.3).toFixed(3)})`;
-        }
-        if (fp.core) {
-          const coreProg = segProgress(p, 0.84, 1.0);
-          fp.core.style.opacity = `${coreProg}`;
-          fp.core.style.transform = `scale(${(0.4 + coreProg * 0.6).toFixed(3)})`;
-          fp.core.style.transformOrigin = '70px 72px';
+        if (mp.crownCore) {
+          const coreProg = segProgress(p, 0.85, 1.0);
+          mp.crownCore.style.opacity = `${coreProg}`;
+          mp.crownCore.style.transform = `scale(${(0.4 + coreProg * 0.6).toFixed(3)})`;
+          mp.crownCore.style.transformOrigin = '70px 68px';
         }
       });
     }
@@ -1675,7 +1677,7 @@
         filigreeSvg.style.transform = `translate3d(0, ${((0.5 - currentProgress) * 64).toFixed(1)}px, 0)`;
       }
 
-      updateFlowerCycle(currentProgress);
+      updateMonumentCycle(currentProgress);
 
       if (Math.abs(targetProgress - currentProgress) > 0.0006) {
         window.requestAnimationFrame(render);
@@ -1684,7 +1686,7 @@
       }
     }
 
-    updateFlowerCycle(0);
+    updateMonumentCycle(0);
 
     window.addEventListener('scroll', computeScrollTargets, { passive: true });
     window.addEventListener('resize', computeScrollTargets, { passive: true });

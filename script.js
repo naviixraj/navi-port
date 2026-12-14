@@ -1508,6 +1508,10 @@
     const orbRight = document.getElementById('side-orb-right');
     const nodeLeft = document.getElementById('side-node-left');
     const nodeRight = document.getElementById('side-node-right');
+    const bgGrid = document.getElementById('bg-architect-grid');
+    const glowLeft = document.getElementById('bg-glow-left');
+    const glowRight = document.getElementById('bg-glow-right');
+    const filigreeSvg = document.getElementById('bg-filigree-svg');
 
     if (!container || !identitySection) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1555,6 +1559,19 @@
       }
       if (orbRight) {
         orbRight.style.transform = `translate3d(0, ${(-driftY).toFixed(1)}px, 0) rotate(${(-rotDeg * 1.15).toFixed(2)}deg)`;
+      }
+
+      if (bgGrid) {
+        bgGrid.style.transform = `translate3d(0, ${(-currentProgress * 72).toFixed(1)}px, 0)`;
+      }
+      if (glowLeft) {
+        glowLeft.style.transform = `translate3d(${(currentProgress * 45).toFixed(1)}px, ${(currentProgress * 120).toFixed(1)}px, 0)`;
+      }
+      if (glowRight) {
+        glowRight.style.transform = `translate3d(${(-currentProgress * 45).toFixed(1)}px, ${(-currentProgress * 120).toFixed(1)}px, 0)`;
+      }
+      if (filigreeSvg) {
+        filigreeSvg.style.transform = `translate3d(0, ${((0.5 - currentProgress) * 64).toFixed(1)}px, 0)`;
       }
 
       if (Math.abs(targetProgress - currentProgress) > 0.0006) {

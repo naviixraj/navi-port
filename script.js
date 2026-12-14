@@ -1475,19 +1475,23 @@
     let targetProgress = 0;
     let rafActive = false;
     let lastFrameTime = 0;
+    let cachedTriggerY = 120;
+    let cachedMaxScroll = 1000;
+
+    function measureLayout() {
+      cachedTriggerY = Math.max(120, identitySection.offsetTop - window.innerHeight * 0.45);
+      cachedMaxScroll = Math.max(cachedTriggerY + 1, document.documentElement.scrollHeight - window.innerHeight);
+    }
 
     function computeScrollTargets() {
-      const triggerY = Math.max(120, identitySection.offsetTop - window.innerHeight * 0.45);
-      const maxScroll = Math.max(triggerY + 1, document.documentElement.scrollHeight - window.innerHeight);
       const y = window.scrollY;
-
-      if (y >= triggerY) {
+      if (y >= cachedTriggerY) {
         container.classList.add('is-active');
       } else {
         container.classList.remove('is-active');
       }
 
-      targetProgress = Math.max(0, Math.min(1, (y - triggerY) / (maxScroll - triggerY)));
+      targetProgress = Math.max(0, Math.min(1, (y - cachedTriggerY) / (cachedMaxScroll - cachedTriggerY)));
       if (!rafActive) {
         rafActive = true;
         lastFrameTime = 0;
@@ -1499,10 +1503,8 @@
       const dt = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 1 / 60;
       lastFrameTime = now;
 
-      const prevProgress = currentProgress;
-      const alpha = 1 - Math.exp(-10 * dt);
+      const alpha = 1 - Math.exp(-11 * dt);
       currentProgress += (targetProgress - currentProgress) * alpha;
-      const deltaProg = currentProgress - prevProgress;
 
       const railTravel = Math.max(160, window.innerHeight - 200);
       const yLeft = 24 + currentProgress * railTravel;
@@ -1534,26 +1536,33 @@
         glowRight.style.transform = `translate3d(${(-currentProgress * 45).toFixed(1)}px, ${(-currentProgress * 120).toFixed(1)}px, 0)`;
       }
 
-      // Sync 30s all-intra background video smoothly both forward & backward with scroll
+      // Sync 30s all-intra fastdecode background video smoothly on both fast & slow scrolls
       if (bgVideo && bgVideo.readyState >= 1) {
         if (!bgVideo.paused) bgVideo.pause();
         const targetVideoTime = currentProgress * bgVideoDuration;
-        const videoAlpha = 1 - Math.exp(-14 * dt);
+        const videoAlpha = 1 - Math.exp(-12 * dt);
         bgSmoothTime += (targetVideoTime - bgSmoothTime) * videoAlpha;
-        if (!bgVideo.seeking && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.008) {
+        const seekReady = !bgVideo.seeking || now - lastSeekDispatch > 45;
+        if (seekReady && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.015) {
           bgVideo.currentTime = Math.max(0, Math.min(bgVideoDuration, bgSmoothTime));
+          lastSeekDispatch = now;
         }
       }
 
-      if (Math.abs(targetProgress - currentProgress) > 0.0003 || Math.abs(currentProgress * bgVideoDuration - bgSmoothTime) > 0.01) {
+      if (Math.abs(targetProgress - currentProgress) > 0.0003 || Math.abs(currentProgress * bgVideoDuration - bgSmoothTime) > 0.015) {
         window.requestAnimationFrame(render);
       } else {
         rafActive = false;
       }
     }
 
+    measureLayout();
     window.addEventListener('scroll', computeScrollTargets, { passive: true });
-    window.addEventListener('resize', computeScrollTargets, { passive: true });
+    window.addEventListener('resize', () => {
+      measureLayout();
+      computeScrollTargets();
+    }, { passive: true });
+    window.addEventListener('load', measureLayout, { passive: true });
     computeScrollTargets();
   })();
 

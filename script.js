@@ -1512,12 +1512,14 @@
       lastFrameTime = now;
 
       const isActive = container.classList.contains('is-active');
-      const alpha = 1 - Math.exp(-11 * dt);
+      const prevProgress = currentProgress;
+      const alpha = 1 - Math.exp(-6.5 * dt);
       currentProgress += (targetProgress - currentProgress) * alpha;
+      const deltaProg = currentProgress - prevProgress;
 
       // Gentle continuous planetary revolution while user reads
       if (isActive) {
-        idleOrbAngle = (idleOrbAngle + dt * 4.5) % 360;
+        idleOrbAngle = (idleOrbAngle + dt * 3.8) % 360;
       }
 
       const railTravel = Math.max(160, window.innerHeight - 200);
@@ -1550,31 +1552,36 @@
         glowRight.style.transform = `translate3d(${(-currentProgress * 45).toFixed(1)}px, ${(-currentProgress * 120).toFixed(1)}px, 0)`;
       }
 
-      const isActivelyScrolling =
-        now - lastScrollEventAt < 220 || Math.abs(targetProgress - currentProgress) > 0.0012;
-
       if (bgVideo && bgVideo.readyState >= 1) {
+        const scrollVelSec = (deltaProg * bgVideoDuration) / Math.max(dt, 0.008);
+        const isReversing =
+          (now - lastScrollEventAt < 200 || Math.abs(targetProgress - currentProgress) > 0.0008) &&
+          scrollVelSec < -0.05;
+
         if (!isActive) {
           if (!bgVideo.paused) bgVideo.pause();
-        } else if (isActivelyScrolling) {
-          // Scroll-driven scrubbing (forward & backward)
+        } else if (isReversing) {
+          // Smooth backward scrubbing on reverse scroll
           if (!bgVideo.paused) bgVideo.pause();
           const targetVideoTime = currentProgress * bgVideoDuration;
-          const videoAlpha = 1 - Math.exp(-12 * dt);
-          bgSmoothTime += (targetVideoTime - bgSmoothTime) * videoAlpha;
-          const seekReady = !bgVideo.seeking || now - lastSeekDispatch > 45;
+          const revAlpha = 1 - Math.exp(-9 * dt);
+          bgSmoothTime += (targetVideoTime - bgSmoothTime) * revAlpha;
+          const seekReady = !bgVideo.seeking || now - lastSeekDispatch > 40;
           if (seekReady && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.015) {
             bgVideo.currentTime = Math.max(0, Math.min(bgVideoDuration, bgSmoothTime));
             lastSeekDispatch = now;
           }
         } else {
-          // Paused reading: smooth 0.5x slow revolution; stop cleanly at the end without repeating
+          // Forward scroll & idle reading share continuous hardware play() with silky rate easing
           const nearEnd = bgVideo.currentTime >= bgVideoDuration - 0.12 || currentProgress >= 0.995;
           if (nearEnd) {
             if (!bgVideo.paused) bgVideo.pause();
           } else {
-            if (Math.abs(bgVideo.playbackRate - 0.5) > 0.02) {
-              bgVideo.playbackRate = 0.5;
+            const desiredRate =
+              scrollVelSec > 0.05 ? Math.max(0.5, Math.min(2.6, 0.5 + scrollVelSec * 0.85)) : 0.5;
+            smoothRate += (desiredRate - smoothRate) * (1 - Math.exp(-7 * dt));
+            if (Math.abs(bgVideo.playbackRate - smoothRate) > 0.03) {
+              bgVideo.playbackRate = Math.max(0.5, Math.min(2.6, smoothRate));
             }
             if (bgVideo.paused) {
               bgVideo.play().catch(() => {});

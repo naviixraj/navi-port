@@ -469,14 +469,27 @@
       targetY = -ny * 14;
     });
 
+    let roomRaf = null;
+    function kickRoomDepth() {
+      if (!roomRaf && window.scrollY < window.innerHeight) {
+        roomRaf = window.requestAnimationFrame(animateRoomDepth);
+      }
+    }
+
+    aiHero.addEventListener('pointermove', kickRoomDepth, { passive: true });
     aiHero.addEventListener('mouseleave', () => {
       targetX = 0;
       targetY = 0;
+      kickRoomDepth();
     });
 
     function animateRoomDepth() {
-      curX += (targetX - curX) * 0.06;
-      curY += (targetY - curY) * 0.06;
+      if (window.scrollY >= window.innerHeight) {
+        roomRaf = null;
+        return;
+      }
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
       const rx = (curY * 0.09).toFixed(3);
       const ry = (-curX * 0.08).toFixed(3);
 
@@ -492,10 +505,12 @@
       aiHero.style.setProperty('--char-rx', `${(curY * 0.05).toFixed(3)}deg`);
       aiHero.style.setProperty('--char-ry', `${(-curX * 0.05).toFixed(3)}deg`);
 
-      window.requestAnimationFrame(animateRoomDepth);
+      if (Math.abs(targetX - curX) > 0.02 || Math.abs(targetY - curY) > 0.02) {
+        roomRaf = window.requestAnimationFrame(animateRoomDepth);
+      } else {
+        roomRaf = null;
+      }
     }
-
-    window.requestAnimationFrame(animateRoomDepth);
   }
 
   // Transparent navbar over Page 1 Hero, dark glass when scrolled to light sections

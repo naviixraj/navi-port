@@ -3094,6 +3094,29 @@ a {
   background: radial-gradient(circle, rgba(232, 197, 158, 0.11) 0%, rgba(140, 90, 50, 0.04) 52%, transparent 74%);
 }
 
+.center-flower-stage {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(720px, 84vw);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.center-flower-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: invert(1) sepia(0.36) saturate(1.18) brightness(0.95) contrast(1.14);
+  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: transform, opacity, mask-image, -webkit-mask-image;
+}
+
 .side-rail {
   position: absolute;
   top: 108px;

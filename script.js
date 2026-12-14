@@ -1511,6 +1511,26 @@
     const bgGrid = document.getElementById('bg-architect-grid');
     const glowLeft = document.getElementById('bg-glow-left');
     const glowRight = document.getElementById('bg-glow-right');
+    const centerFlowerStage = document.getElementById('center-flower-stage');
+    const centerFlowerImg = document.getElementById('center-flower-img');
+
+    function updateCenterFlower(p) {
+      if (!centerFlowerStage || !centerFlowerImg) return;
+      const clamped = Math.max(0, Math.min(1, p));
+      // Smooth ease-out so the center blossom emerges early and petals/leaves complete by final page
+      const eased = 1 - Math.pow(1 - clamped, 1.5);
+      const innerR = (eased * 78).toFixed(1);
+      const outerR = Math.min(115, eased * 105 + 8).toFixed(1);
+      const maskVal = `radial-gradient(circle at 50% 52%, rgba(0,0,0,1) ${innerR}%, rgba(0,0,0,0) ${outerR}%)`;
+
+      centerFlowerImg.style.webkitMaskImage = maskVal;
+      centerFlowerImg.style.maskImage = maskVal;
+      centerFlowerImg.style.opacity = `${(0.06 + eased * 0.24).toFixed(3)}`;
+
+      const scale = (0.76 + eased * 0.24).toFixed(3);
+      const rot = ((1 - eased) * -4).toFixed(2);
+      centerFlowerStage.style.transform = `translate3d(-50%, -50%, 0) scale(${scale}) rotate(${rot}deg)`;
+    }
 
     if (!container || !identitySection) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1570,12 +1590,16 @@
         glowRight.style.transform = `translate3d(${(-currentProgress * 45).toFixed(1)}px, ${(-currentProgress * 120).toFixed(1)}px, 0)`;
       }
 
+      updateCenterFlower(currentProgress);
+
       if (Math.abs(targetProgress - currentProgress) > 0.0006) {
         window.requestAnimationFrame(render);
       } else {
         rafActive = false;
       }
     }
+
+    updateCenterFlower(0);
 
     window.addEventListener('scroll', computeScrollTargets, { passive: true });
     window.addEventListener('resize', computeScrollTargets, { passive: true });

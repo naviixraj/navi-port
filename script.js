@@ -1532,7 +1532,7 @@
       }
 
       const rotDeg = currentProgress * 110 + idleOrbAngle;
-      const driftY = (currentProgress - 0.5) * 90 + Math.sin(now * 0.00045) * 10;
+      const driftY = (currentProgress - 0.5) * 90;
       if (orbLeft) {
         orbLeft.style.transform = `translate3d(0, ${driftY.toFixed(1)}px, 0) rotate(${rotDeg.toFixed(2)}deg)`;
       }
@@ -1543,24 +1543,17 @@
       if (bgGrid) {
         bgGrid.style.transform = `translate3d(0, ${(-currentProgress * 72).toFixed(1)}px, 0)`;
       }
-      const breatheX = Math.sin(now * 0.00038) * 18;
-      const breatheY = Math.cos(now * 0.00032) * 14;
       if (glowLeft) {
-        glowLeft.style.transform = `translate3d(${(currentProgress * 45 + breatheX).toFixed(1)}px, ${(currentProgress * 120 + breatheY).toFixed(1)}px, 0)`;
+        glowLeft.style.transform = `translate3d(${(currentProgress * 45).toFixed(1)}px, ${(currentProgress * 120).toFixed(1)}px, 0)`;
       }
       if (glowRight) {
-        glowRight.style.transform = `translate3d(${(-currentProgress * 45 - breatheX).toFixed(1)}px, ${(-currentProgress * 120 - breatheY).toFixed(1)}px, 0)`;
+        glowRight.style.transform = `translate3d(${(-currentProgress * 45).toFixed(1)}px, ${(-currentProgress * 120).toFixed(1)}px, 0)`;
       }
 
       const isActivelyScrolling =
         now - lastScrollEventAt < 220 || Math.abs(targetProgress - currentProgress) > 0.0012;
 
       if (bgVideo && bgVideo.readyState >= 1) {
-        // Subtle slow orbital camera drift on the space backdrop
-        const vidSwayX = Math.sin(now * 0.00028) * 10;
-        const vidSwayY = Math.cos(now * 0.00022) * 8;
-        bgVideo.style.transform = `scale(1.04) translate3d(${vidSwayX.toFixed(1)}px, ${vidSwayY.toFixed(1)}px, 0)`;
-
         if (!isActive) {
           if (!bgVideo.paused) bgVideo.pause();
         } else if (isActivelyScrolling) {
@@ -1575,12 +1568,17 @@
             lastSeekDispatch = now;
           }
         } else {
-          // Paused reading: serene 0.28x slow-motion cosmic revolution
-          if (Math.abs(bgVideo.playbackRate - 0.28) > 0.02) {
-            bgVideo.playbackRate = 0.28;
-          }
-          if (bgVideo.paused) {
-            bgVideo.play().catch(() => {});
+          // Paused reading: smooth 0.5x slow revolution; stop cleanly at the end without repeating
+          const nearEnd = bgVideo.currentTime >= bgVideoDuration - 0.12 || currentProgress >= 0.995;
+          if (nearEnd) {
+            if (!bgVideo.paused) bgVideo.pause();
+          } else {
+            if (Math.abs(bgVideo.playbackRate - 0.5) > 0.02) {
+              bgVideo.playbackRate = 0.5;
+            }
+            if (bgVideo.paused) {
+              bgVideo.play().catch(() => {});
+            }
           }
           bgSmoothTime = bgVideo.currentTime;
         }

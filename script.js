@@ -1534,45 +1534,20 @@
         glowRight.style.transform = `translate3d(${(-currentProgress * 45).toFixed(1)}px, ${(-currentProgress * 120).toFixed(1)}px, 0)`;
       }
 
-      // Sync 30s background video smoothly with scroll direction & speed
+      // Sync 30s all-intra background video smoothly both forward & backward with scroll
       if (bgVideo && bgVideo.readyState >= 1) {
+        if (!bgVideo.paused) bgVideo.pause();
         const targetVideoTime = currentProgress * bgVideoDuration;
-        const speedSecPerSec = (deltaProg * bgVideoDuration) / Math.max(dt, 0.008);
-
-        if (speedSecPerSec > 0.04) {
-          lastForwardAt = now;
-          const desiredRate = Math.max(0.55, Math.min(2.8, speedSecPerSec));
-          smoothRate += (desiredRate - smoothRate) * 0.18;
-          if (Math.abs(bgVideo.playbackRate - smoothRate) > 0.05) {
-            bgVideo.playbackRate = smoothRate;
-          }
-          if (bgVideo.paused && bgVideo.currentTime < bgVideoDuration - 0.05) {
-            bgVideo.play().catch(() => {});
-          }
-          if (Math.abs(bgVideo.currentTime - targetVideoTime) > 1.8 && !bgVideo.seeking) {
-            bgVideo.currentTime = targetVideoTime;
-          }
-        } else if (speedSecPerSec < -0.04) {
-          if (!bgVideo.paused) bgVideo.pause();
-          bgSmoothTime += (targetVideoTime - bgSmoothTime) * 0.25;
-          if (now - lastSeekDispatch > 90 && !bgVideo.seeking && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.035) {
-            bgVideo.currentTime = Math.max(0, Math.min(bgVideoDuration, bgSmoothTime));
-            lastSeekDispatch = now;
-          }
-        } else if (now - lastForwardAt < 140) {
-          // Gently coast down before pausing so wheel ticks stay seamless
-          smoothRate += (0.5 - smoothRate) * 0.2;
-          bgVideo.playbackRate = Math.max(0.5, smoothRate);
-        } else {
-          if (!bgVideo.paused) bgVideo.pause();
-          bgSmoothTime = bgVideo.currentTime;
+        const videoAlpha = 1 - Math.exp(-14 * dt);
+        bgSmoothTime += (targetVideoTime - bgSmoothTime) * videoAlpha;
+        if (!bgVideo.seeking && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.008) {
+          bgVideo.currentTime = Math.max(0, Math.min(bgVideoDuration, bgSmoothTime));
         }
       }
 
-      if (Math.abs(targetProgress - currentProgress) > 0.0004) {
+      if (Math.abs(targetProgress - currentProgress) > 0.0003 || Math.abs(currentProgress * bgVideoDuration - bgSmoothTime) > 0.01) {
         window.requestAnimationFrame(render);
       } else {
-        if (bgVideo && !bgVideo.paused) bgVideo.pause();
         rafActive = false;
       }
     }

@@ -1511,26 +1511,6 @@
     const bgGrid = document.getElementById('bg-architect-grid');
     const glowLeft = document.getElementById('bg-glow-left');
     const glowRight = document.getElementById('bg-glow-right');
-    const centerFlowerStage = document.getElementById('center-flower-stage');
-    const centerFlowerImg = document.getElementById('center-flower-img');
-
-    function updateCenterFlower(p) {
-      if (!centerFlowerStage) return;
-      const clamped = Math.max(0, Math.min(1, p));
-      // Smooth ease-out so the center blossom emerges early and petals/leaves complete by final page
-      const eased = 1 - Math.pow(1 - clamped, 1.5);
-      const innerR = (eased * 78).toFixed(1);
-      const outerR = Math.min(115, eased * 105 + 8).toFixed(1);
-      const maskVal = `radial-gradient(circle at 50% 52%, rgba(0,0,0,1) ${innerR}%, rgba(0,0,0,0) ${outerR}%)`;
-
-      centerFlowerStage.style.webkitMaskImage = maskVal;
-      centerFlowerStage.style.maskImage = maskVal;
-      centerFlowerStage.style.opacity = `${(0.08 + eased * 0.32).toFixed(3)}`;
-
-      const scale = (0.76 + eased * 0.24).toFixed(3);
-      const rot = ((1 - eased) * -4).toFixed(2);
-      centerFlowerStage.style.transform = `translate3d(-50%, -50%, 0) scale(${scale}) rotate(${rot}deg)`;
-    }
 
     if (!container || !identitySection) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1590,8 +1570,6 @@
         glowRight.style.transform = `translate3d(${(-currentProgress * 45).toFixed(1)}px, ${(-currentProgress * 120).toFixed(1)}px, 0)`;
       }
 
-      updateCenterFlower(currentProgress);
-
       if (Math.abs(targetProgress - currentProgress) > 0.0006) {
         window.requestAnimationFrame(render);
       } else {
@@ -1599,11 +1577,115 @@
       }
     }
 
-    updateCenterFlower(0);
-
     window.addEventListener('scroll', computeScrollTargets, { passive: true });
     window.addEventListener('resize', computeScrollTargets, { passive: true });
     computeScrollTargets();
+  })();
+
+  // UNIVERSE SCROLL ZOOM: Scales 75vw -> full screen while scrubbing video / 3D starfield warp
+  (function initUniverseScrollZoom() {
+    const track = document.getElementById('track');
+    const frame = document.getElementById('universeFrame');
+    const video = document.getElementById('spaceVideo');
+    const heroText = document.getElementById('heroText');
+    const starCanvas = document.getElementById('universeStarfield');
+
+    if (!track || !frame || !heroText) return;
+
+    let hasVideo = false;
+    if (video) {
+      video.addEventListener('loadeddata', () => {
+        if (video.duration && video.readyState >= 2) {
+          hasVideo = true;
+          video.classList.add('is-ready');
+        }
+      });
+    }
+
+    // 3D Starfield Warp Canvas (renders when universe-flight.mp4 is absent/loading)
+    const ctx = starCanvas ? starCanvas.getContext('2d') : null;
+    const stars = [];
+    const STAR_COUNT = 260;
+    for (let i = 0; i < STAR_COUNT; i++) {
+      stars.push({
+        x: (Math.random() - 0.5) * 2,
+        y: (Math.random() - 0.5) * 2,
+        z: Math.random(),
+        hue: Math.random() < 0.25 ? 235 : 35,
+      });
+    }
+
+    function drawStarfield(progress) {
+      if (!ctx || !starCanvas || hasVideo) return;
+      const w = starCanvas.width;
+      const h = starCanvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      ctx.fillStyle = '#03040b';
+      ctx.fillRect(0, 0, w, h);
+
+      // Deep space nebula glow
+      const neb = ctx.createRadialGradient(cx, cy, 20, cx, cy, w * 0.58);
+      neb.addColorStop(0, `rgba(88, 101, 242, ${(0.18 + progress * 0.14).toFixed(2)})`);
+      neb.addColorStop(0.45, 'rgba(30, 38, 88, 0.14)');
+      neb.addColorStop(1, 'rgba(3, 4, 11, 0)');
+      ctx.fillStyle = neb;
+      ctx.fillRect(0, 0, w, h);
+
+      const warp = progress * 3.4;
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        let z = (s.z - warp) % 1;
+        if (z <= 0.01) z += 1;
+
+        const px = cx + (s.x / z) * (w * 0.36);
+        const py = cy + (s.y / z) * (h * 0.36);
+        if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
+
+        const prevZ = Math.min(1, z + 0.03 + progress * 0.06);
+        const tx = cx + (s.x / prevZ) * (w * 0.36);
+        const ty = cy + (s.y / prevZ) * (h * 0.36);
+
+        const alpha = Math.min(1, (1 - z) * 1.15);
+        const size = Math.max(0.8, (1 - z) * 2.4);
+
+        ctx.strokeStyle = s.hue === 235
+          ? `rgba(165, 180, 252, ${alpha.toFixed(2)})`
+          : `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+        ctx.lineWidth = size;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+      }
+    }
+
+    function onUniverseScroll() {
+      const rect = track.getBoundingClientRect();
+      const scrollableDistance = Math.max(1, track.offsetHeight - window.innerHeight);
+      const progress = Math.min(Math.max(-rect.top / scrollableDistance, 0), 1);
+
+      // 1. Scale from 1x to 1.35x (fills 100vw/100vh seamlessly)
+      const scale = 1 + progress * 0.35;
+      const radius = Math.max(24 - progress * 48, 0);
+      frame.style.transform = `scale(${scale.toFixed(4)})`;
+      frame.style.borderRadius = `${radius.toFixed(1)}px`;
+
+      // 2. Fade out title as user zooms in
+      heroText.style.opacity = `${Math.max(1 - progress * 2.5, 0).toFixed(3)}`;
+
+      // 3. Scrub video playback (or starfield warp fallback) to match scroll position
+      if (hasVideo && video && video.duration) {
+        video.currentTime = progress * video.duration;
+      } else {
+        drawStarfield(progress);
+      }
+    }
+
+    window.addEventListener('scroll', onUniverseScroll, { passive: true });
+    window.addEventListener('resize', onUniverseScroll, { passive: true });
+    onUniverseScroll();
   })();
 
   // Start on load

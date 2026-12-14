@@ -104,18 +104,6 @@
       <div class="bg-ambient-glow bg-glow-left" id="bg-glow-left"></div>
       <div class="bg-ambient-glow bg-glow-right" id="bg-glow-right"></div>
 
-      <div class="center-flower-stage" id="center-flower-stage">
-        <img
-          src="center-flower.png"
-          alt=""
-          class="center-flower-img"
-          id="center-flower-img"
-          loading="eager"
-          decoding="async"
-        />
-        <div class="center-flower-tint" aria-hidden="true"></div>
-      </div>
-
       <div class="side-rail side-rail-left">
         <span class="side-rail-tick side-tick-top"></span>
         <span class="side-rail-node" id="side-node-left"></span>
@@ -591,6 +579,20 @@
             <span>Scalable Backend Systems</span><span class="im-dot">✦</span>
             <span>AI &amp; Real-Time Web Interfaces</span><span class="im-dot">✦</span>
             <span>From the Database to the Last Pixel</span><span class="im-dot">✦</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Universe Scroll Zoom Section -->
+      <section class="universe-track" id="track">
+        <div class="sticky-viewport">
+          <div class="universe-frame" id="universeFrame">
+            <canvas id="universeStarfield" class="universe-starfield" width="1280" height="720" aria-hidden="true"></canvas>
+            <video id="spaceVideo" class="universe-video" src="universe-flight.mp4" muted playsinline preload="auto"></video>
+          </div>
+          <div class="overlay-text" id="heroText">
+            <h1>Explore the Cosmos</h1>
+            <p>Scroll to enter deep space</p>
           </div>
         </div>
       </section>

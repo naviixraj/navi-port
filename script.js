@@ -545,17 +545,23 @@
       return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     }
 
-    function stepSmoothScroll() {
+    let lastScrollFrame = 0;
+
+    function stepSmoothScroll(now) {
+      const dt = lastScrollFrame ? Math.min(0.05, (now - lastScrollFrame) / 1000) : 1 / 60;
+      lastScrollFrame = now;
       const diff = targetScrollY - currentScrollY;
-      if (Math.abs(diff) < 0.45) {
+      if (Math.abs(diff) < 0.35) {
         currentScrollY = targetScrollY;
-        window.scrollTo(0, currentScrollY);
+        window.scrollTo({ top: currentScrollY, behavior: 'instant' });
         htmlEl.style.scrollBehavior = '';
         scrollRaf = null;
+        lastScrollFrame = 0;
         return;
       }
-      currentScrollY += diff * 0.11;
-      window.scrollTo(0, currentScrollY);
+      const alpha = 1 - Math.exp(-9.5 * dt);
+      currentScrollY += diff * alpha;
+      window.scrollTo({ top: currentScrollY, behavior: 'instant' });
       scrollRaf = window.requestAnimationFrame(stepSmoothScroll);
     }
 
@@ -563,6 +569,7 @@
       targetScrollY = Math.max(0, Math.min(getMaxScroll(), nextY));
       if (!scrollRaf) {
         currentScrollY = window.scrollY;
+        lastScrollFrame = 0;
         htmlEl.style.scrollBehavior = 'auto';
         scrollRaf = window.requestAnimationFrame(stepSmoothScroll);
       }
@@ -1533,6 +1540,7 @@
     let currentProgress = 0;
     let targetProgress = 0;
     let rafActive = false;
+    let lastFrameTime = 0;
 
     function computeScrollTargets() {
       const triggerY = Math.max(120, identitySection.offsetTop - window.innerHeight * 0.45);
@@ -1548,12 +1556,19 @@
       targetProgress = Math.max(0, Math.min(1, (y - triggerY) / (maxScroll - triggerY)));
       if (!rafActive) {
         rafActive = true;
+        lastFrameTime = 0;
         window.requestAnimationFrame(render);
       }
     }
 
-    function render() {
-      currentProgress += (targetProgress - currentProgress) * 0.12;
+    function render(now) {
+      const dt = lastFrameTime ? Math.min(0.05, (now - lastFrameTime) / 1000) : 1 / 60;
+      lastFrameTime = now;
+
+      const prevProgress = currentProgress;
+      const alpha = 1 - Math.exp(-10 * dt);
+      currentProgress += (targetProgress - currentProgress) * alpha;
+      const deltaProg = currentProgress - prevProgress;
 
       const railTravel = Math.max(160, window.innerHeight - 200);
       const yLeft = 24 + currentProgress * railTravel;
@@ -1585,20 +1600,42 @@
         glowRight.style.transform = `translate3d(${(-currentProgress * 45).toFixed(1)}px, ${(-currentProgress * 120).toFixed(1)}px, 0)`;
       }
 
-      // Sync 30s background video forward & backward with scroll speed
+      // Sync 30s background video smoothly with scroll direction & speed
       if (bgVideo && bgVideo.readyState >= 1) {
         const targetVideoTime = currentProgress * bgVideoDuration;
-        bgSmoothTime += (targetVideoTime - bgSmoothTime) * 0.25;
-        const nowMs = performance.now();
-        if ((!bgVideo.seeking || nowMs - lastSeekDispatch > 140) && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.02) {
-          bgVideo.currentTime = Math.max(0, Math.min(bgVideoDuration, bgSmoothTime));
-          lastSeekDispatch = nowMs;
+        const speedSecPerSec = (deltaProg * bgVideoDuration) / Math.max(dt, 0.008);
+
+        if (speedSecPerSec > 0.08) {
+          // Forward scroll: hardware-decoded play() with scroll-matched playbackRate
+          const rate = Math.max(0.5, Math.min(3.5, speedSecPerSec));
+          if (Math.abs(bgVideo.playbackRate - rate) > 0.08) {
+            bgVideo.playbackRate = rate;
+          }
+          if (bgVideo.paused && bgVideo.currentTime < bgVideoDuration - 0.05) {
+            bgVideo.play().catch(() => {});
+          }
+          // Gentle drift correction only if far out of sync
+          if (Math.abs(bgVideo.currentTime - targetVideoTime) > 1.2 && !bgVideo.seeking) {
+            bgVideo.currentTime = targetVideoTime;
+          }
+        } else if (speedSecPerSec < -0.08) {
+          // Backward scroll: pause forward play and smoothly step backward
+          if (!bgVideo.paused) bgVideo.pause();
+          bgSmoothTime += (targetVideoTime - bgSmoothTime) * 0.28;
+          if ((!bgVideo.seeking || now - lastSeekDispatch > 110) && Math.abs(bgVideo.currentTime - bgSmoothTime) > 0.03) {
+            bgVideo.currentTime = Math.max(0, Math.min(bgVideoDuration, bgSmoothTime));
+            lastSeekDispatch = now;
+          }
+        } else {
+          if (!bgVideo.paused) bgVideo.pause();
+          bgSmoothTime = bgVideo.currentTime;
         }
       }
 
-      if (Math.abs(targetProgress - currentProgress) > 0.0005) {
+      if (Math.abs(targetProgress - currentProgress) > 0.0004) {
         window.requestAnimationFrame(render);
       } else {
+        if (bgVideo && !bgVideo.paused) bgVideo.pause();
         rafActive = false;
       }
     }
@@ -1606,115 +1643,6 @@
     window.addEventListener('scroll', computeScrollTargets, { passive: true });
     window.addEventListener('resize', computeScrollTargets, { passive: true });
     computeScrollTargets();
-  })();
-
-  // UNIVERSE SCROLL ZOOM: Scales 75vw -> full screen while scrubbing video / 3D starfield warp
-  (function initUniverseScrollZoom() {
-    const track = document.getElementById('track');
-    const frame = document.getElementById('universeFrame');
-    const video = document.getElementById('spaceVideo');
-    const heroText = document.getElementById('heroText');
-    const starCanvas = document.getElementById('universeStarfield');
-
-    if (!track || !frame || !heroText) return;
-
-    let hasVideo = false;
-    if (video) {
-      video.addEventListener('loadeddata', () => {
-        if (video.duration && video.readyState >= 2) {
-          hasVideo = true;
-          video.classList.add('is-ready');
-        }
-      });
-    }
-
-    // 3D Starfield Warp Canvas (renders when universe-flight.mp4 is absent/loading)
-    const ctx = starCanvas ? starCanvas.getContext('2d') : null;
-    const stars = [];
-    const STAR_COUNT = 260;
-    for (let i = 0; i < STAR_COUNT; i++) {
-      stars.push({
-        x: (Math.random() - 0.5) * 2,
-        y: (Math.random() - 0.5) * 2,
-        z: Math.random(),
-        hue: Math.random() < 0.25 ? 235 : 35,
-      });
-    }
-
-    function drawStarfield(progress) {
-      if (!ctx || !starCanvas || hasVideo) return;
-      const w = starCanvas.width;
-      const h = starCanvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
-
-      ctx.fillStyle = '#03040b';
-      ctx.fillRect(0, 0, w, h);
-
-      // Deep space nebula glow
-      const neb = ctx.createRadialGradient(cx, cy, 20, cx, cy, w * 0.58);
-      neb.addColorStop(0, `rgba(88, 101, 242, ${(0.18 + progress * 0.14).toFixed(2)})`);
-      neb.addColorStop(0.45, 'rgba(30, 38, 88, 0.14)');
-      neb.addColorStop(1, 'rgba(3, 4, 11, 0)');
-      ctx.fillStyle = neb;
-      ctx.fillRect(0, 0, w, h);
-
-      const warp = progress * 3.4;
-      for (let i = 0; i < stars.length; i++) {
-        const s = stars[i];
-        let z = (s.z - warp) % 1;
-        if (z <= 0.01) z += 1;
-
-        const px = cx + (s.x / z) * (w * 0.36);
-        const py = cy + (s.y / z) * (h * 0.36);
-        if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue;
-
-        const prevZ = Math.min(1, z + 0.03 + progress * 0.06);
-        const tx = cx + (s.x / prevZ) * (w * 0.36);
-        const ty = cy + (s.y / prevZ) * (h * 0.36);
-
-        const alpha = Math.min(1, (1 - z) * 1.15);
-        const size = Math.max(0.8, (1 - z) * 2.4);
-
-        ctx.strokeStyle = s.hue === 235
-          ? `rgba(165, 180, 252, ${alpha.toFixed(2)})`
-          : `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
-        ctx.lineWidth = size;
-        ctx.beginPath();
-        ctx.moveTo(tx, ty);
-        ctx.lineTo(px, py);
-        ctx.stroke();
-      }
-    }
-
-    function onUniverseScroll() {
-      const rect = track.getBoundingClientRect();
-      const scrollableDistance = Math.max(1, track.offsetHeight - window.innerHeight);
-      const progress = Math.min(Math.max(-rect.top / scrollableDistance, 0), 1);
-
-      // 1. Scale from 1x to 1.35x (fills 100vw/100vh seamlessly)
-      const scale = 1 + progress * 0.35;
-      const radius = Math.max(24 - progress * 48, 0);
-      frame.style.transform = `scale(${scale.toFixed(4)})`;
-      frame.style.borderRadius = `${radius.toFixed(1)}px`;
-
-      // 2. Fade out title as user zooms in
-      heroText.style.opacity = `${Math.max(1 - progress * 2.5, 0).toFixed(3)}`;
-
-      // 3. Scrub video playback (or starfield warp fallback) to match scroll position
-      if (hasVideo && video && video.duration) {
-        const nextTime = progress * video.duration;
-        if (!video.seeking && Math.abs(video.currentTime - nextTime) > 0.02) {
-          video.currentTime = nextTime;
-        }
-      } else {
-        drawStarfield(progress);
-      }
-    }
-
-    window.addEventListener('scroll', onUniverseScroll, { passive: true });
-    window.addEventListener('resize', onUniverseScroll, { passive: true });
-    onUniverseScroll();
   })();
 
   // Start on load
